@@ -265,10 +265,6 @@ export function MyTickets({
                 </button>
               ))}
             </div>
-            <div className="entryWarning">
-              <Ban size={17} />
-              Preview only · No admission
-            </div>
           </section>
         )}
       </div>

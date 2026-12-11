@@ -439,19 +439,18 @@
   }
 }
 
-/* The upcoming card uses the space between the two fixed bars. */
+/* Keep the card fitted to its seat rows. */
 .walletBody .eventCard {
   display: flex;
   flex-direction: column;
-  min-height: min(100%, 740px);
 }
-.eventCard .eventCover, .eventCard > .entryWarning {flex: none}
+.eventCard .eventCover {flex: none}
 .eventCard .picture {height: clamp(152px, 20vh, 195px)}
 .eventCard .walletText {padding-block: 17px; font-size: 15px}
 .eventCard .walletText strong {font-size: clamp(17px, 4.3vw, 19px)}
 .eventCard .seatList {
   display: grid;
-  grid-auto-rows: minmax(56px, 1fr);
+  grid-auto-rows: minmax(clamp(58px, 7.6dvh, 72px), auto);
   flex: 1 0 auto;
 }
 @media (min-width: 410px) {
