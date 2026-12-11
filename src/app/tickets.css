@@ -488,3 +488,32 @@
 .eventCard .walletText strong {font-size:clamp(15px,4.05vw,18px)}
 .eventCard .walletText span {font-size:14px}
 .savedNotice {z-index:6}
+
+.quickSeats {padding-top:16px;border-block:1px solid #393939}
+.quickTitle,.quickRange,.quickFeedback {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quickTitle h2 {font-size:19px;line-height:24px}
+.quickTitle strong {color:#95b9ff;font-size:14px}
+.quickSeats>small {display:block;margin-top:4px;line-height:1.45}
+.quickGroup {margin-top:17px}
+.quickRange {margin-bottom:8px}
+.quickRange b {font-size:15px;white-space:nowrap}
+.quickRange span {color:#b6b6ba;font-size:12px;text-align:right}
+.quickRows {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.quickRows button {border:1px solid #444448;background:#2a2a2c;color:#fff;border-radius:9px;display:grid;justify-items:center;align-content:center;position:relative;min-height:49px;transition:background-color .16s,transform .16s}
+.quickRows button:active {transform:scale(.95)}
+.quickRows button span {color:#c2c2c6;font-size:11px;line-height:14px}
+.quickRows button b {font-size:17px;line-height:20px;font-variant-numeric:tabular-nums}
+.quickRows button[aria-pressed=true] {background:#074fd8;border-color:#7eb1ff}
+.quickRows button[aria-pressed=true] span {color:#fff}
+.quickRows svg {position:absolute;top:3px;right:3px;stroke-width:2.6}
+.quickRows button:focus-visible,.quickFeedback button:focus-visible {outline:2px solid white;outline-offset:1px}
+.quickFeedback {min-height:48px;color:#c4c8d0;font-size:13px}
+.quickFeedback button {display:flex;align-items:center;gap:5px;min-height:44px;color:#95b9ff;font-weight:700}
+.individualHeading {margin:20px 0 14px}
+@media(max-width:380px){
+  .quickRows{gap:5px}
+  .quickRows svg {width:10px;right:1px;top:1px}
+  .quickRange span {font-size:11px}
+  .ticketEditor .editShow {gap:8px}
+  .ticketEditor .editShow .picture {width:44px}
+}

@@ -716,6 +716,7 @@ export default function MasterTicket() {
             )}
             {sheet === "Edit Details" && (
               <TicketEditor
+                switchSeats={setSeats}
                 seats={seats}
                 profile={profile}
                 save={(next, name, stored) => {

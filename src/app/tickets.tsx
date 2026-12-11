@@ -4,6 +4,8 @@ import {
   ChevronRight,
   LoaderCircle,
   Armchair,
+  Check,
+  Undo2,
 } from "lucide-react";
 import { art, catalog } from "./events";
 import "./tickets.css";
@@ -66,14 +68,61 @@ export function storeSeats(next: Seat[]) {
     return false;
   }
 }
+// Only the five-seat groups checked in the December 10 seat map.
+// Row 2, seats 1–5 restores the initial preview in its original order.
+const backupRows = Array.from({ length: 11 }, (_, i) => String(i + 2));
+const presets = [1, 6].map((first) => ({
+  range: first === 1 ? "1–5" : "6–10",
+  groups: backupRows.map((row) => ({
+    row,
+    seats:
+      row === "2" && first === 1
+        ? defaults
+        : Array.from({ length: 5 }, (_, i) => ({
+            Section: "107B",
+            Row: row,
+            Seat: String(first + i),
+          })),
+  })),
+}));
+function sameGroup(a: Seat[], b: Seat[]) {
+  return (
+    a.length === b.length &&
+    b.every((seat) =>
+      a.some((other) => fields.every((field) => other[field] === seat[field])),
+    )
+  );
+}
+
 type EditorProps = {
+  switchSeats: (seats: Seat[]) => void;
   seats: Seat[];
   profile: string;
   save: (seats: Seat[], name: string, stored: boolean) => void;
 };
-export function TicketEditor({ seats, profile, save }: EditorProps) {
+export function TicketEditor({
+  seats,
+  profile,
+  save,
+  switchSeats,
+}: EditorProps) {
   const [draft, setDraft] = useState(seats);
   const [name, setName] = useState(profile);
+  const [previous, setPrevious] = useState<Seat[] | null>(null);
+  const [notice, setNotice] = useState("");
+  function applyGroup(next: Seat[], undo = false) {
+    const stored = storeSeats(next);
+    setPrevious(undo ? null : seats);
+    setDraft(next);
+    switchSeats(next);
+    setNotice(
+      stored
+        ? undo
+          ? "Previous seats restored"
+          : "Saved 5 seats in Row " + next[0].Row
+        : "Updated until reload. Storage is unavailable.",
+    );
+  }
   const ready =
     !!name.trim() && draft.every((s) => fields.every((f) => valid(s[f])));
   return (
@@ -100,6 +149,65 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
         </div>
         <span className="sample">SEAT PREVIEW</span>
       </div>
+      <section
+        className="quickSeats"
+        aria-label="Switch all five seat previews"
+      >
+        <div className="quickTitle">
+          <h2>Switch all 5</h2>
+          <strong>Section 107B</strong>
+        </div>
+        <small>Tap a row to save five previews on this device.</small>
+        {presets.map(({ range, groups }) => (
+          <div
+            className="quickGroup"
+            key={range}
+            role="group"
+            aria-label={"Seats " + range}
+          >
+            <div className="quickRange">
+              <b>Seats {range}</b>
+              <span>
+                {range === "1–5"
+                  ? "Row 2 restores the original five"
+                  : "Alternate group"}
+              </span>
+            </div>
+            <div className="quickRows">
+              {groups.map((group) => {
+                const current = sameGroup(group.seats, seats);
+                return (
+                  <button
+                    key={group.row}
+                    type="button"
+                    aria-label={"Row " + group.row + ", seats " + range}
+                    aria-pressed={current}
+                    onClick={() => {
+                      if (!current) applyGroup(group.seats);
+                    }}
+                  >
+                    {current && <Check size={13} aria-hidden="true" />}
+                    <span>Row</span>
+                    <b>{group.row}</b>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+        <div className="quickFeedback">
+          <span role="status">
+            {notice || "Saved seat map · No reservations"}
+          </span>
+          {previous && (
+            <button type="button" onClick={() => applyGroup(previous, true)}>
+              <Undo2 size={16} />
+              Undo
+            </button>
+          )}
+        </div>
+      </section>
+      <h2 className="individualHeading">Edit individual seats</h2>
       <div className="editorGrid">
         <span>Ticket</span>
         {fields.map((f) => (
