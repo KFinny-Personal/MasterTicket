@@ -10,9 +10,19 @@ import { art, catalog } from "./events";
 import "./tickets.css";
 
 const history = [
-  { idx: 4, date: "Sat 21 Nov", place: "BMO Stadium" },
-  { idx: 3, date: "Fri 16 Oct", place: "Kia Forum" },
-  { idx: 7, date: "Sat 05 Sep", place: "Hollywood Bowl" },
+  { name: "Creed", image: "creed", date: "Sat 21 Nov", place: "BMO Stadium" },
+  {
+    name: "Ella Langley",
+    image: "ella",
+    date: "Fri 16 Oct",
+    place: "Kia Forum",
+  },
+  {
+    name: "Foo Fighters",
+    image: "foo",
+    date: "Sat 05 Sep",
+    place: "Hollywood Bowl",
+  },
 ];
 const fields = ["Section", "Row", "Seat"] as const;
 export type Seat = Record<(typeof fields)[number], string>;
@@ -85,7 +95,9 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
         <span className="picture" style={art(catalog[0])} />
         <div>
           <h2>John Summit</h2>
-          <small>Fri, Dec 11 · 8:00 PM</small>
+          <small>
+            {catalog[0].date} · {catalog[0].time}
+          </small>
         </div>
         <span className="sample">SEAT PREVIEW</span>
       </div>
@@ -200,12 +212,15 @@ export function MyTickets({
         {loading ? (
           <LoaderCircle className="spin" aria-label="Loading events" />
         ) : past ? (
-          history.map(({ idx, date, place }) => (
-            <article className="pastCard" key={idx}>
-              <div className="picture" style={art(catalog[idx])} />
+          history.map(({ image, name, date, place }) => (
+            <article className="pastCard" key={image}>
+              <div
+                className="picture"
+                style={{ backgroundImage: "url(/photos/" + image + ".webp)" }}
+              />
               <div>
                 <small>{date} · Past event</small>
-                <h2>{catalog[idx].name}</h2>
+                <h2>{name}</h2>
                 <p>{place}</p>
               </div>
             </article>
@@ -218,8 +233,7 @@ export function MyTickets({
               onClick={() => setIndex(0)}
             >
               <span className="picture" style={art(show)}>
-                <b>Fri 11 Dec</b>
-                <span className="sample">SEAT PREVIEW</span>
+                <b>{show.date}</b>
               </span>
               <span className="walletText">
                 <strong>JOHN SUMMIT: CTRL ESCAPE TOUR</strong>
@@ -253,7 +267,7 @@ export function MyTickets({
             </div>
             <div className="entryWarning">
               <Ban size={17} />
-              Not valid for entry
+              Preview only · No admission
             </div>
           </section>
         )}
@@ -319,7 +333,9 @@ export function MyTickets({
               </div>
               <div>
                 <h2>JOHN SUMMIT: CTRL ESCAPE TOUR</h2>
-                <p>Fri, Dec 11 · {show.time}</p>
+                <p>
+                  {show.date} · {show.time}
+                </p>
                 <p>{show.venue}</p>
               </div>
               <div className={"seatInfo " + direction} key={index}>
@@ -341,9 +357,9 @@ export function MyTickets({
                 </div>
                 <div className="entryWarning">
                   <Ban size={18} />
-                  Not valid for entry
+                  Preview only · No admission
                 </div>
-                <p>This preview is for planning only.</p>
+                <p>No ticket has been issued.</p>
               </div>
             </div>
           </div>

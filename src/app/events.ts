@@ -1,139 +1,59 @@
+import snapshot from "./discovery.json";
+
+const pin = snapshot.events.find((event) => event.id === snapshot.pinned) ?? {
+  id: "summit",
+  name: "John Summit",
+  title: "JOHN SUMMIT - CTRL ESCAPE TOUR",
+  localDate: "2026-12-11",
+  date: "Fri 11 Dec",
+  year: "2026",
+  weekday: "Friday",
+  time: "8:00 PM",
+  venue: "Los Angeles Memorial Coliseum",
+  city: "Los Angeles",
+  state: "CA",
+  genre: "Dance/Electronic",
+  image: "/photos/summit.webp",
+  url: "",
+};
 export const catalog = [
-  [
-    "summit",
-    "John Summit",
-    "John Summit - CTRL ESCAPE TOUR",
-    "Fri 11 Dec",
-    "8:00 PM",
-    "Los Angeles Memorial Coliseum",
-    "Dance",
-  ],
-  [
-    "march",
-    "March Madness",
-    "NCAA Men’s Basketball Championship",
-    "Thu 25 Mar",
-    "6:00 PM",
-    "Crypto.com Arena",
-    "Basketball",
-  ],
-  [
-    "dashboard",
-    "Dashboard Confessional",
-    "Dashboard Confessional",
-    "Thu 01 Apr",
-    "7:00 PM",
-    "Hollywood Palladium",
-    "Rock",
-  ],
-  [
-    "ella",
-    "Ella Langley",
-    "Ella Langley",
-    "Sat 12 Dec",
-    "7:30 PM",
-    "Kia Forum",
-    "Country",
-  ],
-  ["creed", "Creed", "Creed", "Sat 19 Dec", "8:00 PM", "BMO Stadium", "Rock"],
-  ["u2", "U2", "U2", "Fri 29 Jan", "8:00 PM", "Sphere", "Rock"],
-  [
-    "forrest",
-    "Forrest Frank",
-    "Forrest Frank",
-    "Sat 30 Jan",
-    "7:00 PM",
-    "Kia Forum",
-    "Pop",
-  ],
-  [
-    "foo",
-    "Foo Fighters",
-    "Foo Fighters",
-    "Sun 31 Jan",
-    "8:00 PM",
-    "BMO Stadium",
-    "Rock",
-  ],
-  [
-    "wwe",
-    "WWE",
-    "WWE Live",
-    "Mon 01 Feb",
-    "5:00 PM",
-    "Intuit Dome",
-    "Wrestling",
-  ],
-  [
-    "band",
-    "Together Pangea",
-    "Together Pangea",
-    "Fri 11 Dec",
-    "8:30 PM",
-    "The Regent Theater",
-    "Rock",
-  ],
-  [
-    "cirque",
-    "Cirque Musica",
-    "Cirque Musica Holiday Wonderland",
-    "Fri 11 Dec",
-    "7:00 PM",
-    "Dolby Theatre",
-    "Family",
-  ],
-  [
-    "orchestra",
-    "Trans-Siberian Orchestra",
-    "Trans-Siberian Orchestra",
-    "Sun 13 Dec",
-    "7:00 PM",
-    "Honda Center",
-    "Holiday",
-  ],
-  [
-    "nutcracker",
-    "The Nutcracker",
-    "The Nutcracker",
-    "Fri 18 Dec",
-    "6:30 PM",
-    "Dolby Theatre",
-    "Ballet",
-  ],
-  [
-    "chicago",
-    "Chicago",
-    "Chicago",
-    "Sat 19 Dec",
-    "8:00 PM",
-    "Greek Theatre",
-    "Rock",
-  ],
-  ["heart", "Heart", "Heart", "Tue 22 Dec", "7:00 PM", "Kia Forum", "Rock"],
-].map(([id, name, title, date, time, venue, genre], index) => ({
-  id,
-  name,
-  title,
-  date,
-  time,
-  venue,
-  genre,
-  index,
-  image:
-    "/photos/" +
-    id +
-    (["march", "dashboard", "band", "cirque"].includes(id) ? ".png" : ".webp"),
-}));
+  pin,
+  ...snapshot.events.filter((e) => e.id !== pin.id),
+].map((show, index) => ({ ...show, index }));
 export type Show = (typeof catalog)[number];
-export const featured = [1, 2, 12, 13, 14],
-  trending = [3, 4, 5, 6, 7, 8],
-  lastMinute = [9, 10, 11, 12, 14];
-export const cities = [
-  "Los Angeles, California, US",
-  "Hollywood, California, US",
-  "Anaheim, California, US",
-  "Las Vegas, Nevada, US",
-];
+const position = new Map(catalog.map((e) => [e.id, e.index]));
+function indices(ids: string[]) {
+  return ids
+    .map((id) => position.get(id))
+    .filter((i): i is number => i !== undefined);
+}
+export const cities = snapshot.markets.map((m) => m.name);
+export const trending = indices(snapshot.national);
+export const refreshed = new Date(snapshot.updated).toLocaleDateString(
+  "en-US",
+  {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    timeZone: "America/Los_Angeles",
+  },
+);
+export function lineup(city: string) {
+  const m =
+    snapshot.markets.find((m) => m.name === city) ?? snapshot.markets[0];
+  const popular = indices(m.popular);
+  const featured = popular.slice(0, 6);
+  const soon = indices(m.upcoming);
+  const lastMinute = soon.filter(
+    (i, n) => soon.findIndex((j) => catalog[j].name === catalog[i].name) === n,
+  );
+  return {
+    featured,
+    lastMinute,
+    more: popular.slice(6),
+    local: new Set([...popular, ...soon]),
+  };
+}
 export function art(show: Show) {
   return { backgroundImage: 'url("' + show.image + '")' };
 }

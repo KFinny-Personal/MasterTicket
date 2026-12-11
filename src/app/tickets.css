@@ -104,11 +104,6 @@
   font-size: 12px;
   font-weight: 800;
 }
-.eventCard .sample {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-}
 .walletText {
   display: grid;
   gap: 6px;

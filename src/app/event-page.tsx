@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowRightLeft,
+  CalendarDays,
+  MapPin,
+  ExternalLink,
   Bookmark,
   Check,
   ChevronDown,
@@ -13,7 +16,7 @@ import {
   Minus,
   Plus,
 } from "lucide-react";
-import type { Show } from "./events";
+import { art, refreshed, type Show } from "./events";
 import "./event.css";
 
 export type EventProps = {
@@ -179,12 +182,13 @@ export function EventPage({
   const touch = useRef({ x: 0, y: 0 }),
     list = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (show.index !== 0) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timers = (quick ? [240, 520, 900] : [4200, 6600, 8600]).map((ms, i) =>
       setTimeout(() => setPhase((p) => Math.max(p, i + 1)), reduce ? 0 : ms),
     );
     return () => timers.forEach(clearTimeout);
-  }, [quick]);
+  }, [quick, show.index]);
   function back() {
     if (leaving) return;
     setLeaving(true);
@@ -243,7 +247,40 @@ export function EventPage({
           <EllipsisVertical size={20} />
         </button>
       </header>
-      {phase === 0 ? (
+      {show.index !== 0 ? (
+        <div className="realEvent scroll">
+          <div
+            className="picture"
+            role="img"
+            aria-label={show.name}
+            style={art(show)}
+          />
+          <section>
+            <small>{show.genre}</small>
+            <h1>{show.title}</h1>
+            <div>
+              <CalendarDays />
+              <span>
+                <b>
+                  {show.weekday}, {month} {day}, {show.year}
+                </b>
+                {show.time} · Local time
+              </span>
+            </div>
+            <div>
+              <MapPin />
+              <span>
+                <b>{show.venue}</b>
+                {show.city}, {show.state}
+              </span>
+            </div>
+            <a href={show.url} target="_blank" rel="noopener noreferrer">
+              View official event <ExternalLink size={18} />
+            </a>
+            <p>Ticketmaster Discovery · Updated {refreshed}</p>
+          </section>
+        </div>
+      ) : phase === 0 ? (
         <Skeleton skip={skip} />
       ) : (
         <>
@@ -275,6 +312,16 @@ export function EventPage({
             </div>
           ) : (
             <div className="listings scroll" ref={list}>
+              {show.url && (
+                <a
+                  className="officialEvent"
+                  href={show.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Seat preview · View official event <ExternalLink size={15} />
+                </a>
+              )}
               <div className="fees">
                 <b>We’re All In:</b> Prices include fees (before taxes).
               </div>

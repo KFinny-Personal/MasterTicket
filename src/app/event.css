@@ -418,3 +418,16 @@
 @media (max-width:365px) {.tools:has(.openSection){gap:5px;padding-inline:10px}.tools:has(.openSection) button{font-size:13px;padding:0 7px}}
 
 .eventHead div,.eventHead small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+
+.realEvent {flex:1;min-height:0;padding-bottom:calc(22px + var(--bottom))}
+.realEvent .picture {aspect-ratio:16/9;width:100%}
+.realEvent section {padding:24px 20px}
+.realEvent section>small {color:#0751d4;font-weight:700;font-size:14px}
+.realEvent h1 {font-size:26px;line-height:1.16;letter-spacing:-.45px;margin:7px 0 24px;overflow-wrap:anywhere}
+.realEvent section>div {display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-top:1px solid #e3e5e8;color:#545c69;font-size:15px;line-height:1.5}
+.realEvent section svg {color:#0954da}
+.realEvent b {display:block;color:#15181e;font-size:17px}
+.realEvent a,.officialEvent {display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;color:white;background:#0653da;border-radius:6px;min-height:50px;margin-top:12px;font-size:16px}
+.realEvent a svg {color:white}
+.realEvent p,.feedSource {text-align:center;font-size:12px;line-height:1.5;color:#606774;margin-top:15px}
+.officialEvent {background:#eef4ff;font-size:14px;color:#064bc2;min-height:42px;margin:0;border-radius:0}

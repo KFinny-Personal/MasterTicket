@@ -843,3 +843,8 @@ nav button:active span,.mark:active svg {transform:scale(.88)}
 .mark[aria-pressed=true] svg {animation:markSaved .3s cubic-bezier(.1,.85,.25,1)}
 @keyframes markSaved {from {transform:scale(.7)} 65% {transform:scale(1.12)}}
 .sheet {animation-timing-function:cubic-bezier(.1,.85,.25,1)}
+
+.home .feedSource {color:#aaa;margin:24px auto 8px}
+.feature > button > strong {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:5px 8px;left:0;bottom:51px;max-width:100%}
+.where {flex:1;min-width:0;margin-right:30px;width:auto}
+.where > span {display:block;white-space:nowrap;letter-spacing:-.15px}

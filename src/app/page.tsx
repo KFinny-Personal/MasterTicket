@@ -29,9 +29,9 @@ import {
 } from "lucide-react";
 import {
   catalog,
-  featured,
+  lineup,
   trending,
-  lastMinute,
+  refreshed,
   cities,
   art,
   type Show,
@@ -106,7 +106,7 @@ const info: Record<string, string> = {
   Privacy:
     "MasterTicket stores your demo seats in this browser. This demo does not collect your location, send notifications, or connect to a ticketing account.",
   Legal:
-    "MasterTicket is an independent interface demo. Events, availability and prices are illustrative. No purchases or valid tickets are issued.",
+    "MasterTicket is an independent interface demo. Event listings come from Ticketmaster Discovery. Seat previews and prices are illustrative. No purchases or valid tickets are issued.",
   "Payment options":
     "Paying in installments would be available at checkout. No payment is collected in this demo.",
 };
@@ -218,7 +218,13 @@ export default function MasterTicket() {
               <small>
                 {hearts
                   ? show.genre
-                  : show.date + " - " + show.time + " • Los Angeles, CA"}
+                  : show.date +
+                    " · " +
+                    show.time +
+                    " • " +
+                    show.venue +
+                    ", " +
+                    show.city}
               </small>
             </span>
           </button>
@@ -240,7 +246,7 @@ export default function MasterTicket() {
   }
   function rail(ids: number[]) {
     return (
-      <div className="rail smallCards">
+      <div className="rail smallCards" key={city}>
         {ids.map((i) => {
           const show = catalog[i];
           return (
@@ -277,12 +283,19 @@ export default function MasterTicket() {
       className: "panel scroll " + ["home", "watch", "wallet", "account"][i],
     };
   }
-  const results = catalog.filter((s) =>
-    [s.title, s.genre, s.venue]
-      .join(" ")
-      .toLowerCase()
-      .includes(query.trim().toLowerCase()),
-  );
+  const { featured, lastMinute, more, local } = lineup(city);
+  const results = catalog
+    .filter((s) =>
+      [s.title, s.name, s.genre, s.venue, s.city, s.localDate, s.date]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+    )
+    .sort(
+      (a, b) =>
+        Number(local.has(b.index)) - Number(local.has(a.index)) ||
+        a.localDate.localeCompare(b.localDate),
+    );
   return (
     <main className="phone">
       <div {...panel(0)}>
@@ -294,10 +307,10 @@ export default function MasterTicket() {
         <SearchBar open={() => promptFor("Search")} />
         <section className={stage < 3 ? "pending" : "ready"}>
           <Heading title="For You" />
-          <div className="rail featured">
+          <div className="rail featured" key={city}>
             {featured.map((i) => {
               const s = catalog[i],
-                [day, num, month] = s.date.split(" ");
+                [, num, month] = s.date.split(" ");
               return (
                 <div className={"feature " + s.id} key={i}>
                   <button onClick={() => open(i)}>
@@ -312,20 +325,12 @@ export default function MasterTicket() {
                       </span>
                       <span className="where">
                         <span>
-                          {day === "Thu"
-                            ? "Thursday"
-                            : day === "Fri"
-                              ? "Friday"
-                              : day === "Sat"
-                                ? "Saturday"
-                                : "Tuesday"}{" "}
-                          • {s.time.replace(" ", "")}{" "}
-                          <b>{i < 3 ? "2027" : "2026"}</b>
+                          {s.weekday} • {s.time.replace(" ", "")}{" "}
+                          <b>{s.year}</b>
                         </span>
                         <small>
                           <Pin />
-                          {i === 2 ? "Hollywood" : "Los Angeles"}, US -{" "}
-                          {s.venue}
+                          {s.city}, {s.state} · {s.venue}
                         </small>
                       </span>
                     </span>
@@ -347,8 +352,8 @@ export default function MasterTicket() {
         </section>
         <section className={stage < 2 ? "pending" : "ready"}>
           <Heading
-            title="Trending In The United States"
-            action={() => promptFor("Trending")}
+            title="Featured U.S. Artists"
+            action={() => promptFor("Featured U.S. Artists")}
           />
           <div className="rail charts">
             {[0, 3].map((start) => (
@@ -390,15 +395,15 @@ export default function MasterTicket() {
           </section>
         )}
         <section>
-          <Heading
-            title="Last Minute"
-            action={() => promptFor("Last Minute")}
-          />
+          <Heading title="Coming Up" action={() => promptFor("Coming Up")} />
           {rail(lastMinute)}
         </section>
         <section>
           <Heading title="More Shows Near You" />
-          {rail([12, 13, 14, 4, 3])}
+          {rail(more)}
+          <p className="feedSource">
+            Events from Ticketmaster · Updated {refreshed}
+          </p>
         </section>
       </div>
       <div {...panel(1)}>
@@ -607,7 +612,7 @@ export default function MasterTicket() {
                 <input
                   autoFocus
                   type="search"
-                  placeholder="Search artists, teams, venues"
+                  placeholder="Search artists, venues or cities"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                 />
@@ -625,6 +630,7 @@ export default function MasterTicket() {
                   key={c}
                   onClick={() => {
                     setCity(c);
+                    document.getElementById("panel-0")?.scrollTo(0, 0);
                     setSheet("");
                   }}
                 >
@@ -632,9 +638,9 @@ export default function MasterTicket() {
                   {city === c && <Check />}
                 </button>
               ))}
-            {sheet === "Trending" && list(trending, true)}
+            {sheet === "Featured U.S. Artists" && list(trending, true)}
             {sheet === "Recently Browsed Events" && list(recent)}
-            {sheet === "Last Minute" && list(lastMinute)}
+            {sheet === "Coming Up" && list(lastMinute)}
             {sheet === "My Inbox" && (
               <>
                 <p>
