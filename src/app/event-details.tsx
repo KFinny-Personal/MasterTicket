@@ -32,6 +32,7 @@ export function EventDetails({
   const [extras, setExtras] = useState(false);
   const [options, setOptions] = useState(false);
   const count = seats.length;
+  const ticketCount = `${count} ${count === 1 ? "Ticket" : "Tickets"}`;
 
   return (
     <article className="eventDetails" aria-label="Event Details" inert={viewing} aria-hidden={viewing}>
@@ -43,8 +44,8 @@ export function EventDetails({
             <h1>{show.title}</h1>
             <div className="detailLocation">
               <span>{show.venue} - {show.city}, {show.state}</span>
-              <b aria-label={count + (count === 1 ? " ticket" : " tickets")}>
-                <Tickets size={19} aria-hidden="true" />×{count}
+              <b>
+                <Tickets size={19} aria-hidden="true" />{ticketCount}
               </b>
             </div>
             <button className="viewTickets" onClick={event => openPreview(0, event.currentTarget)}>
@@ -78,7 +79,7 @@ export function EventDetails({
                 <div className="orderHeading">
                   <div>
                     <h2>Order #KF-48261</h2>
-                    <p>×{count} {count === 1 ? "Ticket" : "Tickets"} ·</p>
+                    <p>{ticketCount}</p>
                   </div>
                   <button aria-label="Order options" aria-expanded={options}
                     onClick={() => setOptions(!options)}>

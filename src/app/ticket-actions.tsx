@@ -81,12 +81,12 @@ export function WalletPreview({
         </dl>
       </div>
       <p role="status" className="actionNote">
-        {added ? "Added to the  wallet."}
-        Saved to Apple Wallet. Leaving My Tickets clears this preview.
+        {added && "Added to the wallet preview. "}
+        Leaving My Tickets clears this preview.
       </p>
       <button className="actionPrimary" onClick={toggle}>
         {added ? <Check size={19} aria-hidden="true" /> : <WalletCards size={20} aria-hidden="true" />}
-        {added ? "Remove from  wallet" : "Add to wallet"}
+        {added ? "Remove from wallet" : "Add to wallet"}
       </button>
     </PreviewSheet>
   );
@@ -122,7 +122,7 @@ function ManagePreview({ action, seats, onClose }: {
   onClose: () => void;
 }) {
   const [selected, setSelected] = useState<number[]>([]);
-  const [option, setOption] = useState(action === "Transfer" ? " Guest 1" : "Club level");
+  const [option, setOption] = useState(action === "Transfer" ? "Guest 1" : "Club level");
   const [price, setPrice] = useState("125");
   const [review, setReview] = useState(false);
   const valid = selected.length > 0 && (action !== "Sell" ||

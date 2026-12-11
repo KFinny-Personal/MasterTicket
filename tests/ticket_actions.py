@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     labels = [f"Sec {sec} · Row {row} · Seat {seat}" for sec, row, seat in
               (card.locator("b").all_inner_texts() for card in page.locator(".orderFields").all())]
     snap("upcoming")
-    for action, option in (("Upgrade", "Floor"), ("Sell", "125.50"), ("Transfer", "Demo guest 2")):
+    for action, option in (("Upgrade", "Floor"), ("Sell", "125.50"), ("Transfer", "Guest 2")):
         tap(action)
         dialog = page.get_by_role("dialog", name=action + " preview")
         expect(dialog).to_be_visible()
@@ -88,15 +88,15 @@ with sync_playwright() as pw:
     tap("Open ticket 4")
     tap("Apple Wallet preview")
     expect(page.locator(".walletSample dd")).to_have_text(["107B", "6", "12"])
-    tap("Add to demo wallet")
+    tap("Add to wallet")
     tap("Close wallet preview")
     tap("Next ticket")
     tap("Apple Wallet preview")
-    expect(button("Add to demo wallet")).to_be_visible()
+    expect(button("Add to wallet")).to_be_visible()
     tap("Close wallet preview")
     tap("Previous ticket")
     tap("Apple Wallet preview")
-    tap("Remove from demo wallet")
+    tap("Remove from wallet")
     tap("Close wallet preview")
     tap("Back to Upcoming")
     page.wait_for_selector(".pass", state="detached")
@@ -115,8 +115,8 @@ with sync_playwright() as pw:
         check_bounds(".passActions .walletTrigger")
         tap("Apple Wallet preview")
         check_bounds(".actionSheet[open]")
-        tap("Add to demo wallet")
-        tap("Remove from demo wallet")
+        tap("Add to wallet")
+        tap("Remove from wallet")
         tap("Close wallet preview")
         tap("Back to Upcoming")
         page.wait_for_selector(".pass", state="detached")
