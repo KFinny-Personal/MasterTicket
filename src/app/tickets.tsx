@@ -656,7 +656,6 @@ function TicketViewer({
           </dl>
           <p>Price check · {pricing.checked}</p>
           {show.url && <a className="officialPriceLink" href={show.url} target="_blank" rel="noopener noreferrer">Check prices on Ticketmaster ↗</a>}
-          <p>Sample preview only. This ticket is not valid for entry.</p>
         </div>
       </dialog>
     </article>
