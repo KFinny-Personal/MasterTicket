@@ -23,7 +23,7 @@ Run `npm run typecheck` and `npm run build` to check the app and generate a stat
 - [Application source](src/app) includes the Next.js screens, seat map, preview carousel and styles.
 - [Public assets](public) contains icons, photos, fonts and the web app manifest.
 - [Design references](docs/screens) show the earlier Finny prototype. [Seat data](docs/seat-snapshots) contains captured reference tables.
-- [Browser checks](tests) cover seat switching, map interactions and the event flow. With the local app running, install Python Playwright and its WebKit and Chromium browsers, then run each Python script from the project root.
+- [Browser checks](tests) cover seat switching, map interactions and the event flow. With the local app running, install Python Playwright, Pillow, and the Playwright WebKit and Chromium browsers, then run each Python script from the project root.
 
 ## Configuration
 
