@@ -1,4 +1,4 @@
-"""Check the Pages subpath, offline assets and carousel on mobile WebKit."""
+"""Check the Pages subpath, bundled assets and carousel on mobile browsers."""
 import os
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -60,12 +60,23 @@ with sync_playwright() as pw:
     tap("Close ticket info")
     tap("Back to Upcoming")
     page.wait_for_selector(".pass", state="detached")
-    tap("Past (3)")
+    # Switching tabs does not navigate. The document may already be idle
+    # while the new card backgrounds are still in flight.
+    with page.expect_response(lambda r: urlsplit(r.url).path == root.path + "photos/creed.webp") as creed:
+        tap("Past (3)")
+    assert creed.value.ok and creed.value.body()
     page.wait_for_selector(".pastCard")
-    page.wait_for_load_state("networkidle")
+    photos = page.locator(".pastCard .picture")
+    assert photos.count() == 3
+    photos.evaluate_all(r"""cards => Promise.all(cards.map(async card => {
+        const image = new Image();
+        const background = getComputedStyle(card).backgroundImage;
+        image.src = background.match(/^url\("([^"]+)"\)$/)[1];
+        await image.decode();
+    }))""")
     assert any(p.endswith(".woff2") for p in responses)
     assert root.path + "photos/summit.webp" in responses
     assert root.path + "photos/creed.webp" in responses
     assert not errors, errors
-    print("PASS", base, len(responses), "local responses, icons, manifest, fonts, artwork, five previews and back")
+    print("PASS", base, len(responses), "same-origin responses, icons, manifest, fonts, artwork, five previews and back")
     browser.close()
