@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200">
+  <title>Exposition Park and the Los Angeles Memorial Coliseum, schematic area map</title>
+  <defs>
+    <pattern id="blocks" width="36" height="26" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#516277" stroke-width="1" d="M0 0H36V26H0Z M12 0V26 M24 0V26"/>
+      <path stroke="#445568" d="M0 13H36"/>
+    </pattern>
+    <pattern id="campus" width="22" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+      <rect x="3" y="2" width="14" height="13" rx="2" fill="#425669"/>
+    </pattern>
+  </defs>
+  <path fill="#344458" d="M0 0H440V200H0Z"/>
+  <path fill="url(#blocks)" d="M0 0H440V200H0Z"/>
+  <path fill="#354859" d="M120 0H309L288 61H120Z"/>
+  <path fill="url(#campus)" d="M120 0H309L288 61H120Z"/>
+  <path fill="#2c5854" d="M122 64H295V158H122Z"/>
+  <path fill="#346561" d="M146 73H246V113H146Z M128 121H167V151H128Z"/>
+  <path fill="#466264" d="M161 72H197V90H161Z M233 75H255V100H233Z M261 79H285V119H261Z"/>
+  <g fill="none" stroke="#657589" stroke-width="2">
+    <path d="M0 34H120 M0 87H120 M0 131H120 M0 184H440 M41 0V200 M80 0V200 M0 160H440 M120 0V200 M0 62H440 M293 200V61L319 0 M0 108H121 M333 200V0 M395 200V0"/>
+    <path stroke="#7991a4" stroke-width="3" d="M116 0V200 M0 59H440 M0 163H440 M291 200V63L317 0"/>
+    <path stroke="#37485b" stroke-width="12" d="M376 -10Q335 53 348 109T337 214"/>
+    <path stroke="#8297ac" stroke-width="7" d="M376 -10Q335 53 348 109T337 214"/>
+    <path stroke="#465a70" stroke-width="1.5" d="M376 -10Q335 53 348 109T337 214"/>
+    <path stroke="#78889a" d="M344 79Q367 63 360 55T345 55 M349 112Q332 134 340 151T368 161"/>
+    <path stroke="#728582" d="M123 111H288 M136 64V156 M149 98H253V155"/>
+  </g>
+  <ellipse cx="220" cy="117" rx="32" ry="19" fill="#4c6071" stroke="#83979f" stroke-width="3"/>
+  <ellipse cx="220" cy="117" rx="23" ry="11" fill="#365258"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle" fill="#e1eaf3" stroke="#26394b" stroke-width="2.5" paint-order="stroke">
+    <text x="215" y="29" font-size="14" font-weight="bold">USC</text>
+    <text x="211" y="55" font-size="10">Exposition Blvd</text>
+    <text x="208" y="81" font-size="12" fill="#a7e6d6">Exposition Park</text>
+    <text x="220" y="150" font-size="13" font-weight="bold">LA Memorial Coliseum</text>
+    <text x="64" y="177" font-size="10">W Martin Luther King Jr Blvd</text>
+    <text transform="translate(110 104) rotate(-90)" font-size="10">Vermont Ave</text>
+    <text transform="translate(305 113) rotate(-90)" font-size="10">S Figueroa St</text>
+    <text x="56" y="24" font-size="10" letter-spacing="1">JEFFERSON</text>
+    <text x="56" y="36" font-size="10" letter-spacing="1">PARK</text>
+    <text x="399" y="130" font-size="10" letter-spacing=".8">SOUTH</text>
+    <text x="399" y="142" font-size="10" letter-spacing=".8">CENTRAL</text>
+    <text x="390" y="191" font-size="9">Area sketch</text>
+  </g>
+  <rect x="333" y="82" width="26" height="17" rx="5" fill="#3677ae" stroke="#bacddd"/>
+  <text x="346" y="94" fill="#fff" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" font-weight="bold">110</text>
+</svg>
