@@ -78,7 +78,7 @@ function seatCode(seat: Seat) {
 }
 
 function useRotatingCode(seat: Seat) {
-  const [state, setState] = useState({ code: "", cycle: 0 });
+  const [code, setCode] = useState("");
   const base = seatCode(seat);
   useEffect(() => {
     let alive = true;
@@ -91,7 +91,7 @@ function useRotatingCode(seat: Seat) {
         nonce.toString(16).padStart(2, "0").toUpperCase() +
         ts.toString(16).padStart(3, "0").toUpperCase();
       const sig = await demoSign(payload);
-      if (alive) setState((s) => ({ code: payload + sig, cycle: s.cycle + 1 }));
+      if (alive) setCode(payload + sig);
     }
     refresh();
     const id = setInterval(refresh, ROTATE_MS);
@@ -100,7 +100,7 @@ function useRotatingCode(seat: Seat) {
       clearInterval(id);
     };
   }, [base]);
-  return state;
+  return code;
 }
 
 function Barcode({ value }: { value: string }) {
@@ -110,23 +110,20 @@ function Barcode({ value }: { value: string }) {
   const height = 60;
   const quiet = 8 * unit;
   const bars: { start: number; width: number }[] = [];
-  let module = 0;
   for (let i = 0; i < pattern.length; ) {
     if (pattern[i] === "1") {
       let run = 1;
       while (pattern[i + run] === "1") run += 1;
-      bars.push({ start: module, width: run });
-      module += run;
+      bars.push({ start: i, width: run });
       i += run;
     } else {
-      module += 1;
       i += 1;
     }
   }
   return (
     <svg
       className="barcode"
-      viewBox={`0 0 ${module * unit + quiet * 2} ${height}`}
+      viewBox={`0 0 ${pattern.length * unit + quiet * 2} ${height}`}
       preserveAspectRatio="none"
       aria-hidden="true"
       focusable="false"
@@ -173,7 +170,7 @@ export function TicketCard({
   position: string;
 }) {
   const pricing = useEventPrice(catalog[0]);
-  const { code, cycle } = useRotatingCode(seat);
+  const code = useRotatingCode(seat);
   const isGA = seat.admission === "ga";
   return (
     <div className="ticketCard">
@@ -184,12 +181,13 @@ export function TicketCard({
       </div>
       <div className="ticketArtwork">
         <div className="sampleGraphic">
-          <div className="barcodeStage" key={cycle}>
+          <div className="barcodeStage">
             <Barcode value={code} />
+            <span className="barcodeSweep" aria-hidden="true" />
           </div>
-          <div className="barcodeProgress" key={"p" + cycle} aria-hidden="true">
-            <i />
-      
+          <strong>SAMPLE</strong>
+          <span>Not valid for entry</span>
+        </div>
         <div className="picture" style={ticketArt} />
       </div>
       <div className="passInfo">

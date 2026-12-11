@@ -282,31 +282,12 @@
     transparent 66%
   );
   transform: translateX(-70%);
-  animation: barcodeSweep 15s linear;
+  animation: barcodeSweep 10s linear infinite alternate;
   mix-blend-mode: multiply;
 }
 @keyframes barcodeSweep {
   from { transform: translateX(-70%); }
   to { transform: translateX(70%); }
-}
-.barcodeProgress {
-  width: 100%;
-  height: 3px;
-  border-radius: 3px;
-  background: #e4e9f2;
-  overflow: hidden;
-}
-.barcodeProgress > i {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: #0645dd;
-  transform-origin: left;
-  animation: barcodeClock 15s linear;
-}
-@keyframes barcodeClock {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 .ticketArtwork .picture {
   flex: 1;
