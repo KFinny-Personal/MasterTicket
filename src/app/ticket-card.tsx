@@ -177,7 +177,7 @@ export function TicketCard({
   const isGA = seat.admission === "ga";
   return (
     <div className="ticketCard">
-      <div className="ticketBrand">masterticket</div>
+      <div className="ticketBrand">ticketmaster</div>
       <div className="ticketPosition">
         <Ticket size={15} aria-hidden="true" />
         {position}
