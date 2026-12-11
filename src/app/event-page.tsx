@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   CalendarDays,
   MapPin,
@@ -12,7 +12,9 @@ import {
   Ticket,
   X,
 } from "lucide-react";
-import { art, refreshed, type Show } from "./events";
+import { Sheet } from "./sheet";
+import { Artwork } from "./artwork";
+import { refreshed, type Show } from "./events";
 import { VenueMap, groups, mapped, type OpenMap } from "./venue-map";
 import "./event.css";
 import { useEventPrice } from "./pricing";
@@ -136,10 +138,17 @@ export function EventPage({
     );
     return () => timers.forEach(clearTimeout);
   }, [quick, show.index]);
+  const backButton = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    // Native autofocus scrolls the entire phone while this surface slides in.
+    backButton.current?.focus({ preventScroll: true });
+  }, []);
+  const exitTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(exitTimer.current), []);
   function back() {
-    if (leaving) return;
+    if (exitTimer.current !== undefined) return;
     setLeaving(true);
-    setTimeout(
+    exitTimer.current = window.setTimeout(
       close,
       matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380,
     );
@@ -159,6 +168,9 @@ export function EventPage({
   const [, day, month] = show.date.split(" ");
   return (
     <article
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && !sheet && !document.querySelector("dialog[open]")) back();
+      }}
       className={"eventPage" + (leaving ? " leaving" : "")}
       onTouchStart={(e) => {
         touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
@@ -168,7 +180,8 @@ export function EventPage({
           dy = e.changedTouches[0].clientY - touch.current.y;
         if (
           !sheet &&
-          !(e.target as Element).closest(".arena") &&
+          e.target instanceof Element &&
+          !e.target.closest(".arena") &&
           ((touch.current.x < 26 && dx > 70 && Math.abs(dy) < 60) ||
             (touch.current.y < 105 && dy > 78))
         )
@@ -176,15 +189,16 @@ export function EventPage({
       }}
     >
       <header className="eventHead">
-        <button onClick={back} aria-label="Back to feed">
+        <button ref={backButton} onClick={back} aria-label="Back to feed">
           <ChevronLeft size={34} />
         </button>
         <div>
           {show.title.toUpperCase()}
           <small>
             {show.date.slice(0, 3)} • {month} {day} •{" "}
-            {show.time.replace(" ", "")} - {show.venue}
+            {show.time}
           </small>
+          <small>{show.venue}</small>
         </div>
         <button
           aria-label="Bookmark event"
@@ -199,12 +213,7 @@ export function EventPage({
       </header>
       {show.index !== 0 ? (
         <div className="realEvent scroll">
-          <div
-            className="picture"
-            role="img"
-            aria-label={show.name}
-            style={art(show)}
-          />
+          <Artwork show={show} label={show.name} />
           <section>
             <small>{show.genre}</small>
             <h1>{show.title}</h1>
@@ -356,19 +365,7 @@ export function EventPage({
         </>
       )}
       {sheet && (
-        <div className="scrim" onClick={() => setSheet("")}>
-          <div
-            className="sheet scroll"
-            role="dialog"
-            aria-label={sheet}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <header>
-              <h2>{sheet}</h2>
-              <button aria-label="Close" onClick={() => setSheet("")}>
-                <X />
-              </button>
-            </header>
+        <Sheet title={sheet} close={() => setSheet("")}>
             {sheet === "Quantity" &&
               [1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                 <button
@@ -386,16 +383,19 @@ export function EventPage({
               ))}
             {sheet === "Filters" && (
               <>
+                <div className="filterOptions scroll">
                 {filters.map((f) => (
                   <button
                     className="option"
                     key={f}
+                    aria-pressed={selection === f}
                     onClick={() => setSelection(f)}
                   >
                     {f === "All sections" ? f : "Section " + f}
                     {selection === f && <Check />}
                   </button>
                 ))}
+                </div>
                 <button
                   className="primary filterSubmit"
                   onClick={() => apply(selection)}
@@ -404,8 +404,7 @@ export function EventPage({
                 </button>
               </>
             )}
-          </div>
-        </div>
+        </Sheet>
       )}
     </article>
   );

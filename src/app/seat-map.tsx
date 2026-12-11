@@ -1,3 +1,4 @@
+import { showLayer } from "./dialog-history";
 import {
   useEffect,
   useRef,
@@ -13,14 +14,14 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { defaults, listedPrice, type Seat } from "./tickets";
+import { defaults, listedPrice, sameGroup, type Seat } from "./tickets";
 import data from "./seat-data.json";
 import { catalog } from "./events";
 import "./seat-map.css";
 
 type Point = [number, number, number, number, string];
 const sections = data as unknown as Record<string, Point[]>;
-const id = (s: Seat) => [s.Section, s.Row, s.Seat].join("-");
+const id = (s: Seat) => [s.Section, s.Row, s.Seat].join(":");
 const money = (count: number) => "$" + ((count * 13724) / 100).toFixed(2);
 
 type Position = { x: number; y: number };
@@ -194,12 +195,17 @@ export function SeatMap({
   const [tip, setTip] = useState("");
   const [info, setInfo] = useState("");
   const modal = useRef<HTMLDialogElement>(null);
-  const [focusRow, setFocusRow] = useState(initialRow || "");
+  const [focusRow, setFocusRow] = useState(() => {
+    if (!initialRow || section !== initialSection) return "";
+    if (!suggestedFrom && sameGroup(seats, defaults)) return "";
+    return sections[section].some(([r]) => String(r) === initialRow)
+      ? initialRow
+      : "";
+  });
 
   useEffect(() => {
     const dialog = modal.current!;
-    dialog.showModal();
-    return () => dialog.close();
+    return showLayer(dialog);
   }, []);
 
   const points = sections[section];
@@ -215,15 +221,40 @@ export function SeatMap({
       rowEdges.set(point[0], point);
   }
   const rows = Array.from(rowEdges.values());
+  const chosen = new Set(draft.map(id));
   function jumpTo(row: string, animate = true) {
     const el = view.current;
     const positions = points.filter((p) => p[0] === Number(row));
     if (!positions.length || !el) return;
-    const level = Math.min(4, Math.max(2, width / 170));
+    // A listing can start midway through a row, beyond the initial viewport.
+    const targets = positions.filter(([, seat]) => {
+      if (
+        section === initialSection &&
+        row === initialRow &&
+        suggestedFrom &&
+        suggestedCount
+      )
+        return seat >= suggestedFrom && seat < suggestedFrom + suggestedCount;
+      return chosen.has([section, row, seat].join(":"));
+    });
+    if (!targets.length) targets.push(positions[0]);
+    const x = targets.map((p) => p[2]);
+    const y = targets.map((p) => p[3]);
+    const leftEdge = Math.min(...x);
+    const rightEdge = Math.max(...x);
+    const upperEdge = Math.min(...y);
+    const lowerEdge = Math.max(...y);
+    // Fit the entire group, including the seat circles and a small margin.
+    const level = limitZoom(
+      Math.min(
+        Math.max(2, width / 170),
+        width / (rightEdge - leftEdge + 24),
+        (width * el.clientHeight) / (el.clientWidth * (lowerEdge - upperEdge + 24)),
+      ),
+    );
     const px = (el.clientWidth * level) / width;
-    const pos = positions[0];
-    const left = (pos[2] - x0) * px - el.clientWidth * 0.84;
-    const top = (pos[3] - y0) * px - el.clientHeight * 0.42;
+    const left = ((leftEdge + rightEdge) / 2 - x0) * px - el.clientWidth / 2;
+    const top = ((upperEdge + lowerEdge) / 2 - y0) * px - el.clientHeight / 2;
     goTo(level, left, top, animate);
     setTip(
       "Row " +
@@ -233,14 +264,14 @@ export function SeatMap({
         " marked available in snapshot",
     );
   }
-  const firstJump = useRef(jumpTo);
+  const firstJump = useRef({ row: focusRow, jumpTo });
   useEffect(() => {
-    if (initialRow) firstJump.current(initialRow, false);
-  }, [initialRow]);
-  const chosen = new Set(draft.map(id));
+    const first = firstJump.current;
+    if (first.row) first.jumpTo(first.row, false);
+  }, []);
   const available = points.filter(
     ([r, s, , , state]) =>
-      state !== "unavailable" && !chosen.has([section, r, s].join("-")),
+      state !== "unavailable" && !chosen.has([section, r, s].join(":")),
   ).length;
   const suggested =
     section === initialSection &&
@@ -481,10 +512,11 @@ export function SeatMap({
             </button>
           )}
         </div>
-        {suggested.length > 0 && !suggested.every((s) => chosen.has(id(s))) && (
+        {suggested.length > 0 && !sameGroup(draft, suggested) && (
           <button
             className="groupPick"
             onClick={() => {
+              jumpTo(focusRow, false);
               setDraft(suggested);
               setTip("Row " + focusRow + " selected · " + (suggested.every(s => listedPrice(s)) ? "Dec 10 prices" : "No seat price listed"));
               setInfo("");
@@ -503,7 +535,7 @@ export function SeatMap({
           {draft.map((s, i) => (
             <button
               key={id(s) + i}
-              aria-label={"Remove " + id(s)}
+              aria-label={"Remove " + [s.Section, s.Row, s.Seat].join("-")}
               onClick={() => toggle(s)}
             >
               <span>

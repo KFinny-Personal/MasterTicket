@@ -6,7 +6,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#131313",
+  themeColor: "#121212",
 };
 const base = process.env.NEXT_PUBLIC_BASE_PATH || "";
 export const metadata: Metadata = {

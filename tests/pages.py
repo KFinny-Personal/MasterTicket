@@ -19,7 +19,7 @@ def response(r):
 
 
 with sync_playwright() as pw:
-    browser = pw.webkit.launch()
+    browser = getattr(pw, os.getenv("ENGINE", "webkit")).launch()
     page = browser.new_page(viewport={"width": 430, "height": 932},
                             is_mobile=True, has_touch=True, device_scale_factor=3,
                             reduced_motion="reduce")

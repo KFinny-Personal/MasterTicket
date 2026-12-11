@@ -1,3 +1,4 @@
+import { showLayer } from "./dialog-history";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpCircle, Check, CircleDollarSign, Send, WalletCards, X,
@@ -21,7 +22,7 @@ function PreviewSheet({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
-    ref.current?.showModal();
+    return showLayer(ref.current!);
   }, []);
   return (
     <dialog

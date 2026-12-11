@@ -1,3 +1,4 @@
+import { showLayer } from "./dialog-history";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { TicketActions, WalletPreview } from "./ticket-actions";
 import { TicketCarousel } from "./ticket-carousel";
@@ -51,6 +52,17 @@ const valid = (value: unknown) =>
   typeof value === "string" &&
   /^[A-Za-z0-9 -]{1,6}$/.test(value) &&
   !!value.trim();
+function normalizeSeat(s: Seat): Seat {
+  return {
+    Section: s.Section.trim().toUpperCase(),
+    Row: s.Row.trim().toUpperCase(),
+    Seat: s.Seat.trim().toUpperCase(),
+  };
+}
+// The editor allows hyphens in a field, so use a separator it cannot contain.
+function seatId(s: Seat) {
+  return [s.Section, s.Row, s.Seat].join(":");
+}
 export function readSeats(): Seat[] {
   if (typeof window === "undefined") return defaults;
   try {
@@ -60,8 +72,17 @@ export function readSeats(): Seat[] {
       saved.length > 0 &&
       saved.length <= 8 &&
       saved.every((s) => s && fields.every((field) => valid(s[field])))
-    )
-      return saved;
+    ) {
+      // Keep the first occurrence in the user's order. Only a deliberate
+      // subsequent save should change an older preview in local storage.
+      const unique = new Map<string, Seat>();
+      for (const entry of saved) {
+        const seat = normalizeSeat(entry);
+        const id = seatId(seat);
+        if (!unique.has(id)) unique.set(id, seat);
+      }
+      return [...unique.values()];
+    }
   } catch {
     /* The in-memory tickets are still available when storage is blocked. */
   }
@@ -92,13 +113,10 @@ const presets = [1, 6].map((first) => ({
           })),
   })),
 }));
-function sameGroup(a: Seat[], b: Seat[]) {
-  return (
-    a.length === b.length &&
-    b.every((seat) =>
-      a.some((other) => fields.every((field) => other[field] === seat[field])),
-    )
-  );
+export function sameGroup(a: Seat[], b: Seat[]) {
+  if (a.length !== b.length) return false;
+  const remaining = new Set(a.map(seatId));
+  return b.every((seat) => remaining.delete(seatId(seat)));
 }
 
 type EditorProps = {
@@ -117,19 +135,21 @@ export function TicketEditor({
 }: EditorProps) {
   const [draft, setDraft] = useState(seats);
   const [name, setName] = useState(profile);
-  const ready =
-    !!name.trim() && draft.every((s) => fields.every((f) => valid(s[f])));
+  const next = draft.map(normalizeSeat);
+  const ids = next.map(seatId);
+  const duplicates = ids.map((id, index) =>
+    fields.every((field) => valid(next[index][field])) &&
+    ids.indexOf(id) !== ids.lastIndexOf(id),
+  );
+  const conflicts = duplicates.flatMap((duplicate, i) => duplicate ? [i + 1] : []);
+  const ready = !!name.trim() && conflicts.length === 0 &&
+    next.every((s) => fields.every((f) => valid(s[f])));
   return (
     <form
       className="ticketEditor"
       onSubmit={(e) => {
         e.preventDefault();
         if (!ready) return;
-        const next = draft.map((s) => ({
-          Section: s.Section.trim().toUpperCase(),
-          Row: s.Row.trim().toUpperCase(),
-          Seat: s.Seat.trim().toUpperCase(),
-        }));
         save(next, name.trim(), storeSeats(next));
       }}
     >
@@ -216,6 +236,8 @@ export function TicketEditor({
                 autoCapitalize="characters"
                 spellCheck={false}
                 aria-label={"Ticket " + (i + 1) + " " + f}
+                aria-invalid={duplicates[i]}
+                aria-describedby={duplicates[i] ? "duplicateSeats" : undefined}
                 required
                 value={s[f]}
                 onChange={(e) => {
@@ -233,6 +255,12 @@ export function TicketEditor({
           </div>
         ))}
       </div>
+      {conflicts.length > 0 && (
+        <p id="duplicateSeats" role="alert">
+          Duplicate seats on tickets {conflicts.join(", ")}. Choose a different
+          section, row or seat for each ticket.
+        </p>
+      )}
       <small>Edits stay in this browser and do not reserve seats.</small>
       <label className="nameField">
         Display name
@@ -276,7 +304,7 @@ export function MyTickets({
     opener.current = button;
     if (!window.history.state?.ticketPreview) {
       try {
-        window.history.pushState({ ticketPreview: true }, "");
+        window.history.pushState({ ticketPreview: index + 1 }, "");
       } catch {
         // Restricted web views still have the in-app controls and edge gesture.
       }
@@ -284,6 +312,17 @@ export function MyTickets({
     setPreview(index);
   }
 
+  useEffect(() => {
+    function restore() {
+      const position = window.history.state?.ticketPreview;
+      if (Number.isInteger(position) && position >= 1 && position <= seats.length) {
+        setPast(false);
+        setPreview(position - 1);
+      }
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [seats.length]);
   useLayoutEffect(() => {
     if (!viewing && opener.current) {
       opener.current.focus({ preventScroll: true });
@@ -438,7 +477,7 @@ function TicketViewer({
 
   useLayoutEffect(() => {
     viewer.current?.focus({ preventScroll: true });
-    const pop = () => setLeaving(true);
+    const pop = () => { if (!window.history.state?.ticketPreview) setLeaving(true); };
     window.addEventListener("popstate", pop);
     return () => window.removeEventListener("popstate", pop);
   }, []);
@@ -538,7 +577,7 @@ function TicketViewer({
           <WalletCards size={25} aria-hidden="true" />
           <span><small>{added ? "In demo wallet" : "Preview"}</small>Apple Wallet</span>
         </button>
-        <button aria-haspopup="dialog" onClick={() => info.current?.showModal()}>
+        <button aria-haspopup="dialog" onClick={() => showLayer(info.current!)}>
           <Info size={22} aria-hidden="true" /> Ticket Info
         </button>
       </footer>

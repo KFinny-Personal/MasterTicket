@@ -534,6 +534,14 @@
 .sheet .editorLine input:focus {
   outline: 2px solid #709cff;
 }
+.sheet .editorLine input[aria-invalid="true"] {
+  border-color: #ff928d;
+}
+.ticketEditor #duplicateSeats {
+  color: #ffaba7;
+  margin-bottom: 10px;
+  line-height: 1.45;
+}
 .nameField {
   display: block;
   border-top: 1px solid #393939;
@@ -565,6 +573,10 @@
 }
 .savedNotice svg {
   color: #55eccd;
+}
+.phone:has(.wallet:not([hidden]) .ticketTools) > .savedNotice {
+  /* Clear the 58px action bar, its 12px bottom margin, and a 10px gap. */
+  bottom: calc(var(--bar) + 80px);
 }
 .phone:has(.pass) > .savedNotice {
   display: none;

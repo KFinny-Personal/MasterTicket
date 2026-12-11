@@ -59,7 +59,13 @@ export const refreshed = new Date(snapshot.updated).toLocaleDateString(
     timeZone: "America/Los_Angeles",
   },
 );
-export function lineup(city: string) {
+// Discovery stores local calendar dates. Avoid UTC midnight changing a venue's day.
+export function venueDay(timezone: string) {
+  return new Intl.DateTimeFormat("sv-SE", {
+    timeZone: timezone || "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+  }).format(new Date());
+}
+export function lineup(city: string, today?: string) {
   const m =
     snapshot.markets.find((m) => m.name === city) ?? snapshot.markets[0];
   const popular = indices(m.popular);
@@ -73,7 +79,7 @@ export function lineup(city: string) {
     else featured[0] = 0;
     featured.length = Math.min(featured.length, 6);
   }
-  const soon = indices(m.upcoming);
+  const soon = indices(m.upcoming).filter(i => !today || catalog[i].localDate >= today);
   const lastMinute = soon.filter(
     (i, n) => soon.findIndex((j) => catalog[j].name === catalog[i].name) === n,
   );
@@ -83,7 +89,4 @@ export function lineup(city: string) {
     more: popular.slice(6),
     local: new Set([...popular, ...soon]),
   };
-}
-export function art(show: Show) {
-  return { backgroundImage: 'url("' + show.image + '")' };
 }

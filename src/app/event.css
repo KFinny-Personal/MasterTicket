@@ -22,37 +22,43 @@
   }
 }
 .eventHead {
-  background: #131313;
+  background: var(--bg);
   color: white;
-  padding: var(--top) 12px 0 4px;
-  height: calc(var(--top) + 39px);
+  padding: calc(var(--top) + 8px) 4px 10px;
   flex: none;
   display: grid;
-  grid-template-columns: 58px 1fr 48px 46px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
   align-items: center;
+  position: relative;
+  z-index: 1;
 }
 .eventHead button {
-  height: 39px;
+  min-height: 48px;
+  align-self: stretch;
   display: grid;
   place-items: center;
-  transform: translateY(-3px);
+}
+.eventHead button svg {
+  pointer-events: none;
 }
 .eventHead button:first-child svg {
   stroke-width: 2;
 }
 .eventHead div {
-  font-size: 16px;
+  padding-inline: 4px;
+  font-size: 15px;
   line-height: 19px;
-  overflow: hidden;
-  white-space: nowrap;
-  transform: translateY(-5px);
-  padding-left: 8px;
-  margin-right: 6px;
+  font-weight: 700;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 .eventHead small {
   display: block;
-  line-height: 15px;
+  color: #d4d4d4;
+  font-weight: 400;
+  line-height: 16px;
 }
+.eventHead small:first-of-type { margin-top: 3px; }
 .venue {
   background: #e8e8e8;
   flex: none;
@@ -149,7 +155,8 @@
 }
 .listings {
   flex: 1;
-  padding-bottom: calc(var(--bottom) + 72px);
+  min-height: 0;
+  padding-bottom: calc(var(--bottom) + 12px);
 }
 .fees {
   font-size: 14px;
@@ -212,31 +219,31 @@
 .listing > b {
   color: var(--blue);
 }
+.listings:has(+ .notice) {
+  padding-bottom: 8px;
+}
 .notice {
-  position: absolute;
-  bottom: 0;
-  background: #080808e5;
-  left: 10px;
-  right: 10px;
+  flex: none;
+  background: #202020;
   color: white;
   display: flex;
   align-items: stretch;
+  padding: 0 4px var(--bottom) 16px;
+  font-size: 13px;
+  line-height: 17px;
   animation: slideUp 0.28s;
-  min-height: calc(32px + var(--bottom));
-  padding-bottom: 0;
 }
 .notice button:first-child {
   flex: 1;
   text-align: center;
-  padding: 12px 0 12px 20px;
+  padding-block: 10px;
 }
-.notice u {
-  display: inline;
-}
+.notice u { white-space: nowrap; }
 .notice button + button {
   display: grid;
   place-items: center;
-  width: 42px;
+  width: 48px;
+  min-height: 48px;
 }
 .loading,
 .waiting {
@@ -380,28 +387,13 @@
   .fees {
     font-size: 13px;
   }
-  .eventHead {
-    grid-template-columns: 44px 1fr 42px 38px;
-  }
+  .eventHead div { font-size: 14px; line-height: 17px; }
 }
 
 .listing b,
 .tools button,
 .mapToggle {
   font-weight: 600;
-}
-.eventHead button:first-child {
-  transform: translate(-6px, -3px);
-}
-.notice button:first-child {
-  max-width: 348px;
-  margin: auto;
-}
-.notice button + button {
-  min-height: 58px;
-}
-.notice u {
-  white-space: nowrap;
 }
 .stadium span {
   width: 230px;
@@ -442,13 +434,6 @@
     font-size: 13px;
     padding: 0 7px;
   }
-}
-
-.eventHead div,
-.eventHead small {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .realEvent {
@@ -536,8 +521,11 @@
   flex: none;
   transition: height 0.22s ease-out;
 }
+.arena:not(.expanded):has(~ .notice) {
+  height: clamp(145px, 23dvh, 230px);
+}
 .arena.expanded {
-  height: min(48dvh, 465px);
+  height: min(48dvh, 465px, max(145px, 100% - var(--top) - var(--bottom) - 350px));
 }
 .arenaViewport {
   position: absolute;
@@ -696,11 +684,14 @@
   line-height: 1.5;
   text-align: center;
 }
-.eventPage .sheet .filterSubmit {
-  position: sticky;
-  bottom: 0;
-  box-shadow: 0 10px 0 10px white;
+.sheet:has(.filterOptions) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
+.filterOptions { min-height: 0; }
+.sheet .filterSubmit { flex: none; }
+.filterOptions button:focus-visible { outline-offset: -3px; }
 .eventPage .pay {
   font-size: 14px;
   height: 48px;
@@ -734,4 +725,20 @@
   font-size: 15px;
   font-weight: 700;
   color: #0748ac;
+}
+
+@media (max-height: 700px) {
+  .tools { height: 60px; padding-block: 10px; }
+  .arena:not(.expanded) { height: min(26dvh, 172px); }
+}
+
+/* Leave room for a complete first result on short phones with the notice open. */
+@media (max-height: 610px) {
+  .eventHead { padding-block: calc(var(--top) + 5px) 6px; }
+  .arena:not(.expanded):has(~ .notice) { height: 130px; }
+  .tools { height: 54px; padding-block: 7px; }
+  .captureTitle { padding: 8px 12px 5px; }
+  .eventFacts summary { padding-block: 10px; min-height: 40px; }
+  .eventPage .pay { height: 44px; }
+  .listings .listing { height: 64px; }
 }

@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import {
   Bookmark,
   ChevronRight,
-  CircleUserRound,
   EllipsisVertical,
   Search,
   MicVocal,
@@ -21,9 +20,7 @@ import {
   ScrollText,
   Info,
   Landmark,
-  X,
   Check,
-  Tickets,
   Heart as HeartIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -33,10 +30,14 @@ import {
   trending,
   refreshed,
   cities,
-  art,
+  venueDay,
   type Show,
 } from "./events";
 import { MyTickets, TicketEditor, readSeats, storeSeats } from "./tickets";
+import { Sheet } from "./sheet";
+import { Artwork } from "./artwork";
+import { artistIndex, usePreferences } from "./preferences";
+import { TabIcon } from "./tab-icon";
 import { SeatMap } from "./seat-map";
 import { EventPage } from "./event-page";
 
@@ -56,7 +57,7 @@ function Heart({ on = false }: { on?: boolean }) {
 }
 function Pin() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="#22f4e4">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="#76ede2">
       <path d="M4 1h10v10l-5 6-5-6z" />
       <circle cx="9" cy="6" r="2" fill="#131313" />
     </svg>
@@ -176,26 +177,39 @@ export default function MasterTicket() {
     return () => clearTimeout(timer);
   }, [confirmation]);
   const [tab, setTab] = useState(0),
-    [stage, setStage] = useState(0),
-    [city, setCity] = useState(cities[0]);
+    [stage, setStage] = useState(0);
+  const { profile, recent, saved, likes, options, city, inbox, change, unavailable } = usePreferences();
+  const [today, setToday] = useState<string>();
+  useEffect(() => {
+    // All four supported markets use Pacific time, including Las Vegas.
+    const refreshDay = () => setToday(venueDay("America/Los_Angeles"));
+    const timer = window.setInterval(refreshDay, 60_000);
+    const first = window.setTimeout(refreshDay, 0);
+    window.addEventListener("pageshow", refreshDay);
+    document.addEventListener("visibilitychange", refreshDay);
+    return () => {
+      clearTimeout(first);
+      clearInterval(timer);
+      window.removeEventListener("pageshow", refreshDay);
+      document.removeEventListener("visibilitychange", refreshDay);
+    };
+  }, []);
   const [active, setActive] = useState<Show | null>(null),
     [sheet, setSheet] = useState(""),
     [query, setQuery] = useState("");
-  const [recent, setRecent] = useState([0]),
-    [saved, setSaved] = useState<number[]>([]),
-    [likes, setLikes] = useState<number[]>([]);
   const [favorites, setFavorites] = useState(false),
-    [options, setOptions] = useState([0, 1]),
-    [inbox, setInbox] = useState(2);
-  const [profile, setProfile] = useState("Kyle Finberg"),
     [draft, setDraft] = useState(""),
     [menu, setMenu] = useState(0);
   const [visited, setVisited] = useState(false);
 
   useEffect(() => {
+    const eventId = window.history.state?.eventPreview;
     const times = [1300, 2050, 2900].map((t, i) =>
       setTimeout(
-        () => setStage((s) => Math.max(i + 1, s)),
+        () => {
+          if (i === 0 && eventId) setActive(catalog.find((show) => show.id === eventId) ?? null);
+          setStage((s) => Math.max(i + 1, s));
+        },
         matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : t,
       ),
     );
@@ -205,10 +219,14 @@ export default function MasterTicket() {
     // Leaving through the tab bar should consume the preview's back entry, too.
     if (tab === 2 && i !== 2 && window.history.state?.ticketPreview)
       window.history.back();
-    if (tab === i)
-      document
-        .getElementById("panel-" + i)
-        ?.scrollTo({ top: 0, behavior: "smooth" });
+    if (tab === i) {
+      const panel = document.getElementById("panel-" + i);
+      const scroller = panel?.querySelector(".walletBody") ?? panel;
+      scroller?.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    } else setConfirmation("");
     if (i !== 2) setSeatNotice("");
     setTab(i);
     setSheet("");
@@ -236,8 +254,47 @@ export default function MasterTicket() {
     );
     navigate(2);
   }
+  // Give an event one history entry, even when opening its seat map.
+  // The on-screen Back control must also work in restricted web views.
+  useEffect(() => {
+    function pop() {
+      const id = window.history.state?.eventPreview;
+      const show = catalog.find((item) => item.id === id);
+      setMapOpen(null);
+      setSheet("");
+      if (active && !show) setVisited(true);
+      setActive(show ?? null);
+    }
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, [active]);
+  function closeEvent() {
+    setVisited(true);
+    setActive(null);
+    if (window.history.state?.eventPreview) {
+      if (window.history.state.previewLayer) {
+        // Saving the map goes straight to My Tickets, skipping the event.
+        window.history.replaceState({}, "");
+        window.history.go(-2);
+      } else window.history.back();
+    }
+  }
+  const [eventOpener, setEventOpener] = useState<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (!active && eventOpener?.isConnected) eventOpener.focus({ preventScroll: true });
+  }, [active, eventOpener]);
   function open(i: number) {
-    setRecent((ids) => [i, ...ids.filter((n) => n !== i)].slice(0, 8));
+    setEventOpener(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+    if (!active && !window.history.state?.eventPreview) {
+      try {
+        const entry = { eventPreview: catalog[i].id };
+        if (window.history.state?.previewLayer) window.history.replaceState(entry, "");
+        else window.history.pushState(entry, "");
+      } catch {
+        // Standalone browsers may restrict history changes.
+      }
+    }
+    change({ recent: [i, ...recent.filter((n) => n !== i)].slice(0, 8) });
     setActive(catalog[i]);
     setSheet("");
   }
@@ -247,21 +304,27 @@ export default function MasterTicket() {
     setSheet(title);
   }
   function bookmark(i: number) {
-    setSaved((list) => toggle(list, i));
+    change({ saved: toggle(saved, i) });
   }
   function favorite(i: number) {
-    setLikes((list) => toggle(list, i));
+    change({ likes: toggle(likes, artistIndex(i)) });
   }
   function list(ids: number[], hearts = false) {
     return ids.map((i) => {
       const show = catalog[i],
-        on = (hearts ? likes : saved).includes(i);
+        on = hearts ? likes.includes(artistIndex(i)) : saved.includes(i);
+      const alternate = !hearts && ids.some((other) => {
+        const event = catalog[other];
+        return other !== i && event.name === show.name && event.localDate === show.localDate &&
+          event.time === show.time && event.venue === show.venue;
+      });
       return (
         <div className="row" key={i}>
           <button className="rowMain" onClick={() => open(i)}>
-            <span className="picture" style={art(show)} />
+            <Artwork show={show} />
             <span>
-              <strong>{show.name}</strong>
+              <strong>{alternate ? show.title : show.name}</strong>
+              {alternate && <small>{show.status === "offsale" ? "Off sale" : show.status === "onsale" ? "On sale" : "Check event"}</small>}
               <small>
                 {hearts
                   ? show.genre
@@ -299,9 +362,9 @@ export default function MasterTicket() {
           return (
             <div className={"recentCard " + show.id} key={i}>
               <button onClick={() => open(i)} aria-label={show.title}>
-                <span className="picture" style={art(show)}>
+                <Artwork show={show}>
                   <span>{show.date}</span>
-                </span>
+                </Artwork>
                 <strong>{show.title}</strong>
                 <small>
                   {show.time} • {show.venue}
@@ -326,14 +389,15 @@ export default function MasterTicket() {
   function panel(i: number) {
     return {
       hidden: tab !== i,
+      inert: !!active || stage === 0,
       id: "panel-" + i,
       className: "panel scroll " + ["home", "watch", "wallet", "account"][i],
     };
   }
-  const { featured, lastMinute, more, local } = lineup(city);
+  const { featured, lastMinute, more, local } = lineup(city, today);
   const results = catalog
     .filter((s) =>
-      [s.title, s.name, s.genre, s.venue, s.city, s.localDate, s.date]
+      [s.title, s.name, s.genre, s.venue, s.city, s.localDate, s.date, ...s.lineup]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -363,7 +427,7 @@ export default function MasterTicket() {
               return (
                 <div className={"feature " + s.id} key={i}>
                   <button onClick={() => open(i)}>
-                    <span className="picture" style={art(s)} />
+                    <Artwork show={s} />
                     <strong>
                       {artistFirst ? (
                         <>
@@ -420,7 +484,7 @@ export default function MasterTicket() {
                   <div className="row" key={i}>
                     <button className="rowMain" onClick={() => open(i)}>
                       <span className="rank">0{start + n + 1}</span>
-                      <span className="picture" style={art(catalog[i])} />
+                      <Artwork show={catalog[i]} />
                       <span>
                         <strong>{catalog[i].name}</strong>
                         <small>
@@ -432,10 +496,10 @@ export default function MasterTicket() {
                     <button
                       className="mark"
                       aria-label={"Favorite " + catalog[i].name}
-                      aria-pressed={likes.includes(i)}
+                      aria-pressed={likes.includes(artistIndex(i))}
                       onClick={() => favorite(i)}
                     >
-                      <Heart on={likes.includes(i)} />
+                      <Heart on={likes.includes(artistIndex(i))} />
                     </button>
                   </div>
                 ))}
@@ -453,8 +517,8 @@ export default function MasterTicket() {
           </section>
         )}
         <section>
-          <Heading title="Coming Up" action={() => promptFor("Coming Up")} />
-          {rail(lastMinute)}
+          <Heading title="Coming Up" action={lastMinute.length ? () => promptFor("Coming Up") : undefined} />
+          {lastMinute.length ? rail(lastMinute) : <p>No upcoming dates in this saved event list.</p>}
         </section>
         <section>
           <Heading title="More Shows Near You" />
@@ -525,7 +589,7 @@ export default function MasterTicket() {
             <Heading
               title="Recently Browsed Events"
               label="Clear"
-              action={() => setRecent([])}
+              action={() => change({ recent: [] })}
             />
             {list(recent)}
           </section>
@@ -538,7 +602,7 @@ export default function MasterTicket() {
             undo={
               previousSeats ? () => switchSeats(previousSeats, true) : undefined
             }
-            openMap={() => openMap()}
+            openMap={() => openMap(seats[0].Section, seats[0].Row)}
             seats={seats}
             help={() => promptFor("Need Help?")}
           />
@@ -548,6 +612,7 @@ export default function MasterTicket() {
         <header>
           <h1>{profile}</h1>
           <small>kylefinberg@icloud.com</small>
+          {unavailable && <small role="status">Changes last until you reload this page.</small>}
         </header>
         {groups.map(([title, items]) => (
           <section key={title}>
@@ -561,7 +626,7 @@ export default function MasterTicket() {
                   role={perm ? "switch" : undefined}
                   aria-checked={perm ? options.includes(i) : undefined}
                   onClick={() => {
-                    if (perm) setOptions((a) => toggle(a, i));
+                    if (perm) change({ options: toggle(options, i) });
                     else if (text === "Favorites") {
                       setFavorites(true);
                       navigate(1);
@@ -579,7 +644,7 @@ export default function MasterTicket() {
           </section>
         ))}
       </div>
-      <nav>
+      <nav inert={!!active || stage === 0} aria-label="Main navigation">
         {tabs.map((t, i) => (
           <button
             key={t}
@@ -587,21 +652,11 @@ export default function MasterTicket() {
             aria-label={t}
             onClick={() => navigate(i)}
           >
-            <span>
-              {
-                [
-                  <b key="home">T</b>,
-                  <Bookmark
-                    key="w"
-                    fill={tab === 1 ? "currentColor" : "none"}
-                  />,
-                  <Tickets key="t" />,
-                  <CircleUserRound key="a" />,
-                ][i]
-              }
+            <span className="tabIcon" aria-hidden="true">
+              <TabIcon index={i} active={tab === i} />
               {i === 3 && !!inbox && <em>{inbox}</em>}
             </span>
-            {t}
+            <span className="tabLabel">{t}</span>
           </button>
         ))}
       </nav>
@@ -619,10 +674,7 @@ export default function MasterTicket() {
           show={active}
           saved={saved.includes(active.index)}
           toggle={() => bookmark(active.index)}
-          close={() => {
-            setVisited(true);
-            setActive(null);
-          }}
+          close={closeEvent}
           openMap={openMap}
           quick={visited}
           more={() => {
@@ -646,8 +698,7 @@ export default function MasterTicket() {
             setPreviousSeats(null);
             setSeatNotice("");
             setMapOpen(null);
-            if (active) setVisited(true);
-            setActive(null);
+            if (active) closeEvent();
             navigate(2);
             setConfirmation(
               stored ? "Seat preview saved" : "Changes last until reload",
@@ -662,23 +713,11 @@ export default function MasterTicket() {
         </div>
       )}
       {sheet && (
-        <div className="scrim" onClick={() => setSheet("")}>
-          <div
-            className="sheet scroll"
-            role="dialog"
-            aria-label={sheet}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <header>
-              <h2>{sheet}</h2>
-              <button aria-label="Close" onClick={() => setSheet("")}>
-                <X />
-              </button>
-            </header>
+        <Sheet title={sheet} close={() => setSheet("")}>
             {sheet === "Search" && (
               <>
                 <input
-                  autoFocus
+                  aria-label="Search artists, venues or cities"
                   type="search"
                   placeholder="Search artists, venues or cities"
                   value={query}
@@ -697,7 +736,7 @@ export default function MasterTicket() {
                   className="option"
                   key={c}
                   onClick={() => {
-                    setCity(c);
+                    change({ city: c });
                     document.getElementById("panel-0")?.scrollTo(0, 0);
                     setSheet("");
                   }}
@@ -724,7 +763,7 @@ export default function MasterTicket() {
                 <button
                   className="primary"
                   onClick={() => {
-                    setInbox(0);
+                    change({ inbox: 0 });
                     setSheet("");
                   }}
                 >
@@ -760,7 +799,7 @@ export default function MasterTicket() {
                     setSheet("");
                   }}
                 >
-                  {likes.includes(menu) ? "Remove favorite" : "Add favorite"}
+                  {likes.includes(artistIndex(menu)) ? "Remove favorite" : "Add favorite"}
                   <Heart />
                 </button>
               </>
@@ -772,7 +811,7 @@ export default function MasterTicket() {
                 seats={seats}
                 profile={profile}
                 save={(next, name, stored) => {
-                  setProfile(name);
+                  change({ profile: name });
                   setPreviousSeats(null);
                   setSeatNotice("");
                   setSeats(next);
@@ -787,7 +826,9 @@ export default function MasterTicket() {
             )}
             {sheet === "Give Us Feedback" && (
               <>
+                <p>This is a preview. Feedback won’t be sent or saved.</p>
                 <input
+                  aria-label="Your feedback"
                   placeholder="Your feedback"
                   value={draft}
                   maxLength={48}
@@ -803,8 +844,7 @@ export default function MasterTicket() {
               </>
             )}
             {info[sheet] && <p>{info[sheet]}</p>}
-          </div>
-        </div>
+        </Sheet>
       )}
     </main>
   );

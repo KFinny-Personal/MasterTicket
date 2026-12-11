@@ -59,6 +59,8 @@ export function TicketCarousel({ index, onChange, onBack, children }: CarouselPr
       return;
     }
     if (e.button !== 0 || drag.current) return;
+    // Pointer capture would redirect a mouse click on the price link to the rail.
+    if (e.target instanceof Element && e.target.closest("a, button")) return;
     const rail = track.current!;
     const viewport = e.currentTarget.getBoundingClientRect();
     const rect = rail.getBoundingClientRect();
