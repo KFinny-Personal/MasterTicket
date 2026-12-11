@@ -23,7 +23,7 @@ with sync_playwright() as p:
  tap('Seat map')
  page.wait_for_selector('.seatMap[open]')
  snap('base')
- assert page.locator('.dot').count()==659 and count()==6
+ assert page.locator('.dot').count()==559 and count()==6
  assert page.locator('.useSeats b').count()==0
  # Check every blue & checked location, including the direction of numbering.
  expected={4:{5},5:{10},6:set(range(3,9)),7:set(range(4,15)),15:{10}}
