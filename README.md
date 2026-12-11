@@ -26,3 +26,9 @@ Run `npm run typecheck` and `npm run build` to check the app and generate a stat
 The browser does not need an API key. Only the local Discovery refresh tool requires one. Use `npm run events:key` to set it privately and `npm run events:refresh` to update the snapshot. Keep keys out of source files, client environment variables and static exports. GitHub Actions secrets are separate from local settings.
 
 The web app is a standalone frontend. The separate Hi.Events installation and Docker are not runtime dependencies. The original template license is preserved. Third-party names, images and fonts remain subject to their respective rights.
+
+## GitHub Pages preview
+
+[Open the interactive sample](https://kfinny-personal.github.io/MasterTicket/). This branch contains the source for the sample carousel. The public Pages site serves a separate static export from the `gh-pages` branch. It has no runtime secrets or backend.
+
+Run `npm run build:pages` to build the preview with the repository path prefix. To check that exact export, serve the contents of `out/` under `/MasterTicket/`. For ordinary local development use `npm run dev` at the root URL. The Pages build uses the checked-in event snapshot and requires no API credentials.

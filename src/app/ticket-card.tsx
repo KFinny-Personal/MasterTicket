@@ -1,52 +1,48 @@
-import { CalendarDays, MapPin } from "lucide-react";
+import { Ticket } from "lucide-react";
 import { catalog } from "./events";
 import type { Seat } from "./tickets";
 
-// Upcoming paints the same local artwork before the carousel opens.
-export const ticketArt = { backgroundImage: "url(/photos/summit.webp)" };
-const show = catalog[0];
+// The same local artwork is already loaded on Upcoming.
+export const ticketArt = { backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/summit.webp)" };
 const fields = ["Section", "Row", "Seat"] as const;
 
 export function TicketCard({
   seat,
   price,
+  position,
 }: {
   seat: Seat;
   price: string;
+  position: string;
 }) {
   return (
     <div className="ticketCard">
-      <div className="picture" style={ticketArt}>
-        <h2>{show.name}</h2>
-        <p>CTRL ESCAPE TOUR</p>
+      <div className="ticketBrand">masterticket</div>
+      <div className="ticketPosition">
+        <Ticket size={15} aria-hidden="true" />
+        {position}
       </div>
-      <div className="seatInfo">
-        {fields.map((field) => (
-          <div key={field}>
-            {field}
-            <strong className={seat[field].length > 4 ? "longValue" : ""}>
-              {seat[field]}
-            </strong>
-          </div>
-        ))}
+      <div className="ticketArtwork">
+        <div className="sampleGraphic">
+          <strong>SAMPLE</strong>
+          <span>Not valid for entry</span>
+        </div>
+        <div className="picture" style={ticketArt} />
       </div>
       <div className="passInfo">
-        <p>
-          <CalendarDays aria-hidden="true" size={19} />
-          {show.date} · {show.time}
-        </p>
-        <p>
-          <MapPin aria-hidden="true" size={19} />
-          {show.venue}
-        </p>
-        <div className="seatSummary">
-          <span>{price ? "Standard Adult" : "Selected seat"}</span>
-          <b>{price || "Price unknown"}</b>
+        <h2>{price ? "Standard Adult" : "Selected seat"}</h2>
+        <p>{price || "Price unknown"}</p>
+        <div className="seatInfo">
+          {fields.map((field) => (
+            <div key={field}>
+              {field}
+              <strong className={seat[field].length > 4 ? "longValue" : ""}>
+                {seat[field]}
+              </strong>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className="sampleGraphic">
-        <strong>SAMPLE</strong>
-        <span>Not valid for entry</span>
+        <div className="ticketVenue">{catalog[0].venue}</div>
       </div>
     </div>
   );

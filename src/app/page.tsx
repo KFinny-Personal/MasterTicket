@@ -358,12 +358,20 @@ export default function MasterTicket() {
             {featured.map((i) => {
               const s = catalog[i],
                 [, num, month] = s.date.split(" ");
+              const artistPrefix = s.name + " - ";
+              const artistFirst = s.title.toLowerCase().startsWith(artistPrefix.toLowerCase());
               return (
                 <div className={"feature " + s.id} key={i}>
                   <button onClick={() => open(i)}>
                     <span className="picture" style={art(s)} />
                     <strong>
-                      <span>{s.title}</span>
+                      {artistFirst ? (
+                        <>
+                          {s.name}
+                          <br />
+                          {s.title.slice(artistPrefix.length)}
+                        </>
+                      ) : s.title}
                     </strong>
                     <span className="details">
                       <span className="date">
@@ -377,7 +385,10 @@ export default function MasterTicket() {
                         </span>
                         <small>
                           <Pin />
-                          {s.city}, {s.state} · {s.venue}
+                          {s.venue.startsWith(s.city + " ")
+                            ? s.venue
+                            : [s.city, s.state].filter(Boolean).join(", ") +
+                              " · " + s.venue}
                         </small>
                       </span>
                     </span>
