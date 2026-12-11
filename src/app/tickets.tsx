@@ -16,15 +16,18 @@ const history = [
 ];
 const fields = ["Section", "Row", "Seat"] as const;
 export type Seat = Record<(typeof fields)[number], string>;
-const defaults: Seat[] = ["9", "10", "11", "12"].map((Seat) => ({
-  Section: "107A",
+export const defaults: Seat[] = ["2", "5", "4", "3", "1"].map((Seat) => ({
+  Section: "107B",
   Row: "2",
   Seat,
 }));
-const key = "masterticket.unreserved.summit.v2";
-function listedPrice(seat: Seat) {
-  return seat.Section === "107A" && seat.Row === "2" &&
-    ["9", "10", "11"].includes(seat.Seat) ? "$137.24" : "";
+const key = "masterticket.preview.107b.v3";
+export function listedPrice(seat: Seat) {
+  return seat.Section === "107B" &&
+    seat.Row === "2" &&
+    ["1", "2", "3", "4", "5"].includes(seat.Seat)
+    ? "$137.24"
+    : "";
 }
 const valid = (value: unknown) =>
   typeof value === "string" &&
@@ -36,7 +39,8 @@ export function readSeats(): Seat[] {
     const saved = JSON.parse(localStorage.getItem(key) || "null");
     if (
       Array.isArray(saved) &&
-      saved.length === defaults.length &&
+      saved.length > 0 &&
+      saved.length <= 8 &&
       saved.every((s) => s && fields.every((field) => valid(s[field])))
     )
       return saved;
@@ -44,6 +48,14 @@ export function readSeats(): Seat[] {
     /* The in-memory tickets are still available when storage is blocked. */
   }
   return defaults;
+}
+export function storeSeats(next: Seat[]) {
+  try {
+    localStorage.setItem(key, JSON.stringify(next));
+    return true;
+  } catch {
+    return false;
+  }
 }
 type EditorProps = {
   seats: Seat[];
@@ -66,12 +78,7 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
           Row: s.Row.trim().toUpperCase(),
           Seat: s.Seat.trim().toUpperCase(),
         }));
-        let stored = false;
-        try {
-          localStorage.setItem(key, JSON.stringify(next));
-          stored = true;
-        } catch {}
-        save(next, name.trim(), stored);
+        save(next, name.trim(), storeSeats(next));
       }}
     >
       <div className="editShow">
@@ -80,7 +87,7 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
           <h2>John Summit</h2>
           <small>Fri, Dec 11 · 8:00 PM</small>
         </div>
-        <span className="sample">NOT RESERVED</span>
+        <span className="sample">SEAT PREVIEW</span>
       </div>
       <div className="editorGrid">
         <span>Ticket</span>
@@ -136,15 +143,24 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
 
 export function MyTickets({
   help,
+  openMap,
   seats,
 }: {
   help: () => void;
+  openMap: () => void;
   seats: Seat[];
 }) {
   const [past, setPast] = useState(false),
     [index, setIndex] = useState<number | null>(null),
     [loading, setLoading] = useState(true);
   const [leaving, setLeaving] = useState(false);
+  const [direction, setDirection] = useState("forward");
+  function move(next: number) {
+    if (index === null || next === index || next < 0 || next >= seats.length)
+      return;
+    setDirection(next > index ? "forward" : "backward");
+    setIndex(next);
+  }
   const start = useRef({ x: 0, y: 0 });
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 600);
@@ -162,7 +178,9 @@ export function MyTickets({
   return (
     <>
       <header className="walletHeader" inert={seat !== null}>
-        <span />
+        <button className="mapLink" onClick={openMap}>
+          Seat map
+        </button>
         <h1>My Events</h1>
         <button onClick={help}>Help</button>
       </header>
@@ -201,7 +219,7 @@ export function MyTickets({
             >
               <span className="picture" style={art(show)}>
                 <b>Fri 11 Dec</b>
-                <span className="sample">NOT RESERVED</span>
+                <span className="sample">SEAT PREVIEW</span>
               </span>
               <span className="walletText">
                 <strong>JOHN SUMMIT: CTRL ESCAPE TOUR</strong>
@@ -221,15 +239,22 @@ export function MyTickets({
                     <Armchair size={21} />
                   </span>
                   <span>
-                    <b>Sec {s.Section} · Row {s.Row} · Seat {s.Seat}</b>
-                    <small>Standard Adult</small>
+                    <b>
+                      Sec {s.Section} · Row {s.Row} · Seat {s.Seat}
+                    </b>
+                    <small>
+                      {listedPrice(s) ? "Standard Adult" : "Seat preview"}
+                    </small>
                   </span>
                   <strong className="seatPrice">{listedPrice(s)}</strong>
                   <ChevronRight size={20} />
                 </button>
               ))}
             </div>
-            <div className="entryWarning"><Ban size={17} />Not valid for entry</div>
+            <div className="entryWarning">
+              <Ban size={17} />
+              Not valid for entry
+            </div>
           </section>
         )}
       </div>
@@ -248,7 +273,7 @@ export function MyTickets({
             if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
             if (start.current.x < 32 && dx > 0) back();
             else
-              setIndex(
+              move(
                 Math.max(
                   0,
                   Math.min(seats.length - 1, index + (dx < 0 ? 1 : -1)),
@@ -271,12 +296,12 @@ export function MyTickets({
             />
             <div className="passInfo">
               <div className="sampleRow">
-                <span className="sample">NOT RESERVED</span>
+                <span className="sample">SEAT PREVIEW</span>
                 <div className="pager">
                   <button
                     disabled={index === 0}
                     aria-label="Previous ticket"
-                    onClick={() => setIndex(index - 1)}
+                    onClick={() => move(index - 1)}
                   >
                     <ChevronLeft />
                   </button>
@@ -286,7 +311,7 @@ export function MyTickets({
                   <button
                     disabled={index === seats.length - 1}
                     aria-label="Next ticket"
-                    onClick={() => setIndex(index + 1)}
+                    onClick={() => move(index + 1)}
                   >
                     <ChevronRight />
                   </button>
@@ -297,7 +322,7 @@ export function MyTickets({
                 <p>Fri, Dec 11 · {show.time}</p>
                 <p>{show.venue}</p>
               </div>
-              <div className="seatInfo" key={index}>
+              <div className={"seatInfo " + direction} key={index}>
                 {fields.map((f) => (
                   <div key={f}>
                     {f === "Section" ? "SEC" : f.toUpperCase()}
@@ -308,9 +333,17 @@ export function MyTickets({
                 ))}
               </div>
               <div className="seatSummary">
-                <div><span>Standard Adult</span><b>{listedPrice(seat)}</b></div>
-                <div className="entryWarning"><Ban size={18} />Not valid for entry</div>
-                <p>This seat has not been reserved or purchased.</p>
+                <div>
+                  <span>
+                    {listedPrice(seat) ? "Standard Adult" : "Seat preview"}
+                  </span>
+                  <b>{listedPrice(seat) || "Price unknown"}</b>
+                </div>
+                <div className="entryWarning">
+                  <Ban size={18} />
+                  Not valid for entry
+                </div>
+                <p>This preview is for planning only.</p>
               </div>
             </div>
           </div>

@@ -833,3 +833,13 @@ nav em {
     padding-bottom: max(0px, calc(var(--bottom) - 12px));
   }
 }
+.segments {position:relative;isolation:isolate}
+.segments:before {content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:22px;background:var(--purple);transition:transform .22s ease-out;z-index:-1}
+.segments:has(button:last-child[aria-pressed=true]):before {transform:translateX(100%)}
+.segments button[aria-pressed=true] {background:transparent}
+.segments button {transition:color .2s ease-out}
+nav button span, .mark svg {transition:transform .2s ease-out}
+nav button:active span,.mark:active svg {transform:scale(.88)}
+.mark[aria-pressed=true] svg {animation:markSaved .3s cubic-bezier(.1,.85,.25,1)}
+@keyframes markSaved {from {transform:scale(.7)} 65% {transform:scale(1.12)}}
+.sheet {animation-timing-function:cubic-bezier(.1,.85,.25,1)}

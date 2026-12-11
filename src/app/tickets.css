@@ -49,7 +49,7 @@
 }
 .walletTabs button[aria-pressed="true"] {
   color: white;
-  border-color: white;
+  border-color: transparent;
   font-weight: 700;
 }
 .walletBody {
@@ -62,7 +62,7 @@
   display: block;
   margin: 58px auto;
   color: #777;
-  animation: spin 0.84s linear infinite;
+  animation: spin 0.75s linear infinite;
 }
 @keyframes spin {
   to {
@@ -96,8 +96,8 @@
 }
 .sample {
   display: inline-block;
-  background: #ffd400;
-  color: black;
+  background: #ecf3ff;
+  color: #1145a6;
   border-radius: 6px;
   padding: 5px 9px;
   letter-spacing: 1px;
@@ -451,12 +451,12 @@
   min-height: min(100%, 740px);
 }
 .eventCard .eventCover, .eventCard > .entryWarning {flex: none}
-.eventCard .picture {height: clamp(158px, 22.5vh, 220px)}
+.eventCard .picture {height: clamp(152px, 20vh, 195px)}
 .eventCard .walletText {padding-block: 17px; font-size: 15px}
 .eventCard .walletText strong {font-size: clamp(17px, 4.3vw, 19px)}
 .eventCard .seatList {
   display: grid;
-  grid-template-rows: repeat(4, minmax(64px, 1fr));
+  grid-auto-rows: minmax(56px, 1fr);
   flex: 1 0 auto;
 }
 @media (min-width: 410px) {
@@ -469,3 +469,19 @@
   .eventCard .picture {height: clamp(140px, 19vh, 165px)}
   .eventCard .walletText {padding-block: 12px}
 }
+.walletHeader button.mapLink {justify-self:start;font-size:15px;font-weight:600}
+.walletTabs {position:relative}
+.walletTabs::after {content:"";position:absolute;height:3px;background:white;bottom:0;left:0;width:50%;transition:transform .2s ease-out}
+.walletTabs:has(button:last-child[aria-pressed=true])::after {transform:translateX(100%)}
+.walletTabs button {transition:color .2s ease-out}
+.seatInfo {animation:pageSeat .24s ease-out both;--offset:12%}
+.seatInfo.backward {--offset:-12%}
+@keyframes pageSeat {from{transform:translate3d(var(--offset),0,0);opacity:.3}}
+.passInfo {overflow:hidden}
+.seatList button {padding-block:8px;transition:background-color .2s,opacity .16s}
+.seatList button:active {background:#f1f5ff}
+.eventCard .walletText {padding-block:14px}
+.seatList button > svg {width:17px}
+.eventCard .walletText strong {font-size:clamp(15px,4.05vw,18px)}
+.eventCard .walletText span {font-size:14px}
+.savedNotice {z-index:6}

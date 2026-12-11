@@ -410,3 +410,11 @@
 .venue {
   background: #e8e8e8;
 }
+.tools:has(.openSection) button {padding:0 12px;justify-content:center;flex:auto;gap:5px;white-space:nowrap}
+.tools .openSection:first-child {background:#eff4ff;border-color:#b8cdfb;color:#074abf;font-weight:700}
+.stadium span {transition-duration:.2s}
+.stadium, .listings {animation:appear .3s ease-in both}
+.skeleton i {animation:shine 2s .9s ease-in-out infinite}
+@media (max-width:365px) {.tools:has(.openSection){gap:5px;padding-inline:10px}.tools:has(.openSection) button{font-size:13px;padding:0 7px}}
+
+.eventHead div,.eventHead small{min-width:0;overflow:hidden;text-overflow:ellipsis}

@@ -22,6 +22,7 @@ export type EventProps = {
   toggle: () => void;
   close: () => void;
   quick: boolean;
+  openMap: () => void;
   more: () => void;
   info: (title: string) => void;
 };
@@ -163,6 +164,7 @@ export function EventPage({
   toggle,
   close,
   quick,
+  openMap,
   more,
   info,
 }: EventProps) {
@@ -253,6 +255,11 @@ export function EventPage({
             <Venue select={apply} />
           )}
           <div className="tools">
+            {show.index === 0 && (
+              <button className="openSection" onClick={openMap}>
+                Seat map
+              </button>
+            )}
             <button onClick={() => setSheet("Quantity")}>
               {amount} Ticket{amount === 1 ? "" : "s"}
               <ChevronDown size={19} />

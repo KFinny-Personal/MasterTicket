@@ -36,7 +36,8 @@ import {
   art,
   type Show,
 } from "./events";
-import { MyTickets, TicketEditor, readSeats } from "./tickets";
+import { MyTickets, TicketEditor, readSeats, storeSeats } from "./tickets";
+import { SeatMap } from "./seat-map";
 import { EventPage } from "./event-page";
 
 function Heart({ on = false }: { on?: boolean }) {
@@ -146,6 +147,7 @@ function toggle(ids: number[], i: number) {
   return ids.includes(i) ? ids.filter((n) => n !== i) : [...ids, i];
 }
 export default function MasterTicket() {
+  const [mapOpen, setMapOpen] = useState(false);
   const [seats, setSeats] = useState(readSeats);
   const [confirmation, setConfirmation] = useState("");
   useEffect(() => {
@@ -468,7 +470,11 @@ export default function MasterTicket() {
       </div>
       <div {...panel(2)}>
         {tab === 2 && (
-          <MyTickets seats={seats} help={() => promptFor("Need Help?")} />
+          <MyTickets
+            openMap={() => setMapOpen(true)}
+            seats={seats}
+            help={() => promptFor("Need Help?")}
+          />
         )}
       </div>
       <div {...panel(3)}>
@@ -550,6 +556,7 @@ export default function MasterTicket() {
             setVisited(true);
             setActive(null);
           }}
+          openMap={() => setMapOpen(true)}
           quick={visited}
           more={() => {
             setMenu(active.index);
@@ -558,7 +565,24 @@ export default function MasterTicket() {
           info={promptFor}
         />
       )}
-      {confirmation && tab === 3 && !sheet && (
+      {mapOpen && (
+        <SeatMap
+          seats={seats}
+          dismiss={() => setMapOpen(false)}
+          apply={(next) => {
+            const stored = storeSeats(next);
+            setSeats(next);
+            setMapOpen(false);
+            if (active) setVisited(true);
+            setActive(null);
+            navigate(2);
+            setConfirmation(
+              stored ? "Seat preview saved" : "Changes last until reload",
+            );
+          }}
+        />
+      )}
+      {confirmation && (tab === 3 || tab === 2) && !sheet && (
         <div className="savedNotice" role="status">
           <Check size={18} />
           {confirmation}
