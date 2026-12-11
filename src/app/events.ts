@@ -63,7 +63,16 @@ export function lineup(city: string) {
   const m =
     snapshot.markets.find((m) => m.name === city) ?? snapshot.markets[0];
   const popular = indices(m.popular);
+  // Lead the LA rail with the same Friday show as My Tickets.
+  // Keep Saturday searchable without showing two Summit cards in this rail.
   const featured = popular.slice(0, 6);
+  if (m.name === "Los Angeles, California, US") {
+    const summit = featured.findIndex((i) => catalog[i].name === pin.name);
+    if (summit > 0) featured[summit] = featured[0];
+    if (summit < 0) featured.unshift(0);
+    else featured[0] = 0;
+    featured.length = Math.min(featured.length, 6);
+  }
   const soon = indices(m.upcoming);
   const lastMinute = soon.filter(
     (i, n) => soon.findIndex((j) => catalog[j].name === catalog[i].name) === n,
