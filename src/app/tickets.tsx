@@ -95,7 +95,8 @@ function sameGroup(a: Seat[], b: Seat[]) {
 }
 
 type EditorProps = {
-  switchSeats: (seats: Seat[]) => void;
+  previous: Seat[] | null;
+  switchSeats: (seats: Seat[], undo?: boolean) => void;
   seats: Seat[];
   profile: string;
   save: (seats: Seat[], name: string, stored: boolean) => void;
@@ -105,24 +106,10 @@ export function TicketEditor({
   profile,
   save,
   switchSeats,
+  previous,
 }: EditorProps) {
   const [draft, setDraft] = useState(seats);
   const [name, setName] = useState(profile);
-  const [previous, setPrevious] = useState<Seat[] | null>(null);
-  const [notice, setNotice] = useState("");
-  function applyGroup(next: Seat[], undo = false) {
-    const stored = storeSeats(next);
-    setPrevious(undo ? null : seats);
-    setDraft(next);
-    switchSeats(next);
-    setNotice(
-      stored
-        ? undo
-          ? "Previous seats restored"
-          : "Saved 5 seats in Row " + next[0].Row
-        : "Updated until reload. Storage is unavailable.",
-    );
-  }
   const ready =
     !!name.trim() && draft.every((s) => fields.every((f) => valid(s[f])));
   return (
@@ -157,7 +144,7 @@ export function TicketEditor({
           <h2>Switch all 5</h2>
           <strong>Section 107B</strong>
         </div>
-        <small>Tap a row to save five previews on this device.</small>
+        <small>Tap a row to save all five and open My Tickets.</small>
         {presets.map(({ range, groups }) => (
           <div
             className="quickGroup"
@@ -182,9 +169,7 @@ export function TicketEditor({
                     type="button"
                     aria-label={"Row " + group.row + ", seats " + range}
                     aria-pressed={current}
-                    onClick={() => {
-                      if (!current) applyGroup(group.seats);
-                    }}
+                    onClick={() => switchSeats(group.seats)}
                   >
                     {current && <Check size={13} aria-hidden="true" />}
                     <span>Row</span>
@@ -196,11 +181,9 @@ export function TicketEditor({
           </div>
         ))}
         <div className="quickFeedback">
-          <span role="status">
-            {notice || "Saved seat map · No reservations"}
-          </span>
+          <span role="status">Saved seat map · No reservations</span>
           {previous && (
-            <button type="button" onClick={() => applyGroup(previous, true)}>
+            <button type="button" onClick={() => switchSeats(previous, true)}>
               <Undo2 size={16} />
               Undo
             </button>
@@ -261,17 +244,21 @@ export function TicketEditor({
 }
 
 export function MyTickets({
+  notice,
+  undo,
   help,
   openMap,
   seats,
 }: {
+  notice: string;
+  undo?: () => void;
   help: () => void;
   openMap: () => void;
   seats: Seat[];
 }) {
   const [past, setPast] = useState(false),
     [index, setIndex] = useState<number | null>(null),
-    [loading, setLoading] = useState(true);
+    [loading, setLoading] = useState(!notice);
   const [leaving, setLeaving] = useState(false);
   const [direction, setDirection] = useState("forward");
   function move(next: number) {
@@ -375,6 +362,20 @@ export function MyTickets({
           </section>
         )}
       </div>
+      {notice && !past && index === null && (
+        <div className="seatResult">
+          <span role="status">
+            <Check size={17} aria-hidden="true" />
+            {notice}
+          </span>
+          {undo && (
+            <button type="button" onClick={undo}>
+              <Undo2 size={16} aria-hidden="true" />
+              Undo
+            </button>
+          )}
+        </div>
+      )}
       {index !== null && seat && (
         <article
           className={"pass" + (leaving ? " closing" : "")}
@@ -454,9 +455,8 @@ export function MyTickets({
                   </span>
                   <b>{listedPrice(seat) || "Price unknown"}</b>
                 </div>
-                <div className="demoGraphic">
-                  <strong>DEMO</strong>
-                  <small>Cannot be scanned for entry</small>
+                <div className="sampleGraphic">
+                  <strong>SAMPLE</strong>
                 </div>
               </div>
             </div>

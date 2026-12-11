@@ -162,6 +162,13 @@ export default function MasterTicket() {
     setMapOpen({ section, row, from, count });
   }
   const [seats, setSeats] = useState(readSeats);
+  const [previousSeats, setPreviousSeats] = useState<typeof seats | null>(null);
+  const [seatNotice, setSeatNotice] = useState("");
+  useEffect(() => {
+    if (!seatNotice) return;
+    const timer = setTimeout(() => setSeatNotice(""), 6000);
+    return () => clearTimeout(timer);
+  }, [seatNotice]);
   const [confirmation, setConfirmation] = useState("");
   useEffect(() => {
     if (!confirmation) return;
@@ -199,8 +206,32 @@ export default function MasterTicket() {
       document
         .getElementById("panel-" + i)
         ?.scrollTo({ top: 0, behavior: "smooth" });
+    if (i !== 2) setSeatNotice("");
     setTab(i);
     setSheet("");
+  }
+  function switchSeats(next: typeof seats, undo = false) {
+    const stored = storeSeats(next);
+    const changed =
+      next.length !== seats.length ||
+      next.some(
+        (s, i) =>
+          s.Section !== seats[i].Section ||
+          s.Row !== seats[i].Row ||
+          s.Seat !== seats[i].Seat,
+      );
+    if (undo) setPreviousSeats(null);
+    else if (changed) setPreviousSeats(seats);
+    setSeats(next);
+    setConfirmation("");
+    setSeatNotice(
+      !stored
+        ? "Changes last until reload"
+        : undo
+          ? "Previous seats restored"
+          : "Row " + next[0].Row + " · All 5 previews saved",
+    );
+    navigate(2);
   }
   function open(i: number) {
     setRecent((ids) => [i, ...ids.filter((n) => n !== i)].slice(0, 8));
@@ -489,6 +520,10 @@ export default function MasterTicket() {
       <div {...panel(2)}>
         {tab === 2 && (
           <MyTickets
+            notice={seatNotice}
+            undo={
+              previousSeats ? () => switchSeats(previousSeats, true) : undefined
+            }
             openMap={() => openMap()}
             seats={seats}
             help={() => promptFor("Need Help?")}
@@ -594,6 +629,8 @@ export default function MasterTicket() {
           apply={(next) => {
             const stored = storeSeats(next);
             setSeats(next);
+            setPreviousSeats(null);
+            setSeatNotice("");
             setMapOpen(null);
             if (active) setVisited(true);
             setActive(null);
@@ -716,11 +753,14 @@ export default function MasterTicket() {
             )}
             {sheet === "Edit Details" && (
               <TicketEditor
-                switchSeats={setSeats}
+                switchSeats={switchSeats}
+                previous={previousSeats}
                 seats={seats}
                 profile={profile}
                 save={(next, name, stored) => {
                   setProfile(name);
+                  setPreviousSeats(null);
+                  setSeatNotice("");
                   setSeats(next);
                   setSheet("");
                   setConfirmation(

@@ -58,6 +58,29 @@
   padding: 16px;
   animation: appear 0.22s both;
 }
+.seatResult {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  background: #eff5ff;
+  color: #112f62;
+  padding: 0 16px;
+  min-height: 48px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.seatResult span, .seatResult button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.seatResult button {
+  min-height: 48px;
+  padding-left: 12px;
+  color: #004dc8;
+  font-weight: 700;
+}
 .spin {
   display: block;
   margin: 58px auto;
@@ -309,39 +332,30 @@
   font-size: 16px;
   padding: 16px;
 }
-.demoGraphic {
+.sampleGraphic {
   border-top: 1px dashed #c9d1dc;
-  padding: 20px 16px 16px;
-  text-align: center;
-  color: #48586b;
+  padding: 24px 18px;
 }
-.demoGraphic strong {
+.sampleGraphic strong {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  color: #24416e;
-  font-size: clamp(28px, 9vw, 38px);
-  letter-spacing: 0.08em;
+  gap: 14px;
+  color: #101820;
+  font-size: clamp(24px, 7.5vw, 32px);
+  letter-spacing: 0.075em;
   font-weight: 800;
 }
-/* Equal-width, mirrored waveform stripes are purely decorative. */
-.demoGraphic strong::before,
-.demoGraphic strong::after {
+/* Identical decorative rules on either side of SAMPLE carry no ticket data. */
+.sampleGraphic strong::before,
+.sampleGraphic strong::after {
   content: "";
   flex: 1;
-  height: 70px;
-  background: repeating-linear-gradient(90deg, #5374a7 0 4px, transparent 4px 8px);
-  clip-path: polygon(0 36%, 18% 21%, 34% 32%, 56% 3%, 78% 28%, 100% 14%,
-    100% 86%, 78% 72%, 56% 97%, 34% 68%, 18% 79%, 0 64%);
+  height: 64px;
+  background: repeating-linear-gradient(90deg, #101820 0 3px, transparent 3px 7px);
 }
-.demoGraphic strong::after {
+.sampleGraphic strong::after {
   transform: scaleX(-1);
-}
-.demoGraphic small {
-  display: block;
-  font-size: 14px;
-  margin-top: 12px;
 }
 @media(max-width:400px){
   .seatList {padding-inline:12px}
