@@ -105,7 +105,7 @@ export function EventDetails({
                         onClick={event => openPreview(index, event.currentTarget)}>
                         <strong id={`order-badge-${index}`}>
                           {isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Ticket ${index + 1}`}
-                          <span>{isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : }</span>
+                          <span>{isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : null}</span>
                         </strong>
                         <span id={`order-seat-${index}`}>
                           {isGA ? <GeneralAdmissionFields section={seat.Section} /> : (

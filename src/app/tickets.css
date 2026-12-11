@@ -282,7 +282,7 @@
     transparent 66%
   );
   transform: translateX(-70%);
-  animation: barcodeSweep 10s linear infinite alternate;
+  animation: barcodeSweep 2s linear infinite alternate;
   mix-blend-mode: multiply;
 }
 @keyframes barcodeSweep {
