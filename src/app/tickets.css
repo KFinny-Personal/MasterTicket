@@ -149,56 +149,65 @@
 .pastCard h2 {
   margin: 3px 0;
 }
-/* The viewer chrome stays outside the horizontally translated track. */
+/* The viewer covers the tab bar without resizing the scrolled Upcoming list. */
+.panel.wallet:has(.pass) {
+  overflow: visible;
+  z-index: 5;
+}
+.phone:has(.pass) > nav {
+  visibility: hidden;
+}
 .pass {
-  --stage: #111214;
+  --stage: #0d0d0e;
+  --ticket: #1c1c1e;
   position: absolute;
-  inset: 0;
+  inset: 0 0 calc(-1 * var(--bar));
   background: var(--stage);
+  color: white;
   display: flex;
   flex-direction: column;
-  animation: enter 0.32s cubic-bezier(0.22, 0.73, 0.21, 1) both;
+  animation: enter 0.32s cubic-bezier(.22,.73,.21,1) both;
 }
-.pass.closing {
-  animation: passBack 0.25s ease-in both;
-}
-.pass:focus {
-  outline: none;
-}
-@keyframes passBack {
-  to {
-    transform: translateX(100%);
-  }
-}
+.pass.closing { animation: passBack .25s ease-in both; }
+.pass:focus { outline: none; }
+@keyframes passBack { to { transform: translateX(100%); } }
 .pass .walletHeader {
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
-  padding-inline: 8px;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  padding: calc(var(--top) + 6px) 4px 12px;
   background: var(--stage);
-  font-variant-numeric: tabular-nums;
+  height: auto;
+  text-align: center;
+}
+.ticketHeading h1 {
+  font-size: clamp(15px, 4vw, 17px);
+  font-weight: 800;
+  letter-spacing: .05px;
+  text-wrap: balance;
+}
+.ticketHeading p {
+  margin-top: 3px;
+  font-size: 13px;
+  color: #b1b1b6;
+  text-wrap: balance;
 }
 .pass button {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 24px;
 }
 .pass button:focus-visible {
-  outline: 2px solid white;
-  outline-offset: -4px;
+  outline: 2px solid #fff;
+  outline-offset: -3px;
 }
-.pass button svg {
-  stroke-width: 2.2;
-}
-.passBody {
-  flex: 1;
-  min-height: 0;
-}
+.pass button svg { stroke-width: 2; }
+.passBody { flex: 1; min-height: 0; }
 .ticketViewport {
-  min-height: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
+  height: 100%;
+  min-height: 488px;
+  display: flex;
+  justify-content: center;
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
   -webkit-user-select: none;
@@ -206,186 +215,211 @@
   -webkit-touch-callout: none;
 }
 .ticketTrack {
-  width: 100%;
+  flex: 0 0 90%;
+  min-width: 0;
   display: flex;
 }
 .ticketSlide {
   flex: 0 0 100%;
   min-width: 0;
   display: flex;
-  justify-content: center;
-  padding: 14px max(4%, env(safe-area-inset-left), env(safe-area-inset-right)) 10px;
+  padding: 6px 1.75% 0;
 }
 .ticketCard {
-  width: min(100%, 420px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: 18px;
-  background: white;
-  box-shadow: 0 4px 12px #0003;
-}
-.ticketCard .picture {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: clamp(174px, 26dvh, 250px);
-  background-position: 50% 18%;
-  color: white;
-  padding: 0 20px 18px;
-  border-image: fill 0 linear-gradient(transparent 32%, #0002 48%, #000e);
-}
-.ticketCard h2 {
-  font-size: clamp(27px, 7.4vw, 32px);
-  letter-spacing: -0.7px;
-  line-height: 1.12;
-}
-.ticketCard .picture p {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 1.35px;
-  margin-top: 4px;
-}
-.seatInfo {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  background: #0759de;
-  color: white;
-  padding-block: clamp(12px, 1.85dvh, 18px);
-  text-align: center;
-  text-transform: uppercase;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-.seatInfo > div {
-  container-type: inline-size;
-}
-.seatInfo > div + div {
-  border-left: 1px solid #ffffff59;
-}
-.seatInfo strong {
-  display: block;
-  margin-top: 3px;
-  font-size: clamp(20px, 22cqi, 30px);
-  line-height: 34px;
-  letter-spacing: -0.4px;
-  font-weight: 800;
-  overflow-wrap: anywhere;
-}
-.seatInfo .longValue {
-  font-size: clamp(14px, 14.5cqi, 19px);
-}
-.passInfo {
-  padding: clamp(16px, 2.25dvh, 22px) 20px 0;
-  font-size: 16px;
-}
-.passInfo p {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  font-weight: 600;
-}
-.passInfo svg {
-  color: #526071;
-  stroke-width: 1.85;
-}
-.passInfo p + p {
-  margin-top: 10px;
-}
-.seatSummary {
-  margin-top: clamp(14px, 2dvh, 20px);
-  padding-block: clamp(14px, 1.8dvh, 18px);
-  border-top: 1px solid #e3e6eb;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  color: #515c6b;
-}
-.seatSummary b {
-  color: #17202b;
-  font-size: 17px;
-}
-/* A perforated stub with decorative ripples, identical on every preview. */
-.sampleGraphic {
-  position: relative;
   flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ticket);
+  overflow: hidden;
+  transition: transform .26s ease-out;
+}
+.ticketSlide[inert] .ticketCard { transform: scaleY(.91); }
+.ticketBrand {
+  background: #0645dd;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 20px;
+  letter-spacing: -.55px;
+}
+.ticketPosition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  background: #131315;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.ticketArtwork {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #101217;
+}
+.sampleGraphic {
+  margin: 12px 16px 0;
+  padding: 10px;
   display: grid;
   place-content: center;
   text-align: center;
-  min-height: clamp(96px, 13.25dvh, 134px);
-  color: #194787;
+  min-height: clamp(86px, 14dvh, 133px);
   background:
-    linear-gradient(90deg, transparent 14%, #edf4ff 31% 69%, transparent 86%),
-    repeating-radial-gradient(ellipse 108px 82px at -12% 100%, transparent 0 9px, #0b52bf20 9px 10px, transparent 10px 12px) left / 38% 100% no-repeat,
-    repeating-radial-gradient(ellipse 108px 82px at 112% 0, transparent 0 9px, #0b52bf20 9px 10px, transparent 10px 12px) right / 38% 100% no-repeat,
-    #edf4ff;
-  border-top: 1.5px dashed #b7c7df;
-}
-.sampleGraphic::before,
-.sampleGraphic::after {
-  content: "";
-  position: absolute;
-  top: -11px;
-  width: 10px;
-  height: 20px;
-  background: var(--stage);
-}
-.sampleGraphic::before {
-  left: 0;
-  border-radius: 0 10px 10px 0;
-}
-.sampleGraphic::after {
-  right: 0;
-  border-radius: 10px 0 0 10px;
+    linear-gradient(90deg, transparent, #fff 32% 68%, transparent),
+    repeating-radial-gradient(ellipse 98px 80px at 0 100%, transparent 0 9px, #0759de20 9px 10px, transparent 10px 12px) left / 35% 100% no-repeat,
+    repeating-radial-gradient(ellipse 98px 80px at 100% 0, transparent 0 9px, #0759de20 9px 10px, transparent 10px 12px) right / 35% 100% no-repeat,
+    white;
+  color: #151a23;
 }
 .sampleGraphic strong {
-  font-size: 28px;
-  letter-spacing: 0.12em;
-  text-indent: 0.12em;
+  font-size: clamp(26px, 7.4vw, 32px);
+  letter-spacing: .12em;
+  text-indent: .12em;
   font-weight: 800;
 }
 .sampleGraphic span {
   font-size: 14px;
   font-weight: 600;
+  margin-top: 2px;
+}
+.ticketArtwork .picture {
+  flex: 1;
+  background-position: 50% 12%;
+  border-image: fill 0 linear-gradient(#101217, transparent 19%, transparent 75%, #1c1c1e);
+}
+.passInfo {
+  padding: 6px 17px 15px;
+  background: var(--ticket);
+}
+.passInfo h2 { font-size: 17px; font-weight: 700; }
+.passInfo p { margin-top: 3px; font-size: 15px; color: #c0c0c6; }
+.seatInfo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+  padding: 14px 0 16px;
+  border-top: 1px solid #555558;
+  color: #c6c6c9;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  font-weight: 700;
+}
+.seatInfo > div { container-type: inline-size; }
+.seatInfo > div:nth-child(2) { text-align: center; }
+.seatInfo > div:last-child { text-align: right; }
+.seatInfo strong {
+  display: block;
   margin-top: 3px;
+  font-size: clamp(17px, 22cqi, 24px);
+  line-height: 28px;
+  color: white;
+  letter-spacing: -.3px;
+  overflow-wrap: anywhere;
+}
+.seatInfo .longValue { font-size: clamp(12px, 14cqi, 17px); }
+.ticketVenue {
+  background: white;
+  color: #131314;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 800;
+  padding: 13px 8px;
+  font-size: clamp(13px, 3.5vw, 15px);
 }
 .passControls {
   flex: none;
+  position: relative;
   display: flex;
-  gap: 28px;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-  padding: 8px 0 16px;
+  min-height: 44px;
 }
-.passControls button {
-  color: white;
-  background: #303135;
+.ticketAnnouncement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.passControls button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.passDots {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
+.passDots { display: flex; align-items: center; gap: 5px; }
 .passDots span {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: #777a82;
-  transition: background-color 0.16s, transform 0.16s;
+  border-radius: 5px;
+  background: #79797d;
+  transition: background-color .18s, width .18s;
 }
 .passDots span[aria-current="true"] {
-  background: white;
-  transform: scale(1.25);
+  width: 21px;
+  background: #fff;
 }
-@media (max-height: 750px) {
-  .passControls { padding: 4px 0 8px; }
-  .ticketSlide { padding-block: 8px; }
+.passControls button {
+  position: absolute;
+  width: 74px;
+  top: 0;
+  padding-inline: 0 38px;
+}
+.passControls button:first-of-type { right: 50%; }
+.passControls button:last-of-type { left: 50%; padding-inline: 38px 0; }
+.passControls button svg { width: 17px; height: 17px; }
+.passControls button:disabled { opacity: .3; cursor: default; }
+@media (pointer: coarse) {
+  .passControls button:not(:focus-visible) svg { visibility: hidden; }
+}
+.passActions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6.5% calc(var(--bottom) + 14px);
+}
+.passActions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #555559;
+  padding: 0 15px 0 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.passActions button:first-child { border-radius: 8px; }
+.ticketDetails {
+  width: min(390px, 92vw);
+  border: 1px solid #434346;
+  padding: 0;
+  border-radius: 20px;
+  background: #1c1c1e;
+  color: #fff;
+}
+.ticketDetails::backdrop { background: #000a; }
+.ticketDetails > div { padding: 12px 20px 22px; }
+.ticketDetails header,
+.ticketDetails dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ticketDetails header h2 { font-size: 20px; }
+.ticketDetails header button { margin-right: -10px; }
+.ticketDetails h3 { font-size: 16px; margin: 16px 0 6px; }
+.ticketDetails p { color: #c7c7ca; font-size: 15px; line-height: 1.5; }
+.ticketDetails dl { margin: 16px 0; }
+.ticketDetails dl div { border-top: 1px solid #444; padding: 11px 0; font-size: 16px; }
+.ticketDetails dd { margin: 0; font-weight: 700; }
+@media (max-height: 760px) {
+  .pass .walletHeader { padding-block: var(--top) 5px; }
+  .passActions { padding-bottom: calc(var(--bottom) + 6px); }
+  .passInfo { padding-block: 4px 10px; }
+  .seatInfo { padding-block: 8px; margin-top: 8px; }
+  .ticketVenue { padding-block: 10px; }
+  .sampleGraphic { margin-top: 8px; }
 }
 .editShow .sample {
   white-space: nowrap;

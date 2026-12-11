@@ -60,11 +60,14 @@ export function TicketCarousel({ index, onChange, onBack, children }: CarouselPr
     }
     if (e.button !== 0 || drag.current) return;
     const rail = track.current!;
-    const { width, left } = e.currentTarget.getBoundingClientRect();
+    const viewport = e.currentTarget.getBoundingClientRect();
+    const rect = rail.getBoundingClientRect();
+    const width = rect.width;
+    const left = viewport.left + (viewport.width - width) / 2;
     if (!width) return;
 
     // Grab the in-flight card at its presented position, not its destination.
-    const origin = (left - rail.getBoundingClientRect().left) / width;
+    const origin = (left - rect.left) / width;
     rail.style.transition = "none";
     rail.style.transform = translate(origin);
     drag.current = {
@@ -73,7 +76,7 @@ export function TicketCarousel({ index, onChange, onBack, children }: CarouselPr
       y: e.clientY,
       width,
       origin,
-      atEdge: e.clientX - left < 32,
+      atEdge: e.clientX - viewport.left < 32,
       axis: "pending",
       samples: [{ x: e.clientX, time: e.timeStamp }],
     };
@@ -114,6 +117,15 @@ export function TicketCarousel({ index, onChange, onBack, children }: CarouselPr
     const dx = e.clientX - d.x;
     if (d.axis !== "horizontal") {
       cancel();
+      // The visible sliver of a neighboring ticket doubles as a tap target.
+      if (d.axis === "pending" && Math.abs(d.origin - index) < 0.01) {
+        const view = e.currentTarget.getBoundingClientRect();
+        const x = e.clientX - view.left;
+        const inset = (view.width - d.width) / 2;
+        if (x < inset && index > 0) onChange(index - 1);
+        if (x > view.width - inset && index < slides.length - 1)
+          onChange(index + 1);
+      }
       if (d.axis === "back" && dx > 55 && dx > Math.abs(e.clientY - d.y) * 1.35)
         onBack();
       return;

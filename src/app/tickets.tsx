@@ -2,6 +2,10 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { TicketCarousel } from "./ticket-carousel";
 import { TicketCard, ticketArt } from "./ticket-card";
 import {
+  ArrowLeft,
+  Info,
+  Tickets,
+  X,
   ChevronLeft,
   ChevronRight,
   Armchair,
@@ -397,13 +401,21 @@ function TicketViewer({
   const [leaving, setLeaving] = useState(false);
   const viewer = useRef<HTMLElement>(null);
   const count = seats.length;
+  const info = useRef<HTMLDialogElement>(null);
+  const show = catalog[0];
+  const current = seats[index];
 
   // All five previews share the already loaded Upcoming artwork. Keep the
   // cards mounted and stable while only the track and page controls change.
   const cards = useMemo(
     () =>
       seats.map((seat, i) => (
-        <TicketCard key={i} seat={seat} price={listedPrice(seat)} />
+        <TicketCard
+          key={i}
+          seat={seat}
+          price={listedPrice(seat)}
+          position={`Ticket ${i + 1} of ${seats.length}`}
+        />
       )),
     [seats],
   );
@@ -444,7 +456,8 @@ function TicketViewer({
           onClose();
       }}
       onKeyDown={(event) => {
-        if (event.metaKey || event.ctrlKey || event.altKey || leaving) return;
+        if (info.current?.open || event.metaKey || event.ctrlKey || event.altKey || leaving)
+          return;
         switch (event.key) {
           case "ArrowLeft":
             setIndex(Math.max(0, index - 1));
@@ -463,18 +476,22 @@ function TicketViewer({
     >
       <header className="walletHeader">
         <button aria-label="Back to Upcoming" onClick={back}>
-          <ChevronLeft size={27} aria-hidden="true" />
+          <ArrowLeft size={23} aria-hidden="true" />
         </button>
-        <h1 aria-live="polite" aria-atomic="true">
-          Ticket {index + 1} of {count}
-        </h1>
+        <div className="ticketHeading">
+          <h1>{show.title}</h1>
+          <p>{show.date} · {show.time} · {show.venue}</p>
+        </div>
       </header>
       <div className="scroll passBody">
         <TicketCarousel index={index} onChange={setIndex} onBack={back}>
           {cards}
         </TicketCarousel>
       </div>
-      <footer className="passControls" aria-label="Ticket navigation">
+      <div className="passControls" role="group" aria-label="Ticket navigation">
+        <span className="ticketAnnouncement" role="status" aria-atomic="true">
+          Ticket {index + 1} of {count}, section {current.Section}, row {current.Row}, seat {current.Seat}
+        </span>
         <button
           disabled={index === 0}
           aria-label="Previous ticket"
@@ -494,7 +511,42 @@ function TicketViewer({
         >
           <ChevronRight aria-hidden="true" />
         </button>
+      </div>
+      <footer className="passActions">
+        <button onClick={back}>
+          <Tickets size={21} aria-hidden="true" /> All Tickets
+        </button>
+        <button aria-haspopup="dialog" onClick={() => info.current?.showModal()}>
+          <Info size={22} aria-hidden="true" /> Ticket Info
+        </button>
       </footer>
+      <dialog
+        ref={info}
+        className="ticketDetails"
+        aria-labelledby="ticketDetailsTitle"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) info.current?.close();
+        }}
+      >
+        <div>
+          <header>
+            <h2 id="ticketDetailsTitle">Ticket Info</h2>
+            <button aria-label="Close ticket info" onClick={() => info.current?.close()}>
+              <X size={22} aria-hidden="true" />
+            </button>
+          </header>
+          <h3>{show.title}</h3>
+          <p>{show.date} · {show.time}</p>
+          <p>{show.venue}</p>
+          <dl>
+            {fields.map((field) => (
+              <div key={field}><dt>{field}</dt><dd>{current[field]}</dd></div>
+            ))}
+            <div><dt>Listed price</dt><dd>{listedPrice(current) || "Unknown"}</dd></div>
+          </dl>
+          <p>Sample preview only. This ticket is not valid for entry.</p>
+        </div>
+      </dialog>
     </article>
   );
 }

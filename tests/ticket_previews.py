@@ -46,7 +46,6 @@ with sync_playwright() as p:
  page.locator('.walletTabs button').last.tap()
  page.wait_for_selector('.pastCard')
  group(3,1)
- snap('return')
  tap('Undo')
  check(2,1)
  assert page.locator('.seatResult button').count()==0
@@ -56,6 +55,7 @@ with sync_playwright() as p:
  tap('Undo')
  check(11,6)
  group(12,6)
+ snap('return')
  for i in range(5):
   tap(f'Open ticket {i+1}')
   page.wait_for_selector('.sampleGraphic')

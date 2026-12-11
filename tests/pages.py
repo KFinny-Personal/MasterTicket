@@ -50,12 +50,15 @@ with sync_playwright() as pw:
     tap("Open ticket 1")
     page.wait_for_selector(".pass")
     for i in range(1, 6):
-        page.get_by_text(f"Ticket {i} of 5", exact=True).wait_for()
+        page.locator(".ticketSlide:not([inert]) .ticketPosition").filter(has_text=f"Ticket {i} of 5").wait_for()
         card = page.locator(".ticketSlide:not([inert])")
         assert card.locator(".sampleGraphic strong").inner_text() == "SAMPLE"
         if i < 5:
             tap("Next ticket")
-    tap("Back to Upcoming")
+    tap("Ticket Info")
+    assert page.locator(".ticketDetails[open] dd").all_inner_texts()[:3] == ["107B", "2", "1"]
+    tap("Close ticket info")
+    tap("All Tickets")
     page.wait_for_selector(".pass", state="detached")
     tap("Past (3)")
     page.wait_for_selector(".pastCard")
