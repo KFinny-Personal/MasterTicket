@@ -8,9 +8,12 @@ Open the website folder in your editor. With Node 24 installed, run `npm ci` onc
 - `src/app/globals.css` controls app sizing, safe areas, global type and navigation.
 - `src/app/events.ts` holds the example event catalog.
 - `src/app/event-page.tsx` and `event.css` control the venue view and price listings.
-- `src/app/tickets.tsx` and `tickets.css` contain the five default seat previews and Account editor.
+- [tickets.tsx](src/app/tickets.tsx) controls the My Tickets tabs, saved tickets, presets and Account seat editor. [tickets.css](src/app/tickets.css) styles the list, editor and viewer.
+- [event-details.tsx](src/app/event-details.tsx) and [event-details.css](src/app/event-details.css) render the Upcoming order and its seat cards.
+- [ticket-card.tsx](src/app/ticket-card.tsx) renders each ticket preview. [ticket-carousel.tsx](src/app/ticket-carousel.tsx) handles swiping between them.
+- [ticket-actions.tsx](src/app/ticket-actions.tsx) and [ticket-actions.css](src/app/ticket-actions.css) implement the Wallet, Transfer, Sell and Upgrade previews.
 - `src/app/seat-map.tsx` and `seat-map.css` control the interactive section picker, zoom, and seat selections.
-- `src/app/seat-data.json` stores a static snapshot of 22 rendered sections. Each array contains row, seat number, X, Y and captured state. Only the original five selected seats have supplied prices. The site fetches only a public price feed from GitHub. Ticketmaster Discovery runs in GitHub Actions and cannot supply exact seat quotes.
+- `src/app/seat-data.json` stores a static snapshot of 22 rendered sections. Each array contains row, seat number, X, Y and captured state. The December 11 crop updates Section 107B for this show. [The seat summary](docs/seat-snapshots/107B-2026-12-11-1036.csv) lists the visible markers row by row. Only the five original December 10 selections have a captured price. The site fetches only a public price feed from GitHub. Ticketmaster Discovery runs in GitHub Actions and cannot supply exact seat quotes.
 - `src/app/layout.tsx` and `public/manifest.webmanifest` set the app title and icons.
 - `public/photos/` and `public/fonts/` hold the images and fonts.
 
