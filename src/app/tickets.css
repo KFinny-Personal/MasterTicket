@@ -597,3 +597,6 @@
   display: inline-block;
   padding: 12px 0;
 }
+
+.quickSeats .floorPresalePreset + .floorPresalePreset { margin-top: 8px; }
+.quickSeats .backupBlocks { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); }

@@ -105,7 +105,7 @@ with sync_playwright() as pw:
     tap('Section 106A')
     tap('Show matching rows')
     find('.clearFilter').tap()
-    tap('5 Tickets')
+    tap('6 Tickets')
     tap('8 Tickets')
     tap('8 Tickets')
     tap('1 Ticket')

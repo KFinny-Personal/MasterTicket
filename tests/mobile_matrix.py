@@ -37,12 +37,12 @@ def run(browser,w,h,motion):
         visible('.watch header')
         tap("Account")
         tap("Edit Details")
-        tap("Row 4, seats 6–10")
+        tap("Row 8, seats 9–14")
         visible(".seatResult")
         inside('.seatResult')
         tap("Undo")
         visible(".orderSeats")
-        assert p.locator(".orderTicket").first.locator("b").all_inner_texts() == ["107B", "2", "2"]
+        assert p.locator(".orderTicket").first.locator("b").all_inner_texts() == ["107B", "6", "9"]
         inside('.ticketTools')
         shot("upcoming")
         tap("Open ticket 5")
@@ -51,7 +51,7 @@ def run(browser,w,h,motion):
         inside('.passActions')
         shot('ticket')
         tap('Previous ticket')
-        assert "Ticket 4 of 5" in p.locator('.ticketSlide:not([inert]) .ticketPosition').inner_text()
+        assert "Ticket 4 of 6" in p.locator('.ticketSlide:not([inert]) .ticketPosition').inner_text()
         tap('Ticket Info')
         inside('.ticketDetails')
         tap('Close ticket info')

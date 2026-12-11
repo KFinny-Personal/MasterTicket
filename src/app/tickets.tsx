@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { catalog } from "./events";
 import { useEventPrice } from "./pricing";
+import { dec11OpenRuns, dec11Selection } from "./section107b";
 import "./tickets.css";
 
 const pastEvents = [
@@ -38,12 +39,15 @@ export type Seat = Record<(typeof fields)[number], string> & (
   | { admission?: undefined; gaId?: never }
   | { admission: "ga"; gaId: string }
 );
-export const defaults: Seat[] = ["2", "5", "4", "3", "1"].map((Seat) => ({
-  Section: "107B",
-  Row: "2",
-  Seat,
-}));
-const key = "masterticket.preview.107b.v3";
+function assignedBlock(row: number, first: number): Seat[] {
+  return Array.from({ length: 6 }, (_, n) => ({
+    Section: "107B", Row: String(row), Seat: String(first + n),
+  }));
+}
+export const defaults = assignedBlock(dec11Selection.row, dec11Selection.from);
+const key = "masterticket.preview.107b.v4";
+const previousKey = "masterticket.preview.107b.v3";
+const oldStarter = ["2", "5", "4", "3", "1"];
 const floorPresale: Seat[] = Array.from({ length: 5 }, (_, index) => ({
   admission: "ga",
   gaId: "flga10-" + (index + 1),
@@ -89,13 +93,19 @@ export function seatId(s: Seat) {
 export function readSeats(): Seat[] {
   if (typeof window === "undefined") return defaults;
   try {
-    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    const current = localStorage.getItem(key);
+    const saved = JSON.parse(current ?? localStorage.getItem(previousKey) ?? "null");
     if (
       Array.isArray(saved) &&
       saved.length > 0 &&
       saved.length <= 8 &&
       saved.every(validTicket)
     ) {
+      if (current === null && saved.length === oldStarter.length &&
+          saved.every((seat, index) => !seat.admission && seat.Section === "107B" &&
+            seat.Row === "2" && seat.Seat === oldStarter[index])) {
+        return defaults;
+      }
       // Keep the first occurrence in the user's order. Only a deliberate
       // subsequent save should change an older preview in local storage.
       const unique = new Map<string, Seat>();
@@ -119,23 +129,17 @@ export function storeSeats(next: Seat[]) {
     return false;
   }
 }
-// Only the five-seat groups checked in the December 10 seat map.
-// Row 2, seats 1–5 restores the initial preview in its original order.
-const backupRows = Array.from({ length: 11 }, (_, i) => String(i + 2));
-const presets = [1, 6].map((first) => ({
-  range: first === 1 ? "1–5" : "6–10",
-  groups: backupRows.map((row) => ({
-    row,
-    seats:
-      row === "2" && first === 1
-        ? defaults
-        : Array.from({ length: 5 }, (_, i) => ({
-            Section: "107B",
-            Row: row,
-            Seat: String(first + i),
-          })),
-  })),
-}));
+// Prefer the same seat numbers as the selected group. Offer another block
+// from the same run only when all six of its seats are disjoint.
+const backups = dec11OpenRuns.flatMap(({ row, from, to }) => {
+  if (to - from + 1 < 6) return [];
+  const first = Math.min(Math.max(from, dec11Selection.from), to - 5);
+  const starts = [first];
+  if (from + 5 < first) starts.push(from);
+  if (first + 5 < to - 5) starts.push(to - 5);
+  return starts.map(start => ({ row, start, end: start + 5, seats: assignedBlock(row, start) }));
+});
+
 export function sameGroup(a: Seat[], b: Seat[]) {
   if (a.length !== b.length) return false;
   const remaining = new Set(a.map(seatId));
@@ -189,57 +193,55 @@ export function TicketEditor({
       </div>
       <section
         className="quickSeats"
-        aria-label="Switch all five seat previews"
+        aria-label="Switch ticket previews"
       >
         <div className="quickTitle">
-          <h2>Switch all 5</h2>
+          <h2>Switch tickets</h2>
         </div>
         <button
           className="floorPresalePreset"
           type="button"
-          aria-label="Switch all 5 to FLGA10 General Admission"
+          aria-label="Use 5 FLGA10 General Admission tickets"
           aria-pressed={sameGroup(floorPresale, seats)}
           onClick={() => switchSeats(floorPresale)}
         >
-          <span><strong>FLGA10 · General Admission</strong><small>Artist Presale</small></span>
+          <span><strong>5 FLGA10 General Admission tickets</strong><small>Artist Presale</small></span>
           {sameGroup(floorPresale, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
         </button>
-        <small>Section 107B · Choose a row for all five tickets.</small>
-        {presets.map(({ range, groups }) => (
-          <div
-            className="quickGroup"
-            key={range}
-            role="group"
-            aria-label={"Seats " + range}
-          >
-            <div className="quickRange">
-              <b>Seats {range}</b>
-              <span>
-                {range === "1–5"
-                  ? "Row 2 restores the original five"
-                  : "Alternate group"}
-              </span>
-            </div>
-            <div className="quickRows">
-              {groups.map((group) => {
-                const current = sameGroup(group.seats, seats);
-                return (
-                  <button
-                    key={group.row}
-                    type="button"
-                    aria-label={"Row " + group.row + ", seats " + range}
-                    aria-pressed={current}
-                    onClick={() => switchSeats(group.seats)}
-                  >
-                    {current && <Check size={13} aria-hidden="true" />}
-                    <span>Row</span>
-                    <b>{group.row}</b>
-                  </button>
-                );
-              })}
-            </div>
+        <button
+          className="floorPresalePreset"
+          type="button"
+          aria-label="Use 6 tickets in row 6, seats 9–14"
+          aria-pressed={sameGroup(defaults, seats)}
+          onClick={() => switchSeats(defaults)}
+        >
+          <span><strong>Section 107B · Row 6</strong><small>6 tickets · Seats 9–14</small></span>
+          {sameGroup(defaults, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
+        </button>
+        <div className="quickGroup" role="group" aria-label="Six-seat backups in section 107B">
+          <div className="quickRange">
+            <b>Six seats together</b>
+            <span>Dec 11 map snapshot</span>
           </div>
-        ))}
+          <div className="quickRows backupBlocks">
+            {backups.map(({ row, start, end, seats: block }) => {
+              const current = sameGroup(block, seats);
+              return (
+                <button
+                  key={row + "-" + start}
+                  type="button"
+                  aria-label={`Row ${row}, seats ${start}–${end}`}
+                  aria-pressed={current}
+                  onClick={() => switchSeats(block)}
+                >
+                  {current && <Check size={13} aria-hidden="true" />}
+                  <span>Row {row}</span>
+                  <b>{start}–{end}</b>
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <div className="quickFeedback">
           <span role="status">Saved seat map · No reservations</span>
           {previous && (
@@ -488,7 +490,7 @@ function TicketViewer({
   const walletId = seatId(current);
   const added = wallet.includes(walletId);
 
-  // All five previews share the already loaded Upcoming artwork. Keep the
+  // All ticket previews share the already loaded Upcoming artwork. Keep the
   // cards mounted and stable while only the track and page controls change.
   const cards = useMemo(
     () =>

@@ -18,12 +18,12 @@ with sync_playwright() as pw:
         page.get_by_role("button", name=label, exact=True).tap()
 
     def saved():
-        return json.loads(page.evaluate("localStorage.getItem('masterticket.preview.107b.v3')"))
+        return json.loads(page.evaluate("localStorage.getItem('masterticket.preview.107b.v4')"))
 
     def preset():
         tap("Account")
         tap("Edit Details")
-        tap("Switch all 5 to FLGA10 General Admission")
+        tap("Use 5 FLGA10 General Admission tickets")
 
     preset()
     tap("Seat map")
@@ -35,18 +35,18 @@ with sync_playwright() as pw:
     tap("Remove FLGA10 ticket 2")
     expect(chips).to_have_count(4)
     page.get_by_label("Section", exact=True).select_option("107B")
-    tap("Row 2, seat 1")
+    tap("Row 6, seat 3")
     expect(chips).to_have_count(5)
     expect(page.locator('.useSeats b')).to_have_count(0)
     page.locator(".useSeats").tap()
     expect(page.locator(".seatMap")).to_have_count(0)
     mixed = saved()
     assert [s.get("gaId") for s in mixed] == ["flga10-1","flga10-3","flga10-4","flga10-5",None]
-    assert mixed[-1] == {"Section":"107B","Row":"2","Seat":"1"}
+    assert mixed[-1] == {"Section":"107B","Row":"6","Seat":"3"}
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
-    expect(page.locator(".orderTicket").last).to_contain_text("$137.24")
+    expect(page.locator(".orderTicket").last).to_contain_text("Seat price not listed")
     assert saved() == mixed
     preset()
     tap("Undo")

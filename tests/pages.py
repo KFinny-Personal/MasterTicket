@@ -49,14 +49,14 @@ with sync_playwright() as pw:
     page.wait_for_selector(".orderSeats")
     tap("Open ticket 1")
     page.wait_for_selector(".pass")
-    for i in range(1, 6):
-        page.locator(".ticketSlide:not([inert]) .ticketPosition").filter(has_text=f"Ticket {i} of 5").wait_for()
+    for i in range(1, 7):
+        page.locator(".ticketSlide:not([inert]) .ticketPosition").filter(has_text=f"Ticket {i} of 6").wait_for()
         card = page.locator(".ticketSlide:not([inert])")
         assert card.locator(".sampleGraphic strong").inner_text() == "SAMPLE"
-        if i < 5:
+        if i < 6:
             tap("Next ticket")
     tap("Ticket Info")
-    assert page.locator(".ticketDetails[open] dd").all_inner_texts()[:3] == ["107B", "2", "1"]
+    assert page.locator(".ticketDetails[open] dd").all_inner_texts()[:3] == ["107B", "6", "14"]
     tap("Close ticket info")
     tap("Back to Upcoming")
     page.wait_for_selector(".pass", state="detached")
@@ -78,5 +78,5 @@ with sync_playwright() as pw:
     assert root.path + "photos/summit.webp" in responses
     assert root.path + "photos/creed.webp" in responses
     assert not errors, errors
-    print("PASS", base, len(responses), "same-origin responses, icons, manifest, fonts, artwork, five previews and back")
+    print("PASS", base, len(responses), "same-origin responses, icons, manifest, fonts, artwork, six previews and back")
     browser.close()

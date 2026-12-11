@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 URL = os.getenv("URL", "http://127.0.0.1:3000/")
 ENGINE = os.getenv("ENGINE", "webkit")
 EVIDENCE = Path(os.getenv("EVIDENCE", "test-results/ga-presale"))
-KEY = "masterticket.preview.107b.v3"
+KEY = "masterticket.preview.107b.v4"
 
 
 def simulate_safe_areas(route):
@@ -66,7 +66,7 @@ def exercise(browser, width, height):
         page.goto(URL, wait_until="domcontentloaded")
         page.wait_for_selector(".ready")
         edit()
-        preset = button("Switch all 5 to FLGA10 General Admission")
+        preset = button("Use 5 FLGA10 General Admission tickets")
         expect(preset).to_have_count(1)
         preset.scroll_into_view_if_needed()
         capture("preset")
@@ -124,10 +124,10 @@ def exercise(browser, width, height):
         assert_general_admission(cards.last)
         assert stored() == original
         edit()
-        tap("Row 3, seats 6–10")
-        expect(cards).to_have_count(5)
-        assert [s["Seat"] for s in stored()] == ["6", "7", "8", "9", "10"]
-        assert all(s["Row"] == "3" and s["Section"] == "107B" for s in stored())
+        tap("Row 8, seats 9–14")
+        expect(cards).to_have_count(6)
+        assert [s["Seat"] for s in stored()] == ["9", "10", "11", "12", "13", "14"]
+        assert all(s["Row"] == "8" and s["Section"] == "107B" for s in stored())
         expect(cards.first).not_to_contain_text("Artist Presale")
         tap("Undo")
         expect(cards).to_have_count(5)

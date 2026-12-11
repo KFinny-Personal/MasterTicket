@@ -46,7 +46,7 @@ with sync_playwright() as pw:
 
         tap("My Tickets")
         seats = page.locator(".orderSeats button")
-        expect(seats).to_have_count(5)
+        expect(seats).to_have_count(6)
 
         def measure():
             return page.evaluate("""() => {
@@ -59,7 +59,7 @@ with sync_playwright() as pw:
         page.locator(".walletBody").evaluate("""el => Promise.all(el.getAnimations({subtree:true})
             .filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished.catch(()=>{})))""")
         page.screenshot(path=out / (case + ".png"), scale="css", animations="disabled")
-        # The order now scrolls. All five cards must be reachable above the dock.
+        # The order now scrolls. All six cards must be reachable above the dock.
         for seat in seats.all():
             seat.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
             assert seat.evaluate("""el => {
@@ -74,13 +74,13 @@ with sync_playwright() as pw:
             box = page.locator("nav button").nth(index).bounding_box()
             page.touchscreen.tap(box["x"] + box["width"] / 2, height - 42)
             page.locator(f"#panel-{index}:not([hidden])").wait_for()
-        tap("Open ticket 5")
+        tap("Open ticket 6")
         tap("Back to Upcoming")
         page.locator(".pass").wait_for(state="detached")
         assert measure()[2] <= measure()[1] + 1
         tap("Account")
         tap("Edit Details")
-        tap("Row 3, seats 1–5")
+        tap("Row 8, seats 9–14")
         expect(page.locator(".seatResult")).to_be_visible()
         seats.last.scroll_into_view_if_needed()
         assert measure()[2] <= measure()[1] + 1, measure()

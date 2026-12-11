@@ -27,12 +27,12 @@ with sync_playwright() as pw:
 
     def settled(ticket):
         active = page.locator(".ticketSlide:not([inert])")
-        expect(active.locator(".ticketPosition")).to_have_text(f"Ticket {ticket} of 5")
+        expect(active.locator(".ticketPosition")).to_have_text(f"Ticket {ticket} of 6")
         page.wait_for_function("target => Math.abs(window.trackPage() - target) < 0.002",
                                arg=ticket - 1)
         expect(active.locator(".sampleGraphic strong")).to_have_text("SAMPLE")
-        expect(active.locator(".seatInfo strong")).to_have_text(["107B", "2", "25431"[ticket-1]])
-        assert page.evaluate("""() => window.samples.length === 5 && window.samples.every(
+        expect(active.locator(".seatInfo strong")).to_have_text(["107B", "6", str(8 + ticket)])
+        assert page.evaluate("""() => window.samples.length === 6 && window.samples.every(
           (node, i) => node === document.querySelectorAll('.sampleGraphic strong')[i] &&
           node.textContent === 'SAMPLE')"""), "Sample graphics changed during navigation"
 
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
         if x == 205:
             midway = page.evaluate("window.trackPage()")
             assert 0.18 < midway < 0.26, midway
-            expect(page.locator(".ticketSlide:not([inert]) .ticketPosition")).to_have_text("Ticket 1 of 5")
+            expect(page.locator(".ticketSlide:not([inert]) .ticketPosition")).to_have_text("Ticket 1 of 6")
     touch("End")
     settled(2)
 
@@ -135,8 +135,8 @@ with sync_playwright() as pw:
     touch("Move", 120, 245)
     touch("End")
     expect(page.locator(".pass")).to_have_count(0)
-    expect(page.locator(".orderSeats button")).to_have_count(5)
-    expect(page.get_by_role("button", name="Upcoming (5)")).to_have_attribute("aria-pressed", "true")
+    expect(page.locator(".orderSeats button")).to_have_count(6)
+    expect(page.get_by_role("button", name="Upcoming (6)")).to_have_attribute("aria-pressed", "true")
     assert not errors, errors
     browser.close()
     print(f"Chromium touch passed: intermediate {midway:.2f}, slow swipe, hold, 65 ms flick, "

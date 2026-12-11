@@ -1,10 +1,10 @@
 # MasterTicket
 
-An independent, mobile-first event browsing prototype originally designed as Finny. It includes event search, Watchlist, a zoomable seating chart, five editable seat previews and a swipeable carousel. All passes are marked as samples. Seat choices stay in browser storage. The project cannot issue tickets or reserve seats.
+An independent, mobile-first event browsing prototype originally designed as Finny. It includes event search, Watchlist, a zoomable seating chart, six editable assigned-seat previews and a swipeable carousel. All passes are marked as samples. Seat choices stay in browser storage. The project cannot issue tickets or reserve seats.
 
 Open **My Tickets → Upcoming → View Tickets** to browse the sample carousel. Upcoming shows Event Details immediately. Tap any seat card to open that ticket directly. Past and the bottom tabs stay available. Tap the order menu to edit seats, switch rows or undo a switch. Under More Options, the area sketch links to Apple Maps and View seat map opens the interactive seating chart. Upgrade, Transfer and Sell open local previews. Choose a seat, then swipe between tickets or tap the edge of a neighboring card. Desktop users can also use the arrow buttons or arrow keys. **Preview Apple Wallet** adds a sample to a temporary demo wallet that clears when you leave My Tickets or reload. These previews never create real passes, send tickets, list seats for sale or change your saved selections.
 
-In **Account → Edit Details**, choose **Switch all 5 to FLGA10 General Admission** to preview five unassigned tickets with the Artist Presale badge. The preset returns you to Upcoming and stays on this device after a reload. Undo restores the previous selection, or choose a reserved row in Edit Details.
+In **Account → Edit Details**, choose **5 FLGA10 General Admission tickets** to preview five unassigned tickets with the Artist Presale badge. The preset returns you to Upcoming and stays on this device after a reload. Undo restores the previous selection. The assigned-seat preset starts with Section 107B, Row 6, seats 9–14. The backup buttons switch the order to a block of six adjacent seats from the Dec 11 map snapshot.
 
 ## Local preview
 

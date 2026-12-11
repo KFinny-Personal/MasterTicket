@@ -101,7 +101,7 @@ with sync_playwright() as pw:
             assert any(r["id"] == show["id"] and r["date"] == show["localDate"] for r in data["records"])
             tap("My Tickets")
             tap("Open ticket 1")
-            expect(page.locator(".ticketSlide:not([inert]) .seatQuote")).to_contain_text("$137.24 · Dec 10")
+            expect(page.locator(".ticketSlide:not([inert]) .seatQuote")).not_to_contain_text("$137.24 · Dec 10")
             tap("Back to Upcoming")
             page.wait_for_selector(".pass", state="detached")
         elif mode not in ("event", "other-date", "offline"):
@@ -127,7 +127,7 @@ with sync_playwright() as pw:
         expect(page.locator(".account header small").first).to_have_text("kylefinberg@icloud.com")
         tap("Edit Details")
         expect(page.get_by_label("Display name")).to_have_value("Kyle Finberg")
-        tap("Row 3, seats 1–5")
+        tap("Row 8, seats 9–14")
         tap("Open ticket 1")
         active = page.locator(".ticketSlide:not([inert])")
         seat_quote = active.locator(".seatQuote")

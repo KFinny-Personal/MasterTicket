@@ -62,7 +62,7 @@ with sync_playwright() as pw:
         review = dialog.locator(".actionPrimary")
         expect(review).to_be_disabled()
         choices = dialog.locator(".actionSeats button")
-        expect(choices).to_have_count(5)
+        expect(choices).to_have_count(6)
         for i in (0, 4):
             choices.nth(i).tap()
         if action == "Sell":
@@ -87,7 +87,7 @@ with sync_playwright() as pw:
 
     tap("Open ticket 4")
     tap("Apple Wallet preview")
-    expect(page.locator(".walletSample dd")).to_have_text(["107B", "2", "3"])
+    expect(page.locator(".walletSample dd")).to_have_text(["107B", "6", "12"])
     tap("Add to demo wallet")
     tap("Close wallet preview")
     tap("Next ticket")
@@ -102,7 +102,7 @@ with sync_playwright() as pw:
     page.wait_for_selector(".pass", state="detached")
     tap("Past (3)")
     expect(page.locator(".ticketTools")).to_have_count(0)
-    tap("Upcoming (5)")
+    tap("Upcoming (6)")
     for width, height in ((375, 667), (320, 568)):
         page.set_viewport_size({"width": width, "height": height})
         check_bounds(".ticketTools")
