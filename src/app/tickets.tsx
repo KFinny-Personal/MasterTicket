@@ -1,0 +1,322 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  LoaderCircle,
+  Ticket,
+  Ban,
+} from "lucide-react";
+import { art, catalog } from "./events";
+import "./tickets.css";
+
+const history = [
+  { idx: 4, date: "Sat 21 Nov", place: "BMO Stadium" },
+  { idx: 3, date: "Fri 16 Oct", place: "Kia Forum" },
+  { idx: 7, date: "Sat 05 Sep", place: "Hollywood Bowl" },
+];
+const fields = ["Section", "Row", "Seat"] as const;
+export type Seat = Record<(typeof fields)[number], string>;
+const defaults: Seat[] = Array.from({ length: 5 }, (_, i) => ({
+  Section: "323",
+  Row: "12",
+  Seat: String(7 + i),
+}));
+const key = "masterticket.demo.seats.v1";
+const valid = (value: unknown) =>
+  typeof value === "string" &&
+  /^[A-Za-z0-9 -]{1,6}$/.test(value) &&
+  !!value.trim();
+export function readSeats(): Seat[] {
+  if (typeof window === "undefined") return defaults;
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || "null");
+    if (
+      Array.isArray(saved) &&
+      saved.length === defaults.length &&
+      saved.every((s) => s && fields.every((field) => valid(s[field])))
+    )
+      return saved;
+  } catch {
+    /* The in-memory tickets are still available when storage is blocked. */
+  }
+  return defaults;
+}
+type EditorProps = {
+  seats: Seat[];
+  profile: string;
+  save: (seats: Seat[], name: string, stored: boolean) => void;
+};
+export function TicketEditor({ seats, profile, save }: EditorProps) {
+  const [draft, setDraft] = useState(seats);
+  const [name, setName] = useState(profile);
+  const ready =
+    !!name.trim() && draft.every((s) => fields.every((f) => valid(s[f])));
+  return (
+    <form
+      className="ticketEditor"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!ready) return;
+        const next = draft.map((s) => ({
+          Section: s.Section.trim().toUpperCase(),
+          Row: s.Row.trim().toUpperCase(),
+          Seat: s.Seat.trim().toUpperCase(),
+        }));
+        let stored = false;
+        try {
+          localStorage.setItem(key, JSON.stringify(next));
+          stored = true;
+        } catch {}
+        save(next, name.trim(), stored);
+      }}
+    >
+      <div className="editShow">
+        <span className="picture" style={art(catalog[0])} />
+        <div>
+          <h2>John Summit</h2>
+          <small>Fri, Dec 11 · 8:00 PM</small>
+        </div>
+        <span className="sample">DEMO</span>
+      </div>
+      <div className="editorGrid">
+        <span>Ticket</span>
+        {fields.map((f) => (
+          <span key={f}>{f}</span>
+        ))}
+        {draft.map((s, i) => (
+          <div className="editorLine" key={i}>
+            <b>{i + 1}</b>
+            {fields.map((f) => (
+              <input
+                key={f}
+                type="text"
+                maxLength={6}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                aria-label={"Ticket " + (i + 1) + " " + f}
+                required
+                value={s[f]}
+                onChange={(e) => {
+                  const value = e.target.value
+                    .toUpperCase()
+                    .replace(/[^A-Z0-9 -]/g, "");
+                  setDraft((current) =>
+                    current.map((row, n) =>
+                      n === i ? { ...row, [f]: value } : row,
+                    ),
+                  );
+                }}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+      <small>Demo seats are saved in this browser only.</small>
+      <label className="nameField">
+        Display name
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          maxLength={48}
+        />
+      </label>
+      <button className="primary" disabled={!ready} type="submit">
+        Save changes
+      </button>
+    </form>
+  );
+}
+
+export function MyTickets({
+  help,
+  seats,
+}: {
+  help: () => void;
+  seats: Seat[];
+}) {
+  const [past, setPast] = useState(false),
+    [index, setIndex] = useState<number | null>(null),
+    [loading, setLoading] = useState(true);
+  const [leaving, setLeaving] = useState(false);
+  const start = useRef({ x: 0, y: 0 });
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 600);
+    return () => clearTimeout(timer);
+  }, []);
+  function back() {
+    setLeaving(true);
+    setTimeout(() => {
+      setIndex(null);
+      setLeaving(false);
+    }, 250);
+  }
+  const show = catalog[0];
+  const seat = index === null ? null : seats[index];
+  return (
+    <>
+      <header className="walletHeader" inert={seat !== null}>
+        <span />
+        <h1>My Events</h1>
+        <button onClick={help}>Help</button>
+      </header>
+      <div className="walletTabs" inert={seat !== null}>
+        <button aria-pressed={!past} onClick={() => setPast(false)}>
+          Upcoming ({seats.length})
+        </button>
+        <button aria-pressed={past} onClick={() => setPast(true)}>
+          Past (3)
+        </button>
+      </div>
+      <div
+        className="walletBody scroll"
+        key={String(past)}
+        inert={seat !== null}
+      >
+        {loading ? (
+          <LoaderCircle className="spin" aria-label="Loading events" />
+        ) : past ? (
+          history.map(({ idx, date, place }) => (
+            <article className="pastCard" key={idx}>
+              <div className="picture" style={art(catalog[idx])} />
+              <div>
+                <small>{date} · Past event</small>
+                <h2>{catalog[idx].name}</h2>
+                <p>{place}</p>
+              </div>
+            </article>
+          ))
+        ) : (
+          <section className="eventCard">
+            <button
+              className="eventCover"
+              aria-label="Open John Summit tickets"
+              onClick={() => setIndex(0)}
+            >
+              <span className="picture" style={art(show)}>
+                <b>Fri 11 Dec</b>
+                <span className="sample">DEMO</span>
+              </span>
+              <span className="walletText">
+                <strong>JOHN SUMMIT: CTRL ESCAPE TOUR</strong>
+                <span>
+                  {show.time} · {show.venue}
+                </span>
+              </span>
+            </button>
+            <div className="seatList">
+              {seats.map((s, i) => (
+                <button
+                  key={i}
+                  aria-label={"Open ticket " + (i + 1)}
+                  onClick={() => setIndex(i)}
+                >
+                  <span className="seatGlyph">
+                    <Ticket size={21} />
+                  </span>
+                  <span>
+                    <b>Ticket {i + 1}</b>
+                    <small>
+                      Sec {s.Section} · Row {s.Row} · Seat {s.Seat}
+                    </small>
+                  </span>
+                  <ChevronRight size={20} />
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+      {index !== null && seat && (
+        <article
+          className={"pass" + (leaving ? " closing" : "")}
+          onTouchStart={(e) => {
+            start.current = {
+              x: e.touches[0].clientX,
+              y: e.touches[0].clientY,
+            };
+          }}
+          onTouchEnd={(e) => {
+            const dx = e.changedTouches[0].clientX - start.current.x,
+              dy = e.changedTouches[0].clientY - start.current.y;
+            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+            if (start.current.x < 32 && dx > 0) back();
+            else
+              setIndex(
+                Math.max(
+                  0,
+                  Math.min(seats.length - 1, index + (dx < 0 ? 1 : -1)),
+                ),
+              );
+          }}
+        >
+          <header className="walletHeader">
+            <button aria-label="Back to Upcoming" onClick={back}>
+              <ChevronLeft size={27} />
+            </button>
+            <h1>My Ticket</h1>
+          </header>
+          <div className="scroll passBody">
+            <div
+              className="picture"
+              role="img"
+              aria-label="John Summit"
+              style={art(show)}
+            />
+            <div className="passInfo">
+              <div className="sampleRow">
+                <span className="sample">DEMO</span>
+                <div className="pager">
+                  <button
+                    disabled={index === 0}
+                    aria-label="Previous ticket"
+                    onClick={() => setIndex(index - 1)}
+                  >
+                    <ChevronLeft />
+                  </button>
+                  <b aria-live="polite">
+                    Ticket {index + 1} of {seats.length}
+                  </b>
+                  <button
+                    disabled={index === seats.length - 1}
+                    aria-label="Next ticket"
+                    onClick={() => setIndex(index + 1)}
+                  >
+                    <ChevronRight />
+                  </button>
+                </div>
+              </div>
+              <div>
+                <h2>JOHN SUMMIT: CTRL ESCAPE TOUR</h2>
+                <p>Fri, Dec 11 · {show.time}</p>
+                <p>{show.venue}</p>
+              </div>
+              <div className="seatInfo" key={index}>
+                {fields.map((f) => (
+                  <div key={f}>
+                    {f === "Section" ? "SEC" : f.toUpperCase()}
+                    <strong className={seat[f].length > 4 ? "longValue" : ""}>
+                      {seat[f]}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+              <div className="demoOnly">
+                <div className="barSample" aria-hidden="true">
+                  <span>DEMO</span>
+                </div>
+                <b>Screenshots won’t work for entry</b>
+                <span>
+                  <Ban size={16} />
+                  Demo only · Not valid for entry
+                </span>
+              </div>
+            </div>
+          </div>
+        </article>
+      )}
+    </>
+  );
+}

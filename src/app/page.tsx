@@ -1,0 +1,709 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import {
+  Bookmark,
+  ChevronRight,
+  CircleUserRound,
+  EllipsisVertical,
+  Search,
+  MicVocal,
+  Bell,
+  Mail,
+  MapPin,
+  Navigation,
+  UserRoundPen,
+  SquareCheck,
+  CreditCard,
+  CircleHelp,
+  MessagesSquare,
+  Eye,
+  ScrollText,
+  Info,
+  Landmark,
+  X,
+  Check,
+  Tickets,
+  Heart as HeartIcon,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  catalog,
+  featured,
+  trending,
+  lastMinute,
+  cities,
+  art,
+  type Show,
+} from "./events";
+import { MyTickets, TicketEditor, readSeats } from "./tickets";
+import { EventPage } from "./event-page";
+
+function Heart({ on = false }: { on?: boolean }) {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill={on ? "currentColor" : "none"}
+      stroke="currentColor"
+      strokeWidth="1.45"
+    >
+      <path d="m2.5 6.8 4.4-3.5L12 7l5.1-3.7 4.4 3.5v6.1L12 21l-9.5-8.1Z" />
+    </svg>
+  );
+}
+function Pin() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="#22f4e4">
+      <path d="M4 1h10v10l-5 6-5-6z" />
+      <circle cx="9" cy="6" r="2" fill="#131313" />
+    </svg>
+  );
+}
+
+const groups: [string, [string, LucideIcon][]][] = [
+  [
+    "Personalization",
+    [
+      ["My Inbox", Mail],
+      ["Favorites", HeartIcon],
+      ["Location", MapPin],
+    ],
+  ],
+  [
+    "Permissions",
+    [
+      ["Location Content", Navigation],
+      ["Notifications", Bell],
+    ],
+  ],
+  [
+    "Account",
+    [
+      ["Edit Details", UserRoundPen],
+      ["Security", SquareCheck],
+      ["Saved Payment Methods", CreditCard],
+    ],
+  ],
+  [
+    "Help & Guidance",
+    [
+      ["Need Help?", CircleHelp],
+      ["Give Us Feedback", MessagesSquare],
+      ["Privacy", Eye],
+      ["Legal", ScrollText],
+    ],
+  ],
+];
+const info: Record<string, string> = {
+  Security: "This preview uses a fictional profile. No sign-in is required.",
+  "Saved Payment Methods":
+    "You have no saved payment methods. Payments are disabled in this demo.",
+  "Need Help?":
+    "Tap any John Summit ticket in My Tickets. Swipe between tickets or use the previous and next buttons. Change each demo seat in Account → Edit Details.",
+  Privacy:
+    "MasterTicket stores your demo seats in this browser. This demo does not collect your location, send notifications, or connect to a ticketing account.",
+  Legal:
+    "MasterTicket is an independent interface demo. Events, availability and prices are illustrative. No purchases or valid tickets are issued.",
+  "Payment options":
+    "Paying in installments would be available at checkout. No payment is collected in this demo.",
+};
+const tabs = ["Home", "Watchlist", "My Tickets", "Account"];
+const hints = ["Artists", "Teams", "Venues", "Comedians"];
+function SearchBar({ open }: { open: () => void }) {
+  const [word, setWord] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setWord((w) => (w + 1) % 4), 2400);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <button className="search" onClick={open}>
+      <span>
+        <Search size={23} />
+      </span>
+      Search for <b key={word}>{hints[word]}</b>
+    </button>
+  );
+}
+function Heading({
+  title,
+  action,
+  label = "View All",
+}: {
+  title: string;
+  action?: () => void;
+  label?: string;
+}) {
+  return (
+    <div className="heading">
+      <h2>{title}</h2>
+      {action && <button onClick={action}>{label}</button>}
+    </div>
+  );
+}
+function toggle(ids: number[], i: number) {
+  return ids.includes(i) ? ids.filter((n) => n !== i) : [...ids, i];
+}
+export default function MasterTicket() {
+  const [seats, setSeats] = useState(readSeats);
+  const [confirmation, setConfirmation] = useState("");
+  useEffect(() => {
+    if (!confirmation) return;
+    const timer = setTimeout(() => setConfirmation(""), 3000);
+    return () => clearTimeout(timer);
+  }, [confirmation]);
+  const [tab, setTab] = useState(0),
+    [stage, setStage] = useState(0),
+    [city, setCity] = useState(cities[0]);
+  const [active, setActive] = useState<Show | null>(null),
+    [sheet, setSheet] = useState(""),
+    [query, setQuery] = useState("");
+  const [recent, setRecent] = useState([0]),
+    [saved, setSaved] = useState<number[]>([]),
+    [likes, setLikes] = useState<number[]>([]);
+  const [favorites, setFavorites] = useState(false),
+    [options, setOptions] = useState([0, 1]),
+    [inbox, setInbox] = useState(2);
+  const [profile, setProfile] = useState("Alex Rivera"),
+    [draft, setDraft] = useState(""),
+    [menu, setMenu] = useState(0);
+  const [visited, setVisited] = useState(false);
+
+  useEffect(() => {
+    const times = [1300, 2050, 2900].map((t, i) =>
+      setTimeout(
+        () => setStage((s) => Math.max(i + 1, s)),
+        matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : t,
+      ),
+    );
+    return () => times.forEach(clearTimeout);
+  }, []);
+  function navigate(i: number) {
+    if (tab === i)
+      document
+        .getElementById("panel-" + i)
+        ?.scrollTo({ top: 0, behavior: "smooth" });
+    setTab(i);
+    setSheet("");
+  }
+  function open(i: number) {
+    setRecent((ids) => [i, ...ids.filter((n) => n !== i)].slice(0, 8));
+    setActive(catalog[i]);
+    setSheet("");
+  }
+  function promptFor(title: string) {
+    setQuery("");
+    setDraft("");
+    setSheet(title);
+  }
+  function bookmark(i: number) {
+    setSaved((list) => toggle(list, i));
+  }
+  function favorite(i: number) {
+    setLikes((list) => toggle(list, i));
+  }
+  function list(ids: number[], hearts = false) {
+    return ids.map((i) => {
+      const show = catalog[i],
+        on = (hearts ? likes : saved).includes(i);
+      return (
+        <div className="row" key={i}>
+          <button className="rowMain" onClick={() => open(i)}>
+            <span className="picture" style={art(show)} />
+            <span>
+              <strong>{show.name}</strong>
+              <small>
+                {hearts
+                  ? show.genre
+                  : show.date + " - " + show.time + " • Los Angeles, CA"}
+              </small>
+            </span>
+          </button>
+          <button
+            className="mark"
+            aria-label={(on ? "Remove " : "Save ") + show.name}
+            aria-pressed={on}
+            onClick={() => (hearts ? favorite(i) : bookmark(i))}
+          >
+            {hearts ? (
+              <Heart on={on} />
+            ) : (
+              <Bookmark size={21} fill={on ? "currentColor" : "none"} />
+            )}
+          </button>
+        </div>
+      );
+    });
+  }
+  function rail(ids: number[]) {
+    return (
+      <div className="rail smallCards">
+        {ids.map((i) => {
+          const show = catalog[i];
+          return (
+            <div className={"recentCard " + show.id} key={i}>
+              <button onClick={() => open(i)} aria-label={show.title}>
+                <span className="picture" style={art(show)}>
+                  <span>{show.date}</span>
+                </span>
+                <strong>{show.title}</strong>
+                <small>
+                  {show.time} • {show.venue}
+                </small>
+              </button>
+              <button
+                className="dots"
+                aria-label={"More about " + show.name}
+                onClick={() => {
+                  setMenu(i);
+                  promptFor("Event options");
+                }}
+              >
+                <EllipsisVertical size={15} />
+              </button>
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+  function panel(i: number) {
+    return {
+      hidden: tab !== i,
+      id: "panel-" + i,
+      className: "panel scroll " + ["home", "watch", "wallet", "account"][i],
+    };
+  }
+  const results = catalog.filter((s) =>
+    [s.title, s.genre, s.venue]
+      .join(" ")
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
+  return (
+    <main className="phone">
+      <div {...panel(0)}>
+        <button className="location" onClick={() => promptFor("Location")}>
+          <Pin />
+          {city}
+          <ChevronRight size={16} />
+        </button>
+        <SearchBar open={() => promptFor("Search")} />
+        <section className={stage < 3 ? "pending" : "ready"}>
+          <Heading title="For You" />
+          <div className="rail featured">
+            {featured.map((i) => {
+              const s = catalog[i],
+                [day, num, month] = s.date.split(" ");
+              return (
+                <div className={"feature " + s.id} key={i}>
+                  <button onClick={() => open(i)}>
+                    <span className="picture" style={art(s)} />
+                    <strong>
+                      <span>{s.title}</span>
+                    </strong>
+                    <span className="details">
+                      <span className="date">
+                        <b>{month}</b>
+                        <strong>{num}</strong>
+                      </span>
+                      <span className="where">
+                        <span>
+                          {day === "Thu"
+                            ? "Thursday"
+                            : day === "Fri"
+                              ? "Friday"
+                              : day === "Sat"
+                                ? "Saturday"
+                                : "Tuesday"}{" "}
+                          • {s.time.replace(" ", "")}{" "}
+                          <b>{i < 3 ? "2027" : "2026"}</b>
+                        </span>
+                        <small>
+                          <Pin />
+                          {i === 2 ? "Hollywood" : "Los Angeles"}, US -{" "}
+                          {s.venue}
+                        </small>
+                      </span>
+                    </span>
+                  </button>
+                  <button
+                    className="dots"
+                    aria-label={"More about " + s.name}
+                    onClick={() => {
+                      setMenu(i);
+                      promptFor("Event options");
+                    }}
+                  >
+                    <EllipsisVertical size={19} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+        <section className={stage < 2 ? "pending" : "ready"}>
+          <Heading
+            title="Trending In The United States"
+            action={() => promptFor("Trending")}
+          />
+          <div className="rail charts">
+            {[0, 3].map((start) => (
+              <div key={start}>
+                {trending.slice(start, start + 3).map((i, n) => (
+                  <div className="row" key={i}>
+                    <button className="rowMain" onClick={() => open(i)}>
+                      <span className="rank">0{start + n + 1}</span>
+                      <span className="picture" style={art(catalog[i])} />
+                      <span>
+                        <strong>{catalog[i].name}</strong>
+                        <small>
+                          <MicVocal size={13} />
+                          {catalog[i].genre}
+                        </small>
+                      </span>
+                    </button>
+                    <button
+                      className="mark"
+                      aria-label={"Favorite " + catalog[i].name}
+                      aria-pressed={likes.includes(i)}
+                      onClick={() => favorite(i)}
+                    >
+                      <Heart on={likes.includes(i)} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+        {!!recent.length && (
+          <section className={stage < 3 ? "pending" : "ready"}>
+            <Heading
+              title="Recently Browsed Events"
+              action={() => promptFor("Recently Browsed Events")}
+            />
+            {rail(recent)}
+          </section>
+        )}
+        <section>
+          <Heading
+            title="Last Minute"
+            action={() => promptFor("Last Minute")}
+          />
+          {rail(lastMinute)}
+        </section>
+        <section>
+          <Heading title="More Shows Near You" />
+          {rail([12, 13, 14, 4, 3])}
+        </section>
+      </div>
+      <div {...panel(1)}>
+        <header>
+          <h1>WATCHLIST</h1>Keep track of what’s important
+        </header>
+        <div className="segments">
+          {["Events", "Favorites"].map((t, i) => (
+            <button
+              aria-pressed={favorites === !!i}
+              key={t}
+              onClick={() => setFavorites(!!i)}
+            >
+              {i ? (
+                <Heart on={favorites} />
+              ) : (
+                <Bookmark size={16} fill="currentColor" />
+              )}
+              {t}
+            </button>
+          ))}
+        </div>
+        {(favorites ? likes : saved).length ? (
+          <div className="savedList">
+            {list(favorites ? likes : saved, favorites)}
+          </div>
+        ) : (
+          <div className="empty">
+            {favorites ? <Heart /> : <Bookmark size={36} />}
+            <hr />
+            <strong>No {favorites ? "Favorites" : "Events"} Added</strong>
+            <div className="tips">
+              <Landmark />
+              <div>
+                <b>{favorites ? "Add Favorites" : "Save Events"}</b>
+                <small>
+                  {favorites
+                    ? "Tap the heart next to an artist to follow them."
+                    : "Easily jump back into events that you have an interest in going to"}
+                </small>
+              </div>
+              <Bell />
+              <div>
+                <b>Never Miss A Presale</b>
+                <small>
+                  Set alerts so you never miss out on those presale tickets
+                </small>
+              </div>
+              <Info />
+              <div>
+                <b>Stay Informed</b>
+                <small>
+                  Receive alerts and updates about key event information
+                </small>
+              </div>
+            </div>
+          </div>
+        )}
+        {!!recent.length && (
+          <section>
+            <Heading
+              title="Recently Browsed Events"
+              label="Clear"
+              action={() => setRecent([])}
+            />
+            {list(recent)}
+          </section>
+        )}
+      </div>
+      <div {...panel(2)}>
+        {tab === 2 && (
+          <MyTickets seats={seats} help={() => promptFor("Need Help?")} />
+        )}
+      </div>
+      <div {...panel(3)}>
+        <header>
+          <h1>{profile}</h1>
+          <small>alex.rivera@example.com</small>
+        </header>
+        {groups.map(([title, items]) => (
+          <section key={title}>
+            <h2>{title}</h2>
+            {items.map(([text, Icon], i) => {
+              const perm = title === "Permissions";
+              return (
+                <button
+                  key={text}
+                  aria-label={text}
+                  role={perm ? "switch" : undefined}
+                  aria-checked={perm ? options.includes(i) : undefined}
+                  onClick={() => {
+                    if (perm) setOptions((a) => toggle(a, i));
+                    else if (text === "Favorites") {
+                      setFavorites(true);
+                      navigate(1);
+                    } else promptFor(text);
+                  }}
+                >
+                  <Icon size={16} />
+                  {text}
+                  <span />
+                  {text === "My Inbox" && !!inbox && <em>{inbox}</em>}
+                  {perm ? <i /> : <ChevronRight size={16} />}
+                </button>
+              );
+            })}
+          </section>
+        ))}
+      </div>
+      <nav>
+        {tabs.map((t, i) => (
+          <button
+            key={t}
+            aria-current={tab === i ? "page" : undefined}
+            aria-label={t}
+            onClick={() => navigate(i)}
+          >
+            <span>
+              {
+                [
+                  <b key="home">T</b>,
+                  <Bookmark
+                    key="w"
+                    fill={tab === 1 ? "currentColor" : "none"}
+                  />,
+                  <Tickets key="t" />,
+                  <CircleUserRound key="a" />,
+                ][i]
+              }
+              {i === 3 && !!inbox && <em>{inbox}</em>}
+            </span>
+            {t}
+          </button>
+        ))}
+      </nav>
+      {stage === 0 && (
+        <button
+          className="splash"
+          aria-label="Open MasterTicket"
+          onClick={() => setStage(3)}
+        >
+          MasterTicket
+        </button>
+      )}
+      {active && (
+        <EventPage
+          show={active}
+          saved={saved.includes(active.index)}
+          toggle={() => bookmark(active.index)}
+          close={() => {
+            setVisited(true);
+            setActive(null);
+          }}
+          quick={visited}
+          more={() => {
+            setMenu(active.index);
+            promptFor("Event options");
+          }}
+          info={promptFor}
+        />
+      )}
+      {confirmation && tab === 3 && !sheet && (
+        <div className="savedNotice" role="status">
+          <Check size={18} />
+          {confirmation}
+        </div>
+      )}
+      {sheet && (
+        <div className="scrim" onClick={() => setSheet("")}>
+          <div
+            className="sheet scroll"
+            role="dialog"
+            aria-label={sheet}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <header>
+              <h2>{sheet}</h2>
+              <button aria-label="Close" onClick={() => setSheet("")}>
+                <X />
+              </button>
+            </header>
+            {sheet === "Search" && (
+              <>
+                <input
+                  autoFocus
+                  type="search"
+                  placeholder="Search artists, teams, venues"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                {results.length ? (
+                  list(results.map((s) => s.index))
+                ) : (
+                  <p>No matching events. Try a different search.</p>
+                )}
+              </>
+            )}
+            {sheet === "Location" &&
+              cities.map((c) => (
+                <button
+                  className="option"
+                  key={c}
+                  onClick={() => {
+                    setCity(c);
+                    setSheet("");
+                  }}
+                >
+                  {c}
+                  {city === c && <Check />}
+                </button>
+              ))}
+            {sheet === "Trending" && list(trending, true)}
+            {sheet === "Recently Browsed Events" && list(recent)}
+            {sheet === "Last Minute" && list(lastMinute)}
+            {sheet === "My Inbox" && (
+              <>
+                <p>
+                  John Summit · Event reminder
+                  <br />
+                  Friday, December 11 at 8:00 PM
+                </p>
+                <p>
+                  New events near you
+                  <br />
+                  Discover this week’s trending artists.
+                </p>
+                <button
+                  className="primary"
+                  onClick={() => {
+                    setInbox(0);
+                    setSheet("");
+                  }}
+                >
+                  Mark all as read
+                </button>
+              </>
+            )}
+            {sheet === "Event options" && (
+              <>
+                <p>{catalog[menu].title}</p>
+                <button
+                  className="option"
+                  onClick={() => {
+                    bookmark(menu);
+                    setSheet("");
+                  }}
+                >
+                  {saved.includes(menu)
+                    ? "Remove from Watchlist"
+                    : "Save to Watchlist"}
+                  <Bookmark />
+                </button>
+                {!active && (
+                  <button className="option" onClick={() => open(menu)}>
+                    View event
+                    <ChevronRight />
+                  </button>
+                )}
+                <button
+                  className="option"
+                  onClick={() => {
+                    favorite(menu);
+                    setSheet("");
+                  }}
+                >
+                  {likes.includes(menu) ? "Remove favorite" : "Add favorite"}
+                  <Heart />
+                </button>
+              </>
+            )}
+            {sheet === "Edit Details" && (
+              <TicketEditor
+                seats={seats}
+                profile={profile}
+                save={(next, name, stored) => {
+                  setProfile(name);
+                  setSeats(next);
+                  setSheet("");
+                  setConfirmation(
+                    stored
+                      ? "Changes saved"
+                      : "Storage unavailable · Changes last until reload",
+                  );
+                }}
+              />
+            )}
+            {sheet === "Give Us Feedback" && (
+              <>
+                <input
+                  placeholder="Your feedback"
+                  value={draft}
+                  maxLength={48}
+                  onChange={(e) => setDraft(e.target.value)}
+                />
+                <button
+                  className="primary"
+                  disabled={!draft.trim()}
+                  onClick={() => setSheet("")}
+                >
+                  Done
+                </button>
+              </>
+            )}
+            {info[sheet] && <p>{info[sheet]}</p>}
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

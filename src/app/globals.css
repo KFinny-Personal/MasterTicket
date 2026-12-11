@@ -1,0 +1,832 @@
+@import "../../public/fonts/averta.css";
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+:root {
+  --blue: #0954f5;
+  --purple: #b35afa;
+  --bg: #131313;
+  --tile: #212121;
+  --line: #242424;
+  --top: 59px;
+  --bottom: 34px;
+  --bar: calc(49px + var(--bottom));
+  font:
+    14px/1.25 Averta,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: white;
+  background: #050505;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body {
+  display: grid;
+  place-items: center;
+}
+h1,
+h2,
+p,
+hr {
+  margin: 0;
+}
+h1 {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 21px;
+}
+h2 {
+  font-size: 16px;
+  line-height: 20px;
+}
+small {
+  font-size: 12px;
+}
+strong,
+b {
+  font-weight: 700;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+}
+button {
+  cursor: pointer;
+  text-align: inherit;
+  touch-action: manipulation;
+  transition:
+    opacity 0.14s,
+    background 0.22s;
+  color: inherit;
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:active {
+  opacity: 0.65;
+}
+button:disabled {
+  opacity: 0.5;
+}
+svg {
+  flex: none;
+  stroke-width: 1.45;
+}
+.phone {
+  width: min(430px, 100vw);
+  height: min(932px, 100dvh);
+  isolation: isolate;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+@media (max-width: 600px) {
+  .phone {
+    height: 100dvh;
+    width: 100vw;
+  }
+}
+@media (pointer: coarse) and (max-width: 600px) and (max-height: 849px) {
+  :root {
+    --top: env(safe-area-inset-top, 0px);
+    --bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+@media (display-mode: standalone) {
+  :root {
+    --top: env(safe-area-inset-top, 0px);
+    --bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .phone {
+    width: 100vw;
+    height: 100dvh;
+  }
+}
+.scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.panel {
+  position: absolute;
+  inset: var(--top) 0 var(--bar);
+  padding: 0 16px 42px;
+  animation: appear 0.22s both;
+}
+.location,
+.search,
+.heading,
+.details,
+.where small,
+.row,
+.rowMain,
+.row small,
+.mark,
+.segments,
+.segments button,
+.account button,
+.sheet header,
+.option,
+.tips,
+.search span {
+  display: flex;
+  align-items: center;
+}
+.location {
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  height: 36px;
+  max-width: 100%;
+  white-space: nowrap;
+}
+.search {
+  height: 60px;
+  border-radius: 32px;
+  background: var(--tile);
+  color: #bdbdbd;
+  margin: 14px 0 32px;
+  padding: 10px;
+  width: 100%;
+  font-size: 16px;
+}
+.search span {
+  height: 40px;
+  width: 40px;
+  justify-content: center;
+  background: var(--blue);
+  margin-right: 8px;
+  border-radius: 50%;
+  color: #fff;
+}
+.search svg {
+  stroke-width: 1.9;
+}
+.search b {
+  margin-left: 5px;
+  color: white;
+  animation: word 0.36s both;
+}
+.heading {
+  justify-content: space-between;
+  height: 20px;
+  margin-bottom: 16px;
+}
+.heading button {
+  font-size: 12px;
+  min-height: 40px;
+  min-width: 48px;
+  text-align: right;
+}
+.home section + section {
+  margin-top: 32px;
+}
+.home section:nth-of-type(3) {
+  margin-top: 36px;
+}
+.home section:nth-of-type(2) .heading {
+  margin-bottom: 18px;
+}
+.home section:nth-of-type(3) .heading {
+  margin-bottom: 18px;
+}
+.recentCard.summit .picture {
+  background-size: 143% auto;
+  background-position: 50% 36%;
+}
+.rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  gap: 8px;
+  margin-inline: -16px;
+  padding: 0 16px;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+}
+.rail > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+.picture {
+  display: block;
+  background: #262626 center center/cover no-repeat;
+}
+.feature {
+  position: relative;
+  width: min(266px, 78vw);
+  height: 205px;
+  background: #222;
+}
+.feature > button:first-child,
+.recentCard > button:first-child {
+  display: block;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.feature .picture {
+  height: 120px;
+}
+.feature.march .picture {
+  background-blend-mode: lighten;
+  background-color: #211d1e;
+  background-size: 100% auto;
+  background-position: center top;
+}
+.feature.dashboard .picture {
+  background-position: left center;
+  background-size: auto 100%;
+  background-color: #dfdcd9;
+}
+.feature > button > strong {
+  position: absolute;
+  left: 8px;
+  bottom: 56px;
+  text-transform: uppercase;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 800;
+  max-width: calc(100% - 16px);
+}
+.feature > button > strong span {
+  box-shadow:
+    -8px 0 #222,
+    8px 0 #222;
+  background: #222;
+  padding: 5px 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.details {
+  height: 85px;
+  padding: 32px 8px 3px;
+  gap: 8px;
+}
+.date {
+  text-transform: uppercase;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  flex: none;
+}
+.date b {
+  font-size: 10px;
+}
+.date strong {
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 22px;
+  border-bottom: 2px solid #14aeff;
+}
+.dashboard .date strong {
+  border-color: #965133;
+}
+.where {
+  width: 162px;
+  font-size: 12px;
+  white-space: nowrap;
+  min-width: 0;
+  color: #cfcfcf;
+}
+.where b {
+  padding: 4px;
+  background: #131313;
+  color: white;
+  border-radius: 20px;
+  font-size: 11px;
+}
+.where small {
+  display: block;
+  margin-top: 7px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+.where svg {
+  width: 12px;
+  height: 12px;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.dots {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 4px;
+  bottom: 7px;
+  width: 40px;
+  height: 42px;
+}
+.charts {
+  gap: 16px;
+}
+.charts > div {
+  width: calc(100% - 32px);
+  padding-left: 25px;
+}
+.row {
+  height: 60px;
+  position: relative;
+  border: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.row:last-child {
+  margin-bottom: 0;
+}
+.rowMain {
+  text-align: left;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  gap: 8px;
+}
+.rowMain > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
+.row .picture {
+  width: 79px;
+  flex: none;
+  height: 100%;
+}
+.row strong,
+.row small,
+.recentCard strong,
+.recentCard small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row strong {
+  display: block;
+  font-weight: 800;
+}
+.row small {
+  color: #bcbcbc;
+  margin-top: 2px;
+  gap: 4px;
+  display: block;
+}
+.row small svg {
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+.mark {
+  height: 100%;
+  width: 48px;
+  justify-content: center;
+  flex: none;
+}
+.mark[aria-pressed="true"] {
+  color: var(--purple);
+}
+.rank {
+  position: absolute;
+  left: -25px;
+  font-size: 30px;
+  line-height: 32px;
+  letter-spacing: 0.4px;
+  font-weight: 900;
+  -webkit-text-stroke: 1px #fff200;
+  color: #131313;
+}
+.recentCard {
+  position: relative;
+  width: 170px;
+  height: 154px;
+  border: 1px solid var(--line);
+}
+.recentCard .picture {
+  height: 97px;
+  position: relative;
+  background-position: center 25%;
+}
+.recentCard .picture span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--bg);
+  padding: 6px 8px 0;
+  height: 23px;
+  font-size: 12px;
+}
+.recentCard strong,
+.recentCard small {
+  display: block;
+  line-height: 17px;
+  margin: 8px 7px 0;
+}
+.recentCard strong {
+  margin-right: 38px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.recentCard small {
+  margin-top: 7px;
+  margin-bottom: 6px;
+  color: #ccc;
+}
+.recentCard .dots {
+  bottom: 17px;
+  right: 0;
+  width: 32px;
+}
+nav {
+  display: flex;
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--bar);
+  border-top: 1px solid #191919;
+  background: #000;
+  padding-bottom: var(--bottom);
+}
+nav button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #858585;
+  font-size: 10px;
+}
+nav span {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 50%;
+  position: relative;
+}
+nav svg {
+  width: 24px;
+  height: 24px;
+}
+nav button:first-child span {
+  border: 1px solid white;
+  width: 22px;
+  height: 22px;
+  margin: 1px;
+  font-size: 14px;
+  font-weight: 900;
+}
+nav button:first-child b {
+  font-weight: 900;
+  transform: skew(-13deg);
+}
+nav button[aria-current] {
+  color: white;
+  font-weight: 700;
+}
+nav button:first-child[aria-current] span,
+nav button:last-child[aria-current] span {
+  background: var(--blue);
+  border: 0;
+  transform: scale(1.08);
+}
+nav button:nth-child(2)[aria-current] span {
+  color: var(--purple);
+}
+nav button:nth-child(3) svg {
+  transform: rotate(-12deg);
+  stroke-width: 1.1;
+}
+nav button:nth-child(3)[aria-current] svg {
+  color: #6093ff;
+}
+nav button:last-child svg {
+  stroke-width: 1.15;
+}
+em {
+  display: grid;
+  place-items: center;
+  background: #fe3b40;
+  color: white;
+  min-width: 19px;
+  height: 19px;
+  font: 700 12px Averta;
+  border-radius: 50%;
+}
+nav em {
+  position: absolute;
+  right: -13px;
+  top: -4px;
+  font-weight: 400;
+  font-size: 13px;
+}
+.watch header {
+  text-align: center;
+  color: #ccc;
+  margin-top: -2px;
+}
+.watch header h1 {
+  color: white;
+}
+.segments {
+  margin: 24px 0 0;
+  padding: 3px;
+  border: 1px solid #292929;
+  border-radius: 28px;
+}
+.segments button {
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  border-radius: 22px;
+  flex: 1;
+}
+.segments button[aria-pressed="true"] {
+  background: var(--purple);
+  font-weight: 700;
+  color: #121212;
+}
+.segments svg {
+  width: 17px;
+}
+.empty {
+  text-align: center;
+  padding: 76px 0 56px;
+  color: #bcbcbc;
+}
+.empty > svg {
+  color: white;
+  height: 36px;
+  width: 36px;
+}
+.empty hr {
+  width: 80px;
+  border: 0;
+  border-top: 2px solid var(--purple);
+  margin: 29px auto 20px;
+}
+.empty strong {
+  font-weight: 800;
+}
+.tips {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 15px 16px;
+  padding: 0 24px;
+  text-align: left;
+  align-items: start;
+  margin-top: 36px;
+}
+.tips svg {
+  color: var(--purple);
+  width: 20px;
+  height: 20px;
+}
+.tips small {
+  display: block;
+  margin-top: 2px;
+}
+.tips b {
+  color: white;
+}
+.watch section {
+  padding-top: 38px;
+  border-top: 1px solid #202020;
+}
+.savedList {
+  padding: 36px 0;
+}
+.account header {
+  height: 84px;
+  padding-top: 12px;
+}
+.account header h1 {
+  font-size: 22px;
+  line-height: 28px;
+}
+.account header small {
+  font-size: 14px;
+  color: #ccc;
+  display: block;
+  margin-top: 4px;
+}
+.account section + section {
+  margin-top: 24px;
+}
+.account h2 {
+  margin-bottom: 12px;
+}
+.account button {
+  width: 100%;
+  height: 43px;
+  padding: 0 16px;
+  background: var(--tile);
+  border-bottom: 1px solid #131313;
+  gap: 12px;
+}
+.account button span {
+  flex: 1;
+}
+.account button em {
+  margin-right: -4px;
+}
+.account button[role="switch"] {
+  height: 49px;
+}
+.account i {
+  position: relative;
+  width: 52px;
+  height: 24px;
+  background: #474747;
+  border-radius: 18px;
+  transition: background 0.22s;
+}
+.account i:after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 32px;
+  height: 20px;
+  background: white;
+  border-radius: 16px;
+  transition: transform 0.24s;
+}
+.account [aria-checked="true"] i {
+  background: var(--blue);
+}
+.account [aria-checked="true"] i:after {
+  transform: translateX(16px);
+}
+.splash,
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+.splash {
+  background: var(--bg);
+  width: 100%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(32px, 10.7vw, 46px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2px;
+  animation: launch 1.32s both;
+}
+.pending {
+  pointer-events: none;
+}
+.pending .heading,
+.pending .feature,
+.pending .row,
+.pending .recentCard,
+.shimmer {
+  background: linear-gradient(115deg, #191919 30%, #303030 48%, #191919 65%);
+  background-size: 300% 100%;
+  animation: shine 1.4s linear infinite;
+}
+.pending .heading {
+  width: 25%;
+}
+.pending .heading > *,
+.pending .feature > *,
+.pending .row > *,
+.pending .recentCard > * {
+  visibility: hidden;
+}
+.ready {
+  animation: appear 0.32s;
+}
+.scrim {
+  z-index: 12;
+  background: #0009;
+  display: flex;
+  align-items: flex-end;
+  animation: appear 0.2s;
+}
+.sheet {
+  width: 100%;
+  background: #1b1b1b;
+  color: white;
+  padding: 0 18px calc(24px + var(--bottom));
+  max-height: calc(100% - var(--top) - 20px);
+  border-radius: 20px 20px 0 0;
+  animation: slideUp 0.28s both;
+}
+.sheet header {
+  min-height: 60px;
+  justify-content: space-between;
+  background: inherit;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.sheet header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+}
+.sheet input {
+  width: 100%;
+  background: #333;
+  color: white;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+.sheet p {
+  line-height: 1.55;
+  margin: 10px 0 20px;
+}
+.option {
+  justify-content: space-between;
+  min-height: 52px;
+  width: 100%;
+  border-top: 1px solid #8884;
+}
+.primary {
+  background: var(--blue);
+  font-weight: 700;
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+  margin-top: 12px;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes word {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes launch {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+@media (display-mode: standalone) {
+  .notice {
+    padding-bottom: max(0px, calc(var(--bottom) - 12px));
+  }
+}
