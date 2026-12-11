@@ -6,8 +6,8 @@ export const artistAccess = "Backstage · Artist Lounge";
 export function ArtistPass({ position }: { position: string }) {
   const show = catalog[0];
   return (
-    <article className="ticketCard artistPass" aria-label="Artist Pass · All Access · Design preview">
-      <header className="artistMast"><strong>Artist Pass</strong><span>{position} · Design preview</span></header>
+    <article className="ticketCard artistPass" aria-label="Artist Pass · All Access">
+      <header className="artistMast"><strong>Artist Pass</strong><span>{position} </span></header>
       <div className="artistPortrait" style={{ backgroundImage: `url("${process.env.NEXT_PUBLIC_BASE_PATH || ""}/photos/summit.webp")` }}>
         <div className="artistTitle">
           <p>{show.name}</p>
