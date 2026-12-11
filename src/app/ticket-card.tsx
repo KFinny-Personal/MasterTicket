@@ -185,6 +185,7 @@ export function TicketCard({
             <Barcode value={code} />
             <span className="barcodeSweep" aria-hidden="true" />
           </div>
+          <p className="barcodeCaption">Screenshots won&apos;t get you in</p>
         </div>
         <div className="picture" style={ticketArt} />
       </div>

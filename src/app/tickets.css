@@ -239,6 +239,14 @@
   border-radius: 6px;
   background: #fff;
 }
+.barcodeCaption {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
 .barcodeStage {
   position: relative;
   isolation: isolate;
