@@ -535,10 +535,10 @@ export default function MasterTicket() {
       {stage === 0 && (
         <button
           className="splash"
-          aria-label="Open MasterTicket"
+          aria-label="Open ticketmaster"
           onClick={() => setStage(3)}
         >
-          MasterTicket
+          ticketmaster
         </button>
       )}
       {active && (
