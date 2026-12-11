@@ -649,3 +649,21 @@
   .ticketEditor .editShow {gap:8px}
   .ticketEditor .editShow .picture {width:44px}
 }
+
+.passInfo .seatQuote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  font-size: 14px;
+}
+.seatQuote a, .ticketDetails .officialPriceLink {
+  color: #9cc8ff;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.ticketDetails .officialPriceLink {
+  display: inline-block;
+  padding: 12px 0;
+}

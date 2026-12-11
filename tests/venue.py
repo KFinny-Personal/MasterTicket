@@ -52,7 +52,7 @@ with sync_playwright() as p:
  assert loc('select[aria-label="Jump to row"]').input_value()=='3'
  tap('Preview Row 3 · Seats 1–5')
  assert page.locator('.dot.chosen').count()==5
- assert 'Unknown' in loc('.seatRail').inner_text()
+ assert 'Unpriced' in loc('.seatRail').inner_text()
  assert all('R3' in t for t in page.locator('.seatRail button').all_inner_texts())
  assert page.locator('.useSeats b').count()==0
  snap('group')

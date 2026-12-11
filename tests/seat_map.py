@@ -65,7 +65,7 @@ with sync_playwright() as p:
  assert count()==4
  tap('Row 3, seat 1')
  assert count()==5
- assert 'Price unknown' in page.locator('.mapStatus').inner_text()
+ assert 'No seat price listed' in page.locator('.mapStatus').inner_text()
  assert not page.locator('.useSeats b').count()
  tap('Remove 107B-3-1')
  assert count()==4

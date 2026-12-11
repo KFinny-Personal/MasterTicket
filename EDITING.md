@@ -10,7 +10,7 @@ Open the website folder in your editor. With Node 24 installed, run `npm ci` onc
 - `src/app/event-page.tsx` and `event.css` control the venue view and price listings.
 - `src/app/tickets.tsx` and `tickets.css` contain the five default seat previews and Account editor.
 - `src/app/seat-map.tsx` and `seat-map.css` control the interactive section picker, zoom, and seat selections.
-- `src/app/seat-data.json` stores a static snapshot of 22 rendered sections. Each array contains row, seat number, X, Y and captured state. Only the original five selected seats have supplied prices. The site never calls a live ticket service.
+- `src/app/seat-data.json` stores a static snapshot of 22 rendered sections. Each array contains row, seat number, X, Y and captured state. Only the original five selected seats have supplied prices. The site fetches only a public price feed from GitHub. Ticketmaster Discovery runs in GitHub Actions and cannot supply exact seat quotes.
 - `src/app/layout.tsx` and `public/manifest.webmanifest` set the app title and icons.
 - `public/photos/` and `public/fonts/` hold the images and fonts.
 
@@ -24,6 +24,6 @@ The example seats are unreserved. This mockup has no payment, booking or entry c
 
 The Discovery catalog is a snapshot. In this folder on your Mac, run `npm run events:key` to set or replace the Consumer Key in a masked prompt. The key stays in the owner-only, Git-ignored `.env.local`. No Consumer Secret is needed. Avoid sharing the whole working folder.
 
-Run `npm run events:refresh` to update `src/app/discovery.json`. The local script calls Ticketmaster and keeps only public event fields and image links. It leaves the previous snapshot intact if a request fails. The four areas and radii are defined in `scripts/refresh-events.mjs`. Rebuild and republish to update the hosted copy. The key never needs to go to the hosting service.
+Run `npm run events:refresh` to update `src/app/discovery.json`. The local script calls Ticketmaster and keeps only public event fields and image links. It leaves the previous snapshot intact if a request fails. The four areas and radii are defined in `scripts/refresh-events.mjs`. Rebuild and republish to update the hosted copy. The public build never contains the key. The GitHub Actions workflow uses the encrypted repository secret to refresh public price ranges independently of this local catalog update.
 
 Only the December 11 John Summit entry opens the sample seat planner. Other event pages link out to official listings. The seat planner has no live inventory, purchases, or ticket issuance.

@@ -13,6 +13,7 @@ import {
   Undo2,
 } from "lucide-react";
 import { catalog } from "./events";
+import { useEventPrice } from "./pricing";
 import "./tickets.css";
 
 const pastEvents = [
@@ -352,7 +353,7 @@ export function MyTickets({
                       Sec {s.Section} · Row {s.Row} · Seat {s.Seat}
                     </b>
                     <small>
-                      {listedPrice(s) ? "Standard Adult" : "Seat preview"}
+                      {listedPrice(s) ? "Standard Adult · Dec 10" : "Seat price not listed"}
                     </small>
                   </span>
                   <strong className="seatPrice">{listedPrice(s)}</strong>
@@ -404,6 +405,7 @@ function TicketViewer({
   const info = useRef<HTMLDialogElement>(null);
   const show = catalog[0];
   const current = seats[index];
+  const pricing = useEventPrice(show);
 
   // All five previews share the already loaded Upcoming artwork. Keep the
   // cards mounted and stable while only the track and page controls change.
@@ -542,8 +544,12 @@ function TicketViewer({
             {fields.map((field) => (
               <div key={field}><dt>{field}</dt><dd>{current[field]}</dd></div>
             ))}
-            <div><dt>Listed price</dt><dd>{listedPrice(current) || "Unknown"}</dd></div>
+            <div><dt>{listedPrice(current) ? "Seat · Dec 10" : "Seat price"}</dt><dd>{listedPrice(current) || "Not listed"}</dd></div>
+            {pricing.ranges.map(label => <div key={label}><dt>Range</dt><dd>{label}</dd></div>)}
+
           </dl>
+          <p>Price check · {pricing.checked}</p>
+          {show.url && <a className="officialPriceLink" href={show.url} target="_blank" rel="noopener noreferrer">Check prices on Ticketmaster ↗</a>}
           <p>Sample preview only. This ticket is not valid for entry.</p>
         </div>
       </dialog>

@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { defaults, listedPrice, type Seat } from "./tickets";
 import data from "./seat-data.json";
+import { catalog } from "./events";
 import "./seat-map.css";
 
 type Point = [number, number, number, number, string];
@@ -266,7 +267,7 @@ export function SeatMap({
           s.Row +
           " · Seat " +
           s.Seat +
-          (listedPrice(s) ? " · $137.24" : " · Price unknown"),
+          (listedPrice(s) ? " · " + listedPrice(s) + " saved Dec 10" : " · No seat price listed"),
       );
     } else setTip("8-seat limit reached. Remove a seat first.");
   }
@@ -485,7 +486,7 @@ export function SeatMap({
             className="groupPick"
             onClick={() => {
               setDraft(suggested);
-              setTip("Row " + focusRow + " selected · Price unknown");
+              setTip("Row " + focusRow + " selected · " + (suggested.every(s => listedPrice(s)) ? "Dec 10 prices" : "No seat price listed"));
               setInfo("");
             }}
           >
@@ -511,7 +512,7 @@ export function SeatMap({
                 </small>
                 <b>Seat {s.Seat}</b>
                 <small className="mapPrice">
-                  {listedPrice(s) || "Unknown"}
+                  {listedPrice(s) || "Unpriced"}
                 </small>
               </span>
               <X size={12} />
@@ -543,7 +544,9 @@ export function SeatMap({
           {draft.length === 1 ? "" : "s"} to preview
           {known && draft.length > 0 && <b>{money(draft.length)}</b>}
         </button>
-        <small>Preview only · Not valid for entry</small>
+        <small>
+          {known && draft.length ? "Dec 10 prices" : "Seat preview"} · {catalog[0].url && <a href={catalog[0].url} target="_blank" rel="noopener noreferrer">Check Ticketmaster prices ↗</a>}
+        </small>
       </footer>
     </dialog>
   );

@@ -726,3 +726,12 @@
     font-size: 12px;
   }
 }
+
+.realEvent .eventRange, .listings .eventRange {
+  margin: 0;
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0748ac;
+}

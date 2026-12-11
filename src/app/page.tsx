@@ -98,7 +98,7 @@ const groups: [string, [string, LucideIcon][]][] = [
   ],
 ];
 const info: Record<string, string> = {
-  Security: "This preview uses a fictional profile. No sign-in is required.",
+  Security: "This public preview does not require a sign-in.",
   "Saved Payment Methods":
     "You have no saved payment methods. Payments are disabled in this demo.",
   "Need Help?":
@@ -187,7 +187,7 @@ export default function MasterTicket() {
   const [favorites, setFavorites] = useState(false),
     [options, setOptions] = useState([0, 1]),
     [inbox, setInbox] = useState(2);
-  const [profile, setProfile] = useState("Alex Rivera"),
+  const [profile, setProfile] = useState("Kyle Finberg"),
     [draft, setDraft] = useState(""),
     [menu, setMenu] = useState(0);
   const [visited, setVisited] = useState(false);
@@ -547,7 +547,7 @@ export default function MasterTicket() {
       <div {...panel(3)}>
         <header>
           <h1>{profile}</h1>
-          <small>alex.rivera@example.com</small>
+          <small>kylefinberg@icloud.com</small>
         </header>
         {groups.map(([title, items]) => (
           <section key={title}>

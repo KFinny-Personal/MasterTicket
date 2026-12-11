@@ -15,6 +15,7 @@ import {
 import { art, refreshed, type Show } from "./events";
 import { VenueMap, groups, mapped, type OpenMap } from "./venue-map";
 import "./event.css";
+import { useEventPrice } from "./pricing";
 
 export type EventProps = {
   show: Show;
@@ -41,7 +42,7 @@ function EventFacts({ show }: { show: Show }) {
     postponed: "Postponed",
   };
   const status = statuses[show.status] ?? "Check event page";
-  const price = show.priceRanges[0];
+  const pricing = useEventPrice(show);
   return (
     <details className="eventFacts">
       <summary>
@@ -56,11 +57,8 @@ function EventFacts({ show }: { show: Show }) {
         </p>
         {show.lineup.length > 1 && <p>{show.lineup.join(" · ")}</p>}
         {show.ticketLimit && <p>{show.ticketLimit}</p>}
-        {price && (
-          <p>
-            {price.currency} {price.min}–{price.max}
-          </p>
-        )}
+        <p>Price check · {pricing.checked}</p>
+        {!pricing.ranges.length && <p>Ticketmaster Discovery returned no price range for this date.</p>}
         {show.eventNotice && <p>{show.eventNotice}</p>}
         <p>
           Updated {refreshed} · Check the official listing for current
@@ -120,6 +118,7 @@ export function EventPage({
   more,
   info,
 }: EventProps) {
+  const pricing = useEventPrice(show);
   const [phase, setPhase] = useState(0),
     [leaving, setLeaving] = useState(false),
     [notice, setNotice] = useState(true);
@@ -225,8 +224,9 @@ export function EventPage({
                 {show.city}, {show.state}
               </span>
             </div>
+            {pricing.ranges.map(label => <p className="eventRange" key={label}>{label}</p>)}
             <a href={show.url} target="_blank" rel="noopener noreferrer">
-              View official event <ExternalLink size={18} />
+              Check prices on Ticketmaster <ExternalLink size={18} />
             </a>
             <EventFacts show={show} />
             <p>Ticketmaster Discovery · Updated {refreshed}</p>
@@ -284,9 +284,10 @@ export function EventPage({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Seat preview · View official event <ExternalLink size={15} />
+                  Check prices on Ticketmaster <ExternalLink size={15} />
                 </a>
               )}
+              {pricing.ranges.map(label => <p className="eventRange" key={label}>{label}</p>)}
               <EventFacts show={show} />
               <div className="captureTitle">
                 <b>Seats together</b>

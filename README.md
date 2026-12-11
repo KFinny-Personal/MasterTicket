@@ -23,9 +23,15 @@ Run `npm run typecheck` and `npm run build` to check the app and generate a stat
 
 ## Configuration
 
-The browser does not need an API key. Only the local Discovery refresh tool requires one. Use `npm run events:key` to set it privately and `npm run events:refresh` to update the snapshot. Keep keys out of source files, client environment variables and static exports. GitHub Actions secrets are separate from local settings.
+The browser does not need an API key. The local catalog updater and GitHub Actions use separate copies of the Discovery key. Use `npm run events:key` to set it privately and `npm run events:refresh` to update the snapshot. Keep keys out of source files, client environment variables and static exports. GitHub Actions secrets are separate from local settings.
 
 The web app is a standalone frontend. The separate Hi.Events installation and Docker are not runtime dependencies. The original template license is preserved. Third-party names, images and fonts remain subject to their respective rights.
+
+## Event pricing
+
+[Refresh event prices](https://github.com/KFinny-Personal/Ticketmaster/actions/workflows/event-prices.yml) runs daily at 14:17 UTC or manually on main. It uses the repository secret `TICKETMASTER_API_KEY` only for the Discovery request step. The workflow writes public event IDs, dates, price ranges and a check time to `prices.json` on the separate `event-data` branch. No static rebuild is needed to display new ranges.
+
+The app matches the event ID and date before showing a range. An empty range means that no price was supplied. The saved $137.24 per seat applies only to the December 10 snapshot for Section 107B, Row 2, seats 1–5 at the December 11 show. Other seats link to the official price check. A range is never used to calculate a seat price or total. If the network is unavailable, the bundled catalog and saved map still work.
 
 ## GitHub Pages preview
 

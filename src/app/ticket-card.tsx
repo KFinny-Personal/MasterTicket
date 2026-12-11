@@ -1,5 +1,6 @@
 import { Ticket } from "lucide-react";
 import { catalog } from "./events";
+import { useEventPrice } from "./pricing";
 import type { Seat } from "./tickets";
 
 // The same local artwork is already loaded on Upcoming.
@@ -15,6 +16,7 @@ export function TicketCard({
   price: string;
   position: string;
 }) {
+  const pricing = useEventPrice(catalog[0]);
   return (
     <div className="ticketCard">
       <div className="ticketBrand">masterticket</div>
@@ -31,7 +33,12 @@ export function TicketCard({
       </div>
       <div className="passInfo">
         <h2>{price ? "Standard Adult" : "Selected seat"}</h2>
-        <p>{price || "Price unknown"}</p>
+        <p className="seatQuote">
+          {price ? price + " · Dec 10 snapshot" : (pricing.ranges[0] || "No seat price listed")}
+          {!price && catalog[0].url && (
+            <a href={catalog[0].url} target="_blank" rel="noopener noreferrer">Check price ↗</a>
+          )}
+        </p>
         <div className="seatInfo">
           {fields.map((field) => (
             <div key={field}>
