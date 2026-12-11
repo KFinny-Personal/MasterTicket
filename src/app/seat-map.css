@@ -422,3 +422,7 @@
   min-height: 40px;
   margin: 5px 0;
 }
+
+.gaMapInfo { flex: 1; min-height: 0; overflow: auto; padding: 24px 16px; background: #f1f3f7; }
+.gaMapInfo h2 { font-size: 18px; }
+.gaMapInfo p { margin-top: 6px; color: #495565; }

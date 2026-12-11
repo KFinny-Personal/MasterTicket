@@ -7,6 +7,15 @@ import type { Seat } from "./tickets";
 export const ticketArt = { backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/summit.webp)" };
 const fields = ["Section", "Row", "Seat"] as const;
 
+export function GeneralAdmissionFields({ section }: { section: string }) {
+  return (
+    <span className="admissionFields">
+      <span>Section<strong>{section}</strong></span>
+      <b>General Admission</b>
+    </span>
+  );
+}
+
 export function TicketCard({
   seat,
   price,
@@ -17,6 +26,7 @@ export function TicketCard({
   position: string;
 }) {
   const pricing = useEventPrice(catalog[0]);
+  const isGA = seat.admission === "ga";
   return (
     <div className="ticketCard">
       <div className="ticketBrand">masterticket</div>
@@ -32,23 +42,32 @@ export function TicketCard({
         <div className="picture" style={ticketArt} />
       </div>
       <div className="passInfo">
-        <h2>{price ? "Standard Adult" : "Selected seat"}</h2>
-        <p className="seatQuote">
-          {price ? price + " · Dec 10 snapshot" : (pricing.ranges[0] || "No seat price listed")}
-          {!price && catalog[0].url && (
-            <a href={catalog[0].url} target="_blank" rel="noopener noreferrer">Check price ↗</a>
-          )}
-        </p>
-        <div className="seatInfo">
-          {fields.map((field) => (
-            <div key={field}>
-              {field}
-              <strong className={seat[field].length > 4 ? "longValue" : ""}>
-                {seat[field]}
-              </strong>
+        {isGA ? (
+          <>
+            <h2>Artist Presale</h2>
+            <GeneralAdmissionFields section={seat.Section} />
+          </>
+        ) : (
+          <>
+            <h2>{price ? "Standard Adult" : "Selected seat"}</h2>
+            <p className="seatQuote">
+              {price ? price + " · Dec 10 snapshot" : (pricing.ranges[0] || "No seat price listed")}
+              {!price && catalog[0].url && (
+                <a href={catalog[0].url} target="_blank" rel="noopener noreferrer">Check price ↗</a>
+              )}
+            </p>
+            <div className="seatInfo">
+              {fields.map((field) => (
+                <div key={field}>
+                  {field}
+                  <strong className={seat[field].length > 4 ? "longValue" : ""}>
+                    {seat[field]}
+                  </strong>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        )}
         <div className="ticketVenue">{catalog[0].venue}</div>
       </div>
     </div>

@@ -69,8 +69,14 @@ export function WalletPreview({
           <span>{show.date} · {show.time}</span>
         </div>
         <div className="walletVenue">{show.venue}</div>
-        <dl>
-          {(["Section", "Row", "Seat"] as const).map((field) => (
+        {seat.admission === "ga" && <div className="walletPresale">Artist Presale</div>}
+        <dl className={seat.admission === "ga" ? "walletAdmission" : undefined}>
+          {seat.admission === "ga" ? (
+            <>
+              <div><dt>Section</dt><dd>{seat.Section}</dd></div>
+              <div><dt>Admission</dt><dd>General Admission</dd></div>
+            </>
+          ) : (["Section", "Row", "Seat"] as const).map((field) => (
             <div key={field}><dt>{field}</dt><dd className={seat[field].length > 4 ? "long" : ""}>{seat[field]}</dd></div>
           ))}
         </dl>
@@ -144,17 +150,24 @@ function ManagePreview({ action, seats, onClose }: {
         {seats.map((seat, i) => {
           const checked = selected.includes(i);
           if (review && !checked) return null;
-          const label = `Sec ${seat.Section} · Row ${seat.Row} · Seat ${seat.Seat}`;
+          const isGA = seat.admission === "ga";
+          const label = isGA ? `Ticket ${i + 1} · ${seat.Section}` : `Sec ${seat.Section} · Row ${seat.Row} · Seat ${seat.Seat}`;
+          const description = isGA ? (
+            <span className="actionAdmission">
+              <b>{label}</b>
+              <small>General Admission · Artist Presale</small>
+            </span>
+          ) : label;
           return review ? (
-            <div key={i}><Check size={18} aria-hidden="true" />{label}</div>
+            <div key={i}><Check size={18} aria-hidden="true" />{description}</div>
           ) : (
             <button
               key={i}
               aria-pressed={checked}
-              aria-label={`Ticket ${i + 1}, ${label}`}
+              aria-label={isGA ? `${label}, General Admission, Artist Presale` : `Ticket ${i + 1}, ${label}`}
               onClick={() => setSelected(checked ? selected.filter((id) => id !== i) : [...selected, i])}
             >
-              <span>{checked && <Check size={15} aria-hidden="true" />}</span>{label}
+              <span>{checked && <Check size={15} aria-hidden="true" />}</span>{description}
             </button>
           );
         })}

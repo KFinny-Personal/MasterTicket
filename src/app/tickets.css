@@ -523,6 +523,39 @@
 .quickTitle h2 {font-size:19px;line-height:24px}
 .quickTitle strong {color:#95b9ff;font-size:14px}
 .quickSeats>small {display:block;margin-top:4px;line-height:1.45}
+.floorPresalePreset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  margin: 12px 0 18px;
+  padding: 10px 14px;
+  background: #29292c;
+  color: #fff;
+  border: 1px solid #4d4d52;
+  border-radius: 9px;
+  text-align: left;
+}
+.floorPresalePreset span { display: grid; gap: 2px; }
+.floorPresalePreset small { font-size: 13px; }
+.floorPresalePreset[aria-pressed=true] { border-color: #82aafa; background: #19345c; }
+.floorPresalePreset[aria-pressed=true] small { color: #dae6ff; }
+.floorPresalePreset svg { flex: none; color: #a7c6ff; }
+.gaEditorHeading, .gaEditorAssignment { grid-column: span 3; }
+.editorGrid .gaEditorHeading { text-align: left; }
+.gaEditorAssignment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  border-bottom: 1px solid #393939;
+}
+.gaEditorAssignment span { font-weight: 700; }
+.gaEditorAssignment small { display: block; font-weight: 400; }
+.gaEditorAssignment button { color: #a7c6ff; min-height: 44px; padding-inline: 6px; }
 .quickGroup {margin-top:17px}
 .quickRange {margin-bottom:8px}
 .quickRange b {font-size:15px;white-space:nowrap}

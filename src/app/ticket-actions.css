@@ -170,7 +170,7 @@
   overflow-wrap: anywhere;
 }
 .actionSeats > * + * { border-top: 1px solid #414146; }
-.actionSeats button span {
+.actionSeats button > span:first-child {
   display: grid;
   place-items: center;
   width: 21px;
@@ -179,7 +179,7 @@
   flex: none;
   border-radius: 50%;
 }
-.actionSeats button[aria-pressed=true] span { background: #156af5; border-color: #156af5; }
+.actionSeats button[aria-pressed=true] > span:first-child { background: #156af5; border-color: #156af5; }
 .actionSeats svg { stroke-width: 2.6; }
 .actionField, .actionReview { margin: 16px 0; font-size: 16px; font-weight: 600; }
 .actionField input, .actionField select {
@@ -204,3 +204,15 @@
 }
 .actionField input[aria-invalid=true] { outline: 2px solid #ff9090; }
 .actionChoices button:first-child { min-width: 80px; min-height: 48px; text-align: center; font-weight: 600; font-size: 16px; }
+
+.walletPresale {
+  margin: 0 16px;
+  padding-bottom: 10px;
+  color: #d5e8ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.walletSample .walletAdmission { grid-template-columns: 1fr 2fr; gap: 12px; }
+.walletSample .walletAdmission dd { font-size: clamp(16px, 4.4vw, 20px); }
+.actionAdmission { display: grid; gap: 3px; }
+.actionAdmission small { color: #c5c6cc; font-size: 13px; font-weight: 400; }

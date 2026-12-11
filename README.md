@@ -4,6 +4,8 @@ An independent, mobile-first event browsing prototype originally designed as Fin
 
 Open **My Tickets → Upcoming → View Tickets** to browse the sample carousel. Upcoming shows Event Details immediately. Tap any seat card to open that ticket directly. Past and the bottom tabs stay available. Tap the order menu to edit seats, switch rows or undo a switch. Under More Options, the area sketch links to Apple Maps and View seat map opens the interactive seating chart. Upgrade, Transfer and Sell open local previews. Choose a seat, then swipe between tickets or tap the edge of a neighboring card. Desktop users can also use the arrow buttons or arrow keys. **Preview Apple Wallet** adds a sample to a temporary demo wallet that clears when you leave My Tickets or reload. These previews never create real passes, send tickets, list seats for sale or change your saved selections.
 
+In **Account → Edit Details**, choose **Switch all 5 to FLGA10 General Admission** to preview five unassigned tickets with the Artist Presale badge. The preset returns you to Upcoming and stays on this device after a reload. Undo restores the previous selection, or choose a reserved row in Edit Details.
+
 ## Local preview
 
 Use Node 24 and npm. Run the following commands and open [localhost:3000](http://localhost:3000).

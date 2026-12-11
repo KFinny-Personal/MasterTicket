@@ -34,15 +34,25 @@ const pastEvents = [
   },
 ];
 const fields = ["Section", "Row", "Seat"] as const;
-export type Seat = Record<(typeof fields)[number], string>;
+export type Seat = Record<(typeof fields)[number], string> & (
+  | { admission?: undefined; gaId?: never }
+  | { admission: "ga"; gaId: string }
+);
 export const defaults: Seat[] = ["2", "5", "4", "3", "1"].map((Seat) => ({
   Section: "107B",
   Row: "2",
   Seat,
 }));
 const key = "masterticket.preview.107b.v3";
+const floorPresale: Seat[] = Array.from({ length: 5 }, (_, index) => ({
+  admission: "ga",
+  gaId: "flga10-" + (index + 1),
+  Section: "FLGA10",
+  Row: "",
+  Seat: "",
+}));
 export function listedPrice(seat: Seat) {
-  return seat.Section === "107B" &&
+  return !seat.admission && seat.Section === "107B" &&
     seat.Row === "2" &&
     ["1", "2", "3", "4", "5"].includes(seat.Seat)
     ? "$137.24"
@@ -52,7 +62,19 @@ const valid = (value: unknown) =>
   typeof value === "string" &&
   /^[A-Za-z0-9 -]{1,6}$/.test(value) &&
   !!value.trim();
+function validTicket(value: unknown): value is Seat {
+  if (!value || typeof value !== "object") return false;
+  const s = value as Record<string, unknown>;
+  if (s.admission === "ga") {
+    return s.Section === "FLGA10" && s.Row === "" && s.Seat === "" &&
+      typeof s.gaId === "string" && /^flga10-[1-5]$/.test(s.gaId);
+  }
+  return s.admission === undefined && fields.every((f) => valid(s[f]));
+}
 function normalizeSeat(s: Seat): Seat {
+  if (s.admission === "ga") {
+    return { admission: "ga", gaId: s.gaId, Section: "FLGA10", Row: "", Seat: "" };
+  }
   return {
     Section: s.Section.trim().toUpperCase(),
     Row: s.Row.trim().toUpperCase(),
@@ -60,7 +82,8 @@ function normalizeSeat(s: Seat): Seat {
   };
 }
 // The editor allows hyphens in a field, so use a separator it cannot contain.
-function seatId(s: Seat) {
+export function seatId(s: Seat) {
+  if (s.admission === "ga") return s.gaId;
   return [s.Section, s.Row, s.Seat].join(":");
 }
 export function readSeats(): Seat[] {
@@ -71,7 +94,7 @@ export function readSeats(): Seat[] {
       Array.isArray(saved) &&
       saved.length > 0 &&
       saved.length <= 8 &&
-      saved.every((s) => s && fields.every((field) => valid(s[field])))
+      saved.every(validTicket)
     ) {
       // Keep the first occurrence in the user's order. Only a deliberate
       // subsequent save should change an older preview in local storage.
@@ -138,12 +161,13 @@ export function TicketEditor({
   const next = draft.map(normalizeSeat);
   const ids = next.map(seatId);
   const duplicates = ids.map((id, index) =>
-    fields.every((field) => valid(next[index][field])) &&
+    validTicket(next[index]) &&
     ids.indexOf(id) !== ids.lastIndexOf(id),
   );
   const conflicts = duplicates.flatMap((duplicate, i) => duplicate ? [i + 1] : []);
   const ready = !!name.trim() && conflicts.length === 0 &&
-    next.every((s) => fields.every((f) => valid(s[f])));
+    next.every(validTicket);
+  const allGA = draft.every((seat) => seat.admission === "ga");
   return (
     <form
       className="ticketEditor"
@@ -169,9 +193,18 @@ export function TicketEditor({
       >
         <div className="quickTitle">
           <h2>Switch all 5</h2>
-          <strong>Section 107B</strong>
         </div>
-        <small>Tap a row to save all five seat previews.</small>
+        <button
+          className="floorPresalePreset"
+          type="button"
+          aria-label="Switch all 5 to FLGA10 General Admission"
+          aria-pressed={sameGroup(floorPresale, seats)}
+          onClick={() => switchSeats(floorPresale)}
+        >
+          <span><strong>FLGA10 · General Admission</strong><small>Artist Presale</small></span>
+          {sameGroup(floorPresale, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
+        </button>
+        <small>Section 107B · Choose a row for all five tickets.</small>
         {presets.map(({ range, groups }) => (
           <div
             className="quickGroup"
@@ -220,15 +253,30 @@ export function TicketEditor({
       <h2 className="individualHeading">Edit individual seats</h2>
       <div className="editorGrid">
         <span>Ticket</span>
-        {fields.map((f) => (
+        {allGA ? <span className="gaEditorHeading">Admission</span> : fields.map((f) => (
           <span key={f}>{f}</span>
         ))}
         {draft.map((s, i) => (
           <div className="editorLine" key={i}>
             <b>{i + 1}</b>
-            {fields.map((f) => (
+            {s.admission === "ga" ? (
+              <div className="gaEditorAssignment">
+                <span>FLGA10<small>General Admission</small></span>
+                <button
+                  type="button"
+                  aria-label={"Assign a seat to ticket " + (i + 1)}
+                  onClick={() => {
+                    setDraft((current) => current.map((seat, n) =>
+                      n === i ? { Section: "", Row: "", Seat: "" } : seat,
+                    ));
+                    requestAnimationFrame(() => document.getElementById("editor-section-" + i)?.focus());
+                  }}
+                >Assign seat</button>
+              </div>
+            ) : fields.map((f) => (
               <input
                 key={f}
+                id={f === "Section" ? "editor-section-" + i : undefined}
                 type="text"
                 maxLength={6}
                 autoComplete="off"
@@ -437,7 +485,7 @@ function TicketViewer({
   const current = seats[index];
   const pricing = useEventPrice(show);
   const [walletOpen, setWalletOpen] = useState(false);
-  const walletId = [index, current.Section, current.Row, current.Seat].join(":");
+  const walletId = seatId(current);
   const added = wallet.includes(walletId);
 
   // All five previews share the already loaded Upcoming artwork. Keep the
@@ -446,7 +494,7 @@ function TicketViewer({
     () =>
       seats.map((seat, i) => (
         <TicketCard
-          key={i}
+          key={seatId(seat)}
           seat={seat}
           price={listedPrice(seat)}
           position={`Ticket ${i + 1} of ${seats.length}`}
@@ -525,7 +573,9 @@ function TicketViewer({
       </div>
       <div className="passControls" role="group" aria-label="Ticket navigation">
         <span className="ticketAnnouncement" role="status" aria-atomic="true">
-          Ticket {index + 1} of {count}, section {current.Section}, row {current.Row}, seat {current.Seat}
+          Ticket {index + 1} of {count}, section {current.Section}, {current.admission === "ga"
+            ? "General Admission, Artist Presale"
+            : `row ${current.Row}, seat ${current.Seat}`}
         </span>
         <button
           disabled={index === 0}
@@ -588,11 +638,17 @@ function TicketViewer({
           <p>{show.date} · {show.time}</p>
           <p>{show.venue}</p>
           <dl>
-            {fields.map((field) => (
+            {current.admission === "ga" ? (
+              <>
+                <div><dt>Section</dt><dd>{current.Section}</dd></div>
+                <div><dt>Admission</dt><dd>General Admission</dd></div>
+                <div><dt>Ticket type</dt><dd>Artist Presale</dd></div>
+              </>
+            ) : fields.map((field) => (
               <div key={field}><dt>{field}</dt><dd>{current[field]}</dd></div>
             ))}
-            <div><dt>{listedPrice(current) ? "Seat · Dec 10" : "Seat price"}</dt><dd>{listedPrice(current) || "Not listed"}</dd></div>
-            {pricing.ranges.map(label => <div key={label}><dt>Range</dt><dd>{label}</dd></div>)}
+            <div><dt>{current.admission === "ga" ? "Ticket price" : listedPrice(current) ? "Seat · Dec 10" : "Seat price"}</dt><dd>{listedPrice(current) || "Not listed"}</dd></div>
+            {pricing.ranges.map(label => <div key={label}><dt>{current.admission === "ga" ? "Event range" : "Range"}</dt><dd>{label}</dd></div>)}
 
           </dl>
           <p>Price check · {pricing.checked}</p>

@@ -14,14 +14,13 @@ import {
   RotateCcw,
   X,
 } from "lucide-react";
-import { defaults, listedPrice, sameGroup, type Seat } from "./tickets";
+import { defaults, listedPrice, sameGroup, seatId as id, type Seat } from "./tickets";
 import data from "./seat-data.json";
 import { catalog } from "./events";
 import "./seat-map.css";
 
 type Point = [number, number, number, number, string];
 const sections = data as unknown as Record<string, Point[]>;
-const id = (s: Seat) => [s.Section, s.Row, s.Seat].join(":");
 const money = (count: number) => "$" + ((count * 13724) / 100).toFixed(2);
 
 type Position = { x: number; y: number };
@@ -187,8 +186,9 @@ export function SeatMap({
   dismiss: () => void;
   apply: (next: Seat[]) => void;
 }) {
+  const hasGA = seats.some(s => s.admission === "ga");
   const [section, setSection] = useState(
-    Object.hasOwn(sections, initialSection) ? initialSection : "107B",
+    Object.hasOwn(sections, initialSection) || (hasGA && initialSection === "FLGA10") ? initialSection : "107B",
   );
   const [draft, setDraft] = useState(seats);
   const { view, surface, zoom, goTo, step, handlers } = useChartNavigation();
@@ -196,7 +196,7 @@ export function SeatMap({
   const [info, setInfo] = useState("");
   const modal = useRef<HTMLDialogElement>(null);
   const [focusRow, setFocusRow] = useState(() => {
-    if (!initialRow || section !== initialSection) return "";
+    if (!sections[section] || !initialRow || section !== initialSection) return "";
     if (!suggestedFrom && sameGroup(seats, defaults)) return "";
     return sections[section].some(([r]) => String(r) === initialRow)
       ? initialRow
@@ -208,7 +208,8 @@ export function SeatMap({
     return showLayer(dialog);
   }, []);
 
-  const points = sections[section];
+  const generalAdmission = section === "FLGA10";
+  const points = sections[section] ?? [];
   const xs = points.map((p) => p[2]),
     ys = points.map((p) => p[3]);
   const x0 = Math.min(...xs) - 28,
@@ -235,7 +236,7 @@ export function SeatMap({
         suggestedCount
       )
         return seat >= suggestedFrom && seat < suggestedFrom + suggestedCount;
-      return chosen.has([section, row, seat].join(":"));
+      return chosen.has(id({ Section: section, Row: row, Seat: String(seat) }));
     });
     if (!targets.length) targets.push(positions[0]);
     const x = targets.map((p) => p[2]);
@@ -271,7 +272,7 @@ export function SeatMap({
   }, []);
   const available = points.filter(
     ([r, s, , , state]) =>
-      state !== "unavailable" && !chosen.has([section, r, s].join(":")),
+      state !== "unavailable" && !chosen.has(id({ Section: section, Row: String(r), Seat: String(s) })),
   ).length;
   const suggested =
     section === initialSection &&
@@ -289,7 +290,7 @@ export function SeatMap({
     setInfo("");
     if (chosen.has(id(s))) {
       setDraft(draft.filter((v) => id(v) !== id(s)));
-      setTip("Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
+      setTip(s.admission === "ga" ? "Removed one FLGA10 general admission ticket" : "Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
     } else if (draft.length < 8) {
       setDraft([...draft, s]);
       setTip(
@@ -343,6 +344,7 @@ export function SeatMap({
             value={section}
             onChange={(e) => changeSection(e.target.value)}
           >
+            {hasGA && <option value="FLGA10">Section FLGA10</option>}
             {Object.keys(sections).map((s) => (
               <option key={s} value={s}>
                 Section {s}
@@ -350,6 +352,7 @@ export function SeatMap({
             ))}
           </select>
         </label>
+        {!generalAdmission && <>
         <label className="rowJump">
           Row {focusRow}
           <ChevronDown size={15} />
@@ -392,7 +395,11 @@ export function SeatMap({
             <RotateCcw size={18} />
           </button>
         </div>
+        </>}
       </div>
+      {generalAdmission ? (
+        <section className="gaMapInfo"><h2>FLGA10 · General Admission</h2><p>This section has no assigned rows or seats.</p></section>
+      ) : <>
       <div className="mapCounts">
         <b>
           {available} open · {points.length} mapped
@@ -495,10 +502,11 @@ export function SeatMap({
         <span>Selected</span>
         <span>Unavailable</span>
       </div>
+      </>}
       <footer>
         <div className="draftActions">
           <div className="mapStatus" role="status">
-            {tip || "Pinch to zoom. Drag to move. Tap to select."}
+            {tip || (generalAdmission ? "Your ticket selection" : "Pinch to zoom. Drag to move. Tap to select.")}
           </div>
           {draft.length > 0 && (
             <button
@@ -534,15 +542,15 @@ export function SeatMap({
         <div className={"seatRail" + (draft.length > 5 ? " many" : "")}>
           {draft.map((s, i) => (
             <button
-              key={id(s) + i}
-              aria-label={"Remove " + [s.Section, s.Row, s.Seat].join("-")}
+              key={id(s)}
+              aria-label={s.admission === "ga" ? "Remove FLGA10 ticket " + (i + 1) : "Remove " + [s.Section, s.Row, s.Seat].join("-")}
               onClick={() => toggle(s)}
             >
               <span>
                 <small>
-                  {s.Section} · R{s.Row}
+                  {s.Section}{s.admission !== "ga" && " · R" + s.Row}
                 </small>
-                <b>Seat {s.Seat}</b>
+                <b>{s.admission === "ga" ? "GA · " + (i + 1) : "Seat " + s.Seat}</b>
                 <small className="mapPrice">
                   {listedPrice(s) || "Unpriced"}
                 </small>

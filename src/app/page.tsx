@@ -33,7 +33,7 @@ import {
   venueDay,
   type Show,
 } from "./events";
-import { MyTickets, TicketEditor, readSeats, storeSeats } from "./tickets";
+import { MyTickets, TicketEditor, readSeats, seatId, storeSeats } from "./tickets";
 import { Sheet } from "./sheet";
 import { Artwork } from "./artwork";
 import { artistIndex, usePreferences } from "./preferences";
@@ -280,12 +280,7 @@ export default function MasterTicket() {
     const stored = storeSeats(next);
     const changed =
       next.length !== seats.length ||
-      next.some(
-        (s, i) =>
-          s.Section !== seats[i].Section ||
-          s.Row !== seats[i].Row ||
-          s.Seat !== seats[i].Seat,
-      );
+      next.some((s, i) => seatId(s) !== seatId(seats[i]));
     if (undo) setPreviousSeats(null);
     else if (changed) setPreviousSeats(seats);
     setSeats(next);
@@ -295,7 +290,9 @@ export default function MasterTicket() {
         ? "Changes last until reload"
         : undo
           ? "Previous seats restored"
-          : "Row " + next[0].Row + " · All 5 previews saved",
+          : next.every(s => s.admission === "ga")
+            ? "FLGA10 · All " + next.length + " general admission previews saved"
+            : "Row " + next[0].Row + " · All " + next.length + " previews saved",
     );
     navigate(2);
   }

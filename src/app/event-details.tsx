@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { catalog } from "./events";
 import { TicketActions } from "./ticket-actions";
-import { ticketArt } from "./ticket-card";
+import { GeneralAdmissionFields, ticketArt } from "./ticket-card";
 import type { Seat } from "./tickets";
 import "./event-details.css";
 
@@ -95,22 +95,30 @@ export function EventDetails({
                   </div>
                 )}
                 <div className="orderSeats">
-                  {seats.map((seat, index) => (
-                    <button key={index} className="orderTicket"
-                      aria-label={`Open ticket ${index + 1}`}
-                      aria-describedby={`order-seat-${index}`}
-                      onClick={event => openPreview(index, event.currentTarget)}>
-                      <strong>
-                        Sample {index + 1}
-                        <span>{priceFor(seat) ? priceFor(seat) + " · Dec 10" : "Seat price not listed"}</span>
-                      </strong>
-                      <span id={`order-seat-${index}`} className="orderFields">
-                        {(["Section", "Row", "Seat"] as const).map(field => (
-                          <span key={field}>{field}<b>{seat[field]}</b></span>
-                        ))}
-                      </span>
-                    </button>
-                  ))}
+                  {seats.map((seat, index) => {
+                    const isGA = seat.admission === "ga";
+                    const price = priceFor(seat);
+                    return (
+                      <button key={index} className={isGA ? "orderTicket gaOrderTicket" : "orderTicket"}
+                        aria-label={`Open ticket ${index + 1}`}
+                        aria-describedby={`order-seat-${index} order-badge-${index}`}
+                        onClick={event => openPreview(index, event.currentTarget)}>
+                        <strong id={`order-badge-${index}`}>
+                          {isGA ? "Artist Presale" : `Sample ${index + 1}`}
+                          <span>{isGA ? `Sample ${index + 1}` : price ? price + " · Dec 10" : "Seat price not listed"}</span>
+                        </strong>
+                        <span id={`order-seat-${index}`}>
+                          {isGA ? <GeneralAdmissionFields section={seat.Section} /> : (
+                            <span className="orderFields">
+                              {(["Section", "Row", "Seat"] as const).map(field => (
+                                <span key={field}>{field}<b>{seat[field]}</b></span>
+                              ))}
+                            </span>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </>
             )}
