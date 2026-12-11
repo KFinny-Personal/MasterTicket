@@ -186,14 +186,10 @@ export function TicketCard({
         <div className="sampleGraphic">
           <div className="barcodeStage" key={cycle}>
             <Barcode value={code} />
-            <span className="barcodeSweep" aria-hidden="true" />
           </div>
           <div className="barcodeProgress" key={"p" + cycle} aria-hidden="true">
             <i />
-          </div>
-          <strong>SAMPLE</strong>
-          <span>Not valid for entry</span>
-        </div>
+      
         <div className="picture" style={ticketArt} />
       </div>
       <div className="passInfo">
