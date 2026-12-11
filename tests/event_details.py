@@ -48,6 +48,7 @@ def run(browser, width, height, installed, motion):
     def check_ticket(index, seat):
         card = page.locator(".ticketSlide:not([inert])")
         expect(card.locator(".ticketPosition")).to_have_text(f"Ticket {index} of 6")
+        expect(card.locator(".passInfo h2")).to_have_text("Standard Adult")
         expect(card.locator(".seatInfo strong")).to_have_text(["107B", "6", seat])
         expect(card.locator(".sampleGraphic")).to_contain_text("Not valid for entry")
         expect(card.locator(".seatQuote")).not_to_contain_text("$137.24")

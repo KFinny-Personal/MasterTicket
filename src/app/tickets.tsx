@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { WalletPreview } from "./ticket-actions";
 import { EventDetails } from "./event-details";
 import { TicketCarousel } from "./ticket-carousel";
-import { TicketCard, ticketArt } from "./ticket-card";
+import { TicketCard, isStandardAdult, ticketArt } from "./ticket-card";
 import {
   ArrowLeft,
   Info,
@@ -649,6 +649,7 @@ function TicketViewer({
             ) : fields.map((field) => (
               <div key={field}><dt>{field}</dt><dd>{current[field]}</dd></div>
             ))}
+            {isStandardAdult(current, listedPrice(current)) && <div><dt>Ticket type</dt><dd>Standard Adult</dd></div>}
             <div><dt>{current.admission === "ga" ? "Ticket price" : listedPrice(current) ? "Seat · Dec 10" : "Seat price"}</dt><dd>{listedPrice(current) || "Not listed"}</dd></div>
             {pricing.ranges.map(label => <div key={label}><dt>{current.admission === "ga" ? "Event range" : "Range"}</dt><dd>{label}</dd></div>)}
 

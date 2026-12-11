@@ -1,11 +1,20 @@
 import { Ticket } from "lucide-react";
 import { catalog } from "./events";
 import { useEventPrice } from "./pricing";
+import { dec11Selection } from "./section107b";
 import type { Seat } from "./tickets";
 
 // The same local artwork is already loaded on Upcoming.
 export const ticketArt = { backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/summit.webp)" };
 const fields = ["Section", "Row", "Seat"] as const;
+
+export function isStandardAdult(seat: Seat, capturedPrice: string) {
+  const number = Number(seat.Seat);
+  return !seat.admission && (Boolean(capturedPrice) || (
+    seat.Section === "107B" && seat.Row === String(dec11Selection.row) &&
+    Number.isInteger(number) && number >= dec11Selection.from && number <= dec11Selection.to
+  ));
+}
 
 export function GeneralAdmissionFields({ section }: { section: string }) {
   return (
@@ -49,7 +58,7 @@ export function TicketCard({
           </>
         ) : (
           <>
-            <h2>{price ? "Standard Adult" : "Selected seat"}</h2>
+            <h2>{isStandardAdult(seat, price) ? "Standard Adult" : "Selected seat"}</h2>
             <p className="seatQuote">
               {price ? price + " · Dec 10 snapshot" : (pricing.ranges[0] || "No seat price listed")}
               {!price && catalog[0].url && (

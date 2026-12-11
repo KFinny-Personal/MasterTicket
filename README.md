@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run typecheck` and `npm run build` to check the app and generate a static export in `out/`. The included public event snapshot works offline apart from external images and links. The interactive map uses a December 10, 2026 snapshot. Availability and prices can change.
+Run `npm run typecheck` and `npm run build` to check the app and generate a static export in `out/`. The included public event snapshot works offline apart from external images and links. Section 107B uses the December 11, 2026 morning screenshot. Other sections use the December 10 snapshot. Availability and prices can change.
 
 ## Project files
 

@@ -5,7 +5,7 @@ import {
 } from "lucide-react";
 import { catalog } from "./events";
 import { TicketActions } from "./ticket-actions";
-import { GeneralAdmissionFields, ticketArt } from "./ticket-card";
+import { GeneralAdmissionFields, isStandardAdult, ticketArt } from "./ticket-card";
 import type { Seat } from "./tickets";
 import "./event-details.css";
 
@@ -104,7 +104,7 @@ export function EventDetails({
                         aria-describedby={`order-seat-${index} order-badge-${index}`}
                         onClick={event => openPreview(index, event.currentTarget)}>
                         <strong id={`order-badge-${index}`}>
-                          {isGA ? "Artist Presale" : `Sample ${index + 1}`}
+                          {isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Sample ${index + 1}`}
                           <span>{isGA ? `Sample ${index + 1}` : price ? price + " · Dec 10" : "Seat price not listed"}</span>
                         </strong>
                         <span id={`order-seat-${index}`}>
