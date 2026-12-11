@@ -1,0 +1,22 @@
+{
+  "name": "MasterTicket",
+  "short_name": "MasterTicket",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#131313",
+  "theme_color": "#131313",
+  "icons": [
+    {
+      "src": "./home-t-v2-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./home-t-v2-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
