@@ -147,7 +147,20 @@ function toggle(ids: number[], i: number) {
   return ids.includes(i) ? ids.filter((n) => n !== i) : [...ids, i];
 }
 export default function MasterTicket() {
-  const [mapOpen, setMapOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState<{
+    section: string;
+    row?: string;
+    from?: number;
+    count?: number;
+  } | null>(null);
+  function openMap(
+    section = "107B",
+    row?: string,
+    from?: number,
+    count?: number,
+  ) {
+    setMapOpen({ section, row, from, count });
+  }
   const [seats, setSeats] = useState(readSeats);
   const [confirmation, setConfirmation] = useState("");
   useEffect(() => {
@@ -476,7 +489,7 @@ export default function MasterTicket() {
       <div {...panel(2)}>
         {tab === 2 && (
           <MyTickets
-            openMap={() => setMapOpen(true)}
+            openMap={() => openMap()}
             seats={seats}
             help={() => promptFor("Need Help?")}
           />
@@ -561,7 +574,7 @@ export default function MasterTicket() {
             setVisited(true);
             setActive(null);
           }}
-          openMap={() => setMapOpen(true)}
+          openMap={openMap}
           quick={visited}
           more={() => {
             setMenu(active.index);
@@ -572,12 +585,16 @@ export default function MasterTicket() {
       )}
       {mapOpen && (
         <SeatMap
+          initialSection={mapOpen.section}
+          initialRow={mapOpen.row}
+          suggestedFrom={mapOpen.from}
+          suggestedCount={mapOpen.count}
           seats={seats}
-          dismiss={() => setMapOpen(false)}
+          dismiss={() => setMapOpen(null)}
           apply={(next) => {
             const stored = storeSeats(next);
             setSeats(next);
-            setMapOpen(false);
+            setMapOpen(null);
             if (active) setVisited(true);
             setActive(null);
             navigate(2);

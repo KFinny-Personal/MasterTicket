@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11T06:36:17Z",
+  "updated": "2026-12-11T06:51:51Z",
   "pinned": "vvG1IZ_oAM_0ZM",
   "markets": [
     {
@@ -196,7 +196,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/e91/b548f1f2-bcac-4f28-b165-1d06fdc8be91_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-inglewood-california-10-02-2027/event/0A0065733620A37C"
+      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-inglewood-california-10-02-2027/event/0A0065733620A37C",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1001 S. Stadium Dr",
+      "venuePostalCode": "90301",
+      "venueUrl": "https://www.ticketmaster.com/sofi-stadium-tickets-inglewood/venue/82789",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0A0065733620A37C/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-12-04T18:00:00Z",
+      "saleEnd": "2027-10-03T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "U2",
+        "The War On Drugs"
+      ]
     },
     {
       "id": "Z7r9jZ1AAe7ub",
@@ -212,7 +231,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/29f/52f0ab7d-0978-45ef-a64f-79906e02729f_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAe7ub"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAe7ub",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1111 S. Figueroa St.",
+      "venuePostalCode": "90017",
+      "venueUrl": "",
+      "seatMapUrl": "",
+      "ticketLimit": "",
+      "saleStart": "2026-09-25T15:00:00Z",
+      "saleEnd": "2026-12-12T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Brent Faiyaz"
+      ]
     },
     {
       "id": "vvG1IZ_2TeSLQM",
@@ -228,7 +265,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/b99/44736a1a-46cb-41c3-8c65-d735b5a45b99_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/john-summit-ctrl-escape-tour-los-angeles-california-12-12-2026/event/0A0064FFC2CDF6B7"
+      "url": "https://www.ticketmaster.com/john-summit-ctrl-escape-tour-los-angeles-california-12-12-2026/event/0A0064FFC2CDF6B7",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3911 S. Figueroa St",
+      "venuePostalCode": "90037",
+      "venueUrl": "https://www.ticketmaster.com/los-angeles-memorial-coliseum-tickets-los-angeles/venue/82780",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0A0064FFC2CDF6B7/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-20T17:00:00Z",
+      "saleEnd": "2026-12-13T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "This event is RAIN or SHINE. Bag policy is strictly enforced. For more information visit lacoliseum.com/beclear. Coliseum is a cashless venue and only accepts payment with credit/debit cards or mobile pay. No Re-Entry. 18+ recommended but all ages welcome.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "John Summit"
+      ]
     },
     {
       "id": "vv170Z_4GkRKOrWv",
@@ -244,7 +299,33 @@
       "year": "2026",
       "time": "5:30 PM",
       "image": "https://s1.ticketm.net/dam/a/bf2/ef8169d2-a526-4bde-9938-14d9928fabf2_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/kroq-almost-acoustic-christmas-inglewood-california-12-12-2026/event/0900655BD381EF41"
+      "url": "https://www.ticketmaster.com/kroq-almost-acoustic-christmas-inglewood-california-12-12-2026/event/0900655BD381EF41",
+      "status": "onsale",
+      "localTime": "17:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900655BD381EF41/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-30T19:00:00Z",
+      "saleEnd": "2026-12-13T03:30:00Z",
+      "eventImage": "https://s1.ticketm.net/dam/e/492/e4e4ac08-8889-482c-980a-c97a8dd5a492_RETINA_LANDSCAPE_16_9.jpg",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "KROQ Almost Acoustic Christmas",
+        "Foo Fighters",
+        "Weezer",
+        "Sublime",
+        "Interpol",
+        "Joyce Manor",
+        "Julia Wolf",
+        "almost monday",
+        "The Linda Lindas"
+      ]
     },
     {
       "id": "vv1AaZkf7GkdI1Gsn",
@@ -260,7 +341,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/34e/c0868e12-82eb-434c-a1aa-05b9402be34e_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/pentatonix-christmas-in-the-city-tour-inglewood-california-12-22-2026/event/09006504E828CC6A"
+      "url": "https://www.ticketmaster.com/pentatonix-christmas-in-the-city-tour-inglewood-california-12-22-2026/event/09006504E828CC6A",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006504E828CC6A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-08-14T17:00:00Z",
+      "saleEnd": "2026-12-23T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Pentatonix"
+      ]
     },
     {
       "id": "vvG10Z_53KkQpX",
@@ -276,7 +375,26 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/fff/f6d140e3-86db-4e6a-9df3-f5addcd45fff_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/gracie-abrams-the-look-at-my-inglewood-california-12-14-2026/event/090064B49319A5BE"
+      "url": "https://www.ticketmaster.com/gracie-abrams-the-look-at-my-inglewood-california-12-14-2026/event/090064B49319A5BE",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064B49319A5BE/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-06-05T16:00:00Z",
+      "saleEnd": "2026-12-15T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Gracie Abrams",
+        "Rachel Chinouriri"
+      ]
     },
     {
       "id": "vv1AaZk4FGkeBgHyq",
@@ -292,7 +410,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/259/9afb1a6e-3bf4-4fa7-a4f1-0c2602b90259_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/calvin-harris-north-america-tour-inglewood-california-05-27-2027/event/09006548BAD7CE5D"
+      "url": "https://www.ticketmaster.com/calvin-harris-north-america-tour-inglewood-california-05-27-2027/event/09006548BAD7CE5D",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006548BAD7CE5D/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-22T19:00:00Z",
+      "saleEnd": "2027-05-28T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Calvin Harris"
+      ]
     },
     {
       "id": "vvG1iZ_pEnMg6y",
@@ -308,7 +444,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/8b8/7365832e-e2e6-4016-8873-d58ec63968b8_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/deftones-north-american-tour-2027-hollywood-california-05-18-2027/event/0B006569EADF51F9"
+      "url": "https://www.ticketmaster.com/deftones-north-american-tour-2027-hollywood-california-05-18-2027/event/0B006569EADF51F9",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006569EADF51F9/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event. Garden & Terrace levels sold in multiples of 2.",
+      "saleStart": "2026-11-19T18:00:00Z",
+      "saleEnd": "2027-05-19T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns)",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Deftones",
+        "Knocked Loose",
+        "julie"
+      ]
     },
     {
       "id": "vvG1IZ_frht9V6",
@@ -324,7 +480,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/850/f400c343-3cd9-4de6-9963-041005084850_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/zach-bryan-inglewood-california-07-20-2027/event/0A0065479BA57D07"
+      "url": "https://www.ticketmaster.com/zach-bryan-inglewood-california-07-20-2027/event/0A0065479BA57D07",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1001 S. Stadium Dr",
+      "venuePostalCode": "90301",
+      "venueUrl": "https://www.ticketmaster.com/sofi-stadium-tickets-inglewood/venue/82789",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0A0065479BA57D07/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an eight (8) ticket limit per household.",
+      "saleStart": "2026-10-23T17:00:00Z",
+      "saleEnd": "2027-07-21T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Zach Bryan",
+        "Ryan Bingham",
+        "Gabriella Rose"
+      ]
     },
     {
       "id": "vvG10Z_1jZWiSe",
@@ -340,7 +516,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/5d4/818b9126-1ba4-4e10-9f89-e7f34686a5d4_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/niall-horan-dinner-party-live-on-inglewood-california-05-22-2027/event/090064A700F6CCC2"
+      "url": "https://www.ticketmaster.com/niall-horan-dinner-party-live-on-inglewood-california-05-22-2027/event/090064A700F6CCC2",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064A700F6CCC2/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-05-15T17:00:00Z",
+      "saleEnd": "2027-05-23T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Niall Horan",
+        "Cameron Whitcomb"
+      ]
     },
     {
       "id": "vv1AaZk4NGkdYVvZ_",
@@ -356,7 +551,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/89d/fefc2807-65f8-49c3-ab95-93c61ed9189d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/kings-of-leon-inglewood-california-09-18-2027/event/09006563F0D01019"
+      "url": "https://www.ticketmaster.com/kings-of-leon-inglewood-california-09-18-2027/event/09006563F0D01019",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006563F0D01019/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-11-13T17:00:00Z",
+      "saleEnd": "2027-09-19T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Kings of Leon",
+        "Dexter and The Moonrocks"
+      ]
     },
     {
       "id": "vv1AaZkfIGkdEWunN",
@@ -372,7 +586,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/810/ed7e8ba0-799a-489c-999a-f8d6952e7810_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/elevation-worship-steven-furtick-inglewood-california-03-07-2027/event/09006528E7F4DAA3"
+      "url": "https://www.ticketmaster.com/elevation-worship-steven-furtick-inglewood-california-03-07-2027/event/09006528E7F4DAA3",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006528E7F4DAA3/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-09-19T17:00:00Z",
+      "saleEnd": "2027-03-08T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Elevation Worship & Steven Furtick are bringing Elevation Nights back in 2027! Get ready for a powerful night of worship and an encouraging message with Pastor Steven Furtick. Elevation Worship will lead the night with fan favorites like Praise, Trust In God, and RATTLE! alongside new music, including Jesus Be The Name and God Im Just Grateful. You will also get to worship with ELEVATION RHYTHM, bringing the energy with songs like GOODBYE YESTERDAY, and their latest release, WASHED. Elevation Nights 2027 is more than a concert its a night to worship, be encouraged, and experience the presence of God together. Do not miss it!",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Elevation Worship",
+        "Pastor Steven Furtick",
+        "Elevation Rhythm"
+      ]
     },
     {
       "id": "vvG1iZ_f7e8nIK",
@@ -388,7 +622,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/861/d7e41d08-4127-4710-b298-e566b30ac861_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/def-leppard-and-goo-goo-dolls-hollywood-california-05-01-2027/event/0B0065410242AA13"
+      "url": "https://www.ticketmaster.com/def-leppard-and-goo-goo-dolls-hollywood-california-05-01-2027/event/0B0065410242AA13",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B0065410242AA13/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event. Garden & Terrace sell in multiples of 2.",
+      "saleStart": "2026-10-16T17:00:00Z",
+      "saleEnd": "2027-05-02T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns) A portion of each ticket will support the LA County Parks Foundation in restoring damage to parks from the recent Los Angeles wildfires.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Def Leppard",
+        "Goo Goo Dolls",
+        "The Struts"
+      ]
     },
     {
       "id": "vv1AaZk4FGkeIu134",
@@ -404,7 +658,36 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/e76/d5696506-adf1-44a6-be22-6adf822dee76_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/iheartradio-alter-ego-presented-by-capital-inglewood-california-01-16-2027/event/09006548A834A495"
+      "url": "https://www.ticketmaster.com/iheartradio-alter-ego-presented-by-capital-inglewood-california-01-16-2027/event/09006548A834A495",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006548A834A495/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-23T19:00:00Z",
+      "saleEnd": "2027-01-17T05:00:00Z",
+      "eventImage": "https://s1.ticketm.net/dam/e/cd1/d0291353-969b-4f68-aa51-d51de8969cd1_RETINA_LANDSCAPE_16_9.jpg",
+      "eventNotice": "Lineup subject to change",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "iHeartRadio ALTer Ego",
+        "Alter Ego",
+        "Evanescence",
+        "The Offspring",
+        "Billy Corgan",
+        "Death Cab for Cutie",
+        "Slightly Stoopid",
+        "Modest Mouse",
+        "Young the Giant",
+        "The Warning",
+        "Temper City",
+        "Deryck Whibley"
+      ]
     },
     {
       "id": "vvG1iZ_3NPi4Df",
@@ -420,7 +703,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/2c8/8b6d9420-66c7-4bcb-877b-0ff0238da2c8_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/harry-styles-together-together-pasadena-california-04-23-2027/event/0B006528E5B15ED4"
+      "url": "https://www.ticketmaster.com/harry-styles-together-together-pasadena-california-04-23-2027/event/0B006528E5B15ED4",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1001 Rose Bowl Drive",
+      "venuePostalCode": "91103",
+      "venueUrl": "https://www.ticketmaster.com/rose-bowl-tickets-pasadena/venue/90162",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006528E5B15ED4/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-09-16T16:00:00Z",
+      "saleEnd": "2027-04-24T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Harry Styles",
+        "Kylie Minogue"
+      ]
     },
     {
       "id": "vv170Z_KGkiaV2rs",
@@ -436,7 +738,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/fa4/31c3d804-3e66-49a5-a510-8cc525fbcfa4_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/kenshi-yonezu-20262027-world-tour-ghost-inglewood-california-02-06-2027/event/0900653B09D0F7B1"
+      "url": "https://www.ticketmaster.com/kenshi-yonezu-20262027-world-tour-ghost-inglewood-california-02-06-2027/event/0900653B09D0F7B1",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900653B09D0F7B1/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-22T19:00:00Z",
+      "saleEnd": "2027-02-07T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Kenshi Yonezu"
+      ]
     },
     {
       "id": "vv16aZk4Ev7ZAuAkk1",
@@ -452,7 +772,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/c6c/372b9aeb-3d4b-4792-9b2a-844836327c6c_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/megadeth-vaccination-of-the-nations-tour-inglewood-california-05-19-2027/event/09006567044C4559"
+      "url": "https://www.ticketmaster.com/megadeth-vaccination-of-the-nations-tour-inglewood-california-05-19-2027/event/09006567044C4559",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006567044C4559/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-11-20T18:00:00Z",
+      "saleEnd": "2027-05-20T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Megadeth",
+        "Anthrax",
+        "Kerry King"
+      ]
     },
     {
       "id": "vv1k0Z_48eG7IJ9V",
@@ -468,7 +808,27 @@
       "year": "2027",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/311/dc6fc9a7-7643-4c5c-a470-f3b850c67311_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/queens-of-the-stone-age-perfecth-inglewood-california-05-02-2027/event/0900655402A265F4"
+      "url": "https://www.ticketmaster.com/queens-of-the-stone-age-perfecth-inglewood-california-05-02-2027/event/0900655402A265F4",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900655402A265F4/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-29T17:00:00Z",
+      "saleEnd": "2027-05-03T03:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Queens of the Stone Age",
+        "Pixies",
+        "Wheelchair Sports Camp"
+      ]
     },
     {
       "id": "vv1ke8vPuYGA5P1Et",
@@ -484,7 +844,26 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/bca/2bbd924a-fead-4c53-b6d6-1ab4d097cbca_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/fontaines-dc-inglewood-california-10-15-2027/event/090065370B94A9E9"
+      "url": "https://www.ticketmaster.com/fontaines-dc-inglewood-california-10-15-2027/event/090065370B94A9E9",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065370B94A9E9/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-09T17:00:00Z",
+      "saleEnd": "2027-10-16T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "What You Need To Know As tickets for this event sell out, Verified Resale tickets may be available. Resale tickets, marked as pink dots on the map, are not affiliated with the artist. They are priced by individual sellers who keep the profit, and these prices may exceed face value. Every Verified Resale ticket on Ticketmaster is authenticated so you can trust you'lll get in, unlike other sites. Ticketmaster advocates for U.S. laws that let artists decide how their tickets are resold. Check out FAIRTicketing.com for more info.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Fontaines D.C.",
+        "Iceage"
+      ]
     },
     {
       "id": "vv1AaZkfUGkdNwr6L",
@@ -500,7 +879,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/e1b/33f0f33c-f96e-4863-8552-6abbdd9aae1b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/lizzy-mcalpine-the-over-country-tour-inglewood-california-07-10-2027/event/09006536E3C9E1DF"
+      "url": "https://www.ticketmaster.com/lizzy-mcalpine-the-over-country-tour-inglewood-california-07-10-2027/event/09006536E3C9E1DF",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006536E3C9E1DF/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-10-02T17:00:00Z",
+      "saleEnd": "2027-07-11T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Lizzy McAlpine",
+        "Searows",
+        "Post Animal"
+      ]
     },
     {
       "id": "vv170Z_aGkMEsJCw",
@@ -516,7 +915,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/4e1/ca96dd03-8def-46ae-b6d3-9441e992c4e1_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-12-2027/event/0900649DE7C663B2"
+      "url": "https://www.ticketmaster.com/olivia-rodrigo-the-unraveled-tour-inglewood-california-01-12-2027/event/0900649DE7C663B2",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3930 West Century Blvd",
+      "venuePostalCode": "90303",
+      "venueUrl": "https://www.ticketmaster.com/intuit-dome-tickets-inglewood/venue/74834",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900649DE7C663B2/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-05-07T19:00:00Z",
+      "saleEnd": "2027-01-13T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Ticket Transfer will be available no later than 3 months before the event date.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Olivia Rodrigo",
+        "The Last Dinner Party",
+        "Devon Again"
+      ]
     },
     {
       "id": "vvG10Z_2N0ou5E",
@@ -532,7 +951,28 @@
       "year": "2027",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/716/0ed4dbbb-d6ae-4260-a19f-f512317bc716_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/joyce-manor-inglewood-california-01-23-2027/event/090064F8E444D2E7"
+      "url": "https://www.ticketmaster.com/joyce-manor-inglewood-california-01-23-2027/event/090064F8E444D2E7",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 W Manchester Blvd.",
+      "venuePostalCode": "90305",
+      "venueUrl": "https://www.ticketmaster.com/kia-forum-tickets-inglewood/venue/73750",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064F8E444D2E7/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-07-31T17:00:00Z",
+      "saleEnd": "2027-01-24T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Joyce Manor",
+        "Hot Mulligan",
+        "Tigers Jaw",
+        "Origami Angel"
+      ]
     },
     {
       "id": "vvG10Z_CNXqOOf",
@@ -548,7 +988,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/531/b8b30442-3611-46c6-8547-15b402558531_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/intuit-dome-tours-inglewood-california-12-10-2026/event/090064E8FE760814"
+      "url": "https://www.ticketmaster.com/intuit-dome-tours-inglewood-california-12-10-2026/event/090064E8FE760814",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3930 West Century Blvd",
+      "venuePostalCode": "90303",
+      "venueUrl": "https://www.ticketmaster.com/intuit-dome-tours-tickets-inglewood/venue/74892",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064E8FE760814/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-07-09T23:00:00Z",
+      "saleEnd": "2026-12-10T10:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Intuit Dome Tours"
+      ]
     },
     {
       "id": "vvG1IZ_3nlGEPx",
@@ -564,7 +1022,25 @@
       "year": "2026",
       "time": "9:00 AM",
       "image": "https://s1.ticketm.net/dam/a/1ca/a786b2df-b237-49d7-823f-2822199c91ca_1451501_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/sofi-stadium-tours-inglewood-california-12-11-2026/event/0A00652AAB327962"
+      "url": "https://www.ticketmaster.com/sofi-stadium-tours-inglewood-california-12-11-2026/event/0A00652AAB327962",
+      "status": "onsale",
+      "localTime": "09:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1001 S. Stadium Dr",
+      "venuePostalCode": "90301",
+      "venueUrl": "https://www.ticketmaster.com/sofi-stadium-tours-tickets-inglewood/venue/82839",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0A00652AAB327962/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-09-16T03:00:00Z",
+      "saleEnd": "2026-12-12T01:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Address: 1001 S. Stadium Drive, Inglewood, CA 90301 Arrival: Arrive at least 15 minutes before your scheduled tour. All guests must sign a waiver at registration. Parking: Complimentary parking is typically available in Lot N. Enter via northbound Prairie Avenue and Arbor Vitae Street, then follow tour parking signs. Tour Entrance: American Airlines VIP Entry 7 Rideshare: Drop-off is at the Arbor Vitae Street entrance. Security: All guests must pass through security screening and bag check. Backpacks and large bags are not permitted. Allowed Bags: Clear bags up to 12\" x 6\" x 12\", one-gallon freezer bags, small clutches up to 4\" x 6\", and necessary medical bags. Photography: Personal cameras are allowed. Tripods, monopods, selfie sticks, lenses longer than 6 inches, video cameras, and video recording are prohibited.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "SoFi Stadium Tours"
+      ]
     },
     {
       "id": "vv11e8vPfafbqtv2",
@@ -580,7 +1056,25 @@
       "year": "2026",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/c72/a66cb9bf-bcc2-47e2-9aa6-9de14344ec72_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/your-old-droog-los-angeles-california-12-11-2026/event/090065509518769E"
+      "url": "https://www.ticketmaster.com/your-old-droog-los-angeles-california-12-11-2026/event/090065509518769E",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "901 E 1st Street",
+      "venuePostalCode": "90012",
+      "venueUrl": "https://www.ticketmaster.com/the-moroccan-lounge-tickets-los-angeles/venue/74796",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065509518769E/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-10-21T17:00:00Z",
+      "saleEnd": "2026-12-12T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "The Moroccan Lounge is a cashless venue. Please plan accordingly. We are located at 901 1st St, Los Angeles, CA 90012. For any ADA accommodations please email us at info@themoroccan.com. For all other information please visit themoroccan.com",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Your Old Droog"
+      ]
     },
     {
       "id": "vvG10Z_53yEvDD",
@@ -596,7 +1090,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/a44/b627c12a-b3cc-44e3-8634-d0e3ff190a44_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/strawberry-guy-los-angeles-california-12-11-2026/event/090064B4B99C1EFB"
+      "url": "https://www.ticketmaster.com/strawberry-guy-los-angeles-california-12-11-2026/event/090064B4B99C1EFB",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1050 South Hill Street",
+      "venuePostalCode": "90015",
+      "venueUrl": "https://www.ticketmaster.com/the-belasco-tickets-los-angeles/venue/74614",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064B4B99C1EFB/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 6 ticket limit for this event.",
+      "saleStart": "2026-06-05T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "THIS IS AN ALL AGES EVENT The Belasco is a STANDING ROOM ONLY venue. We have a dedicated area for guests in wheelchairs and their companions, which is available on a first-come, first-served basis. Please contact us at THEBELASCO@LIVENATION.COM or (213) 531-0580 for questions regarding accessibility at the venue and to request accommodation. TIMES AND SUPPORT ACTS SUBJECT TO CHANGE WITHOUT NOTICE EARLY ENTRY LOUNGE: 6PM DOORS: 7PM SHOW: 8PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Strawberry Guy"
+      ]
     },
     {
       "id": "vv1AaZkffGkd76QSs",
@@ -612,7 +1124,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/e/d6e/23204558-0624-4713-9971-7afecb360d6e_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/ramones-x-los-angeles-california-12-11-2026/event/09006514C41DACF1"
+      "url": "https://www.ticketmaster.com/ramones-x-los-angeles-california-12-11-2026/event/09006514C41DACF1",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1234 West 7th Street",
+      "venuePostalCode": "90017",
+      "venueUrl": "https://www.ticketmaster.com/teragram-ballroom-tickets-los-angeles/venue/74663",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006514C41DACF1/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is a four (4 ) ticket limit for this event.",
+      "saleStart": "2026-09-18T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Teragram Ballroom is a cashless venue. We are located at 1234 W 7th St, Los Angeles, CA 90017. Please note there is no parking lot affiliated with the venue. For all other information please visit teragramballroom.com or email us at info@teragramballroom.com.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "RAMONES X",
+        "Living Eyes"
+      ]
     },
     {
       "id": "vv1AaZk4KGkeyfnHJ",
@@ -628,7 +1159,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/269/9310950e-4b66-475f-9953-848604aa2269_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/maz-with-club-oro-los-angeles-california-12-11-2026/event/09006553B952AF26"
+      "url": "https://www.ticketmaster.com/maz-with-club-oro-los-angeles-california-12-11-2026/event/09006553B952AF26",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1822 W Sunset Blvd",
+      "venuePostalCode": "90026",
+      "venueUrl": "https://www.ticketmaster.com/the-echo-tickets-los-angeles/venue/74716",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006553B952AF26/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is a four (4) ticket limit per person.",
+      "saleStart": "2026-10-23T19:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Doors: 7PM | Show: 8PM | All Ages | *All times and supporting acts may be subject to change at any time without notice* |",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Maz",
+        "Club Oro"
+      ]
     },
     {
       "id": "vv1AaZkfkGkesT_Uh",
@@ -644,7 +1194,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/077/35f5f959-3d55-499c-8ad0-61eb49052077_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/yachtley-crew-los-angeles-california-12-11-2026/event/09006506B1FD9D9B"
+      "url": "https://www.ticketmaster.com/yachtley-crew-los-angeles-california-12-11-2026/event/09006506B1FD9D9B",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3790 Wilshire Blvd.",
+      "venuePostalCode": "90010",
+      "venueUrl": "https://www.ticketmaster.com/the-wiltern-tickets-los-angeles/venue/73790",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006506B1FD9D9B/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit.",
+      "saleStart": "2026-08-14T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome. Every person must have a ticket to attend the event, regardless of age. Special appearance by Russell Peters. Doors: 7:00 p.m. Show: 8:00 p.m. *All times and supporting acts are subject to change The following bag policy is in place: Bags up to 12\" x 6\" x 12\" are allowed in the venue. All bags will be searched prior to entry. Bags that are not clear will be subject to additional search.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Yachtley Crew"
+      ]
     },
     {
       "id": "vv1AaZkfUGkeWWnLS",
@@ -660,7 +1228,27 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/2dc/fd05a9e0-6b90-496b-8cf1-a7c6385902dc_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/keenan-trevon-los-angeles-california-12-11-2026/event/09006536BDF6A7F3"
+      "url": "https://www.ticketmaster.com/keenan-trevon-los-angeles-california-12-11-2026/event/09006536BDF6A7F3",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "8713 Beverly Blvd",
+      "venuePostalCode": "90048",
+      "venueUrl": "https://www.ticketmaster.com/the-peppermint-club-tickets-los-angeles/venue/74696",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006536BDF6A7F3/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-09-25T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Ages 21+ Welcome w/ Valid ID Doors: 7PM *All times are subject to change",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Keenan TreVon",
+        "London Monet",
+        "Gabby Mills"
+      ]
     },
     {
       "id": "Z7r9jZ1AA760N",
@@ -676,7 +1264,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/591/f30af519-7e2a-4687-909d-f2103fceb591_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA760N"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA760N",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "9081 Santa Monica Blvd.",
+      "venuePostalCode": "90069",
+      "venueUrl": "",
+      "seatMapUrl": "https://content.resale.ticketmaster.com/graphics/TMResale/2/VenueMaps/1742-0-0-1-GAStage71229.png",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T18:00:00Z",
+      "saleEnd": "2026-12-12T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Matt Hansen"
+      ]
     },
     {
       "id": "Z7r9jZ1AAvZ4N",
@@ -692,7 +1298,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/d52/d4f0122c-d41b-4a36-bb19-ee9e4deccd52_819381_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAvZ4N"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAvZ4N",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "UCLA Campus, 555 Westwood Plaza",
+      "venuePostalCode": "90024",
+      "venueUrl": "",
+      "seatMapUrl": "https://content.resale.ticketmaster.com/graphics/TMResale/2/VenueMaps/1302-893-3-1-PauleyPavilionUCLABasketball.png",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T06:00:00Z",
+      "saleEnd": "2026-12-12T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "UCLA Bruins Women's Basketball",
+        "CSU Bakersfield Roadrunners Womens Basketball"
+      ]
     },
     {
       "id": "Z7r9jZ1AA7Ube",
@@ -708,7 +1333,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/ad0/9e298f24-e4c3-4bdf-9cd1-b2cf1058dad0_1364211_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7Ube"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AA7Ube",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3352 E. Foothill Blvd.",
+      "venuePostalCode": "91107",
+      "venueUrl": "",
+      "seatMapUrl": "",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T18:00:00Z",
+      "saleEnd": "2026-12-12T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "A Christmas Carol"
+      ]
     },
     {
       "id": "vvG10Z_CUfI7TS",
@@ -724,7 +1367,25 @@
       "year": "2026",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/b5c/53a0549e-068e-42f4-ac7c-ebcdaa592b5c_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/cirque-musica-holiday-wonderland-los-angeles-california-12-11-2026/event/090064ED94A04FF3"
+      "url": "https://www.ticketmaster.com/cirque-musica-holiday-wonderland-los-angeles-california-12-11-2026/event/090064ED94A04FF3",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "842 S. Broadway ",
+      "venuePostalCode": "90014",
+      "venueUrl": "https://www.ticketmaster.com/orpheum-theatre-tickets-los-angeles/venue/73785",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064ED94A04FF3/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 8 tickets per person and per credit card on this event.",
+      "saleStart": "2026-07-17T17:00:00Z",
+      "saleEnd": "2026-12-13T05:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Children age one (1) and above require a ticket.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Cirque Musica Holiday Wonderland"
+      ]
     },
     {
       "id": "vvG1iZ_3kIgfAQ",
@@ -740,7 +1401,25 @@
       "year": "2026",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/65d/b5f910b2-ed52-4a16-b77c-54c5673a565d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/elf-the-musical-touring-los-angeles-california-12-11-2026/event/0B006521A8D5415A"
+      "url": "https://www.ticketmaster.com/elf-the-musical-touring-los-angeles-california-12-11-2026/event/0B006521A8D5415A",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6233 Hollywood Blvd.",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-pantages-theatre-tickets-los-angeles/venue/90160",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006521A8D5415A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 14 ticket limit for this event.",
+      "saleStart": "2026-09-18T16:00:00Z",
+      "saleEnd": "2026-12-12T03:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Everyone must have a ticket to attend the performance. No children under the age of 5 will be admitted. Guests under 14 years old must be accompanied by an adult chaperone. Recommended for ages 8 and up. This theatre does not have an elevator. Doors open 1 hour before showtime. Bag check will be conducted at the entrance. Please allow extra time for security screening. Running time: 2 hours and 30 minutes, including intermission. Content Advisory: This production uses strobe, haze and low fog. A strict limit of 14 tickets per person will be enforced across the entire run. Exceeding this limit may result in the cancellation of some or all tickets without notice. All prices are subject to change without notice. Contact our Group Sales Department to Save on Groups of 10+",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Elf the Musical (Touring)"
+      ]
     },
     {
       "id": "vv170Z_KGkMby-uZ",
@@ -756,7 +1435,27 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/d9f/cd278986-fa26-40c5-9a1e-e42933863d9f_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/together-pangea-w-sad-park-healing-los-angeles-california-12-11-2026/event/0900653DD8E61340"
+      "url": "https://www.ticketmaster.com/together-pangea-w-sad-park-healing-los-angeles-california-12-11-2026/event/0900653DD8E61340",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "448 S. Main St.",
+      "venuePostalCode": "90013",
+      "venueUrl": "https://www.ticketmaster.com/the-regent-theater-tickets-los-angeles/venue/74649",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900653DD8E61340/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-09T19:00:00Z",
+      "saleEnd": "2026-12-12T07:00:00Z",
+      "eventImage": "",
+      "eventNotice": "The Regent Theater is located in DTLA at 448 S Main Street. The Regent is a cashless venue. For any ADA accommodations please email us at Access@regentdtla.com",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Together Pangea",
+        "Sad Park",
+        "Healing Gems"
+      ]
     },
     {
       "id": "vv1ke8vP1_GA2DM4U",
@@ -772,7 +1471,26 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/7a6/a280d170-c5c3-46dd-9867-eed23eeed7a6_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/jd-mcpherson-socks-a-rock-n-los-angeles-california-12-11-2026/event/090065299FEF7576"
+      "url": "https://www.ticketmaster.com/jd-mcpherson-socks-a-rock-n-los-angeles-california-12-11-2026/event/090065299FEF7576",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1729 Naud Street",
+      "venuePostalCode": "90012",
+      "venueUrl": "https://www.ticketmaster.com/pacific-electric-tickets-los-angeles/venue/74763",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065299FEF7576/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an eight (8) ticket limit per transaction",
+      "saleStart": "2026-09-14T17:00:00Z",
+      "saleEnd": "2026-12-12T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Sister Midnight and KCRW Present: JD McPHERSON - SOCKS: A ROCK N ROLL CHRISTMAS TOUR with special guest Melissa Carper",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "JD McPherson",
+        "Melissa Carper"
+      ]
     },
     {
       "id": "vvG1IZ_oAM_0ZM",
@@ -788,7 +1506,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/b99/44736a1a-46cb-41c3-8c65-d735b5a45b99_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/john-summit-ctrl-escape-tour-los-angeles-california-12-11-2026/event/0A00651177664037"
+      "url": "https://www.ticketmaster.com/john-summit-ctrl-escape-tour-los-angeles-california-12-11-2026/event/0A00651177664037",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3911 S. Figueroa St",
+      "venuePostalCode": "90037",
+      "venueUrl": "https://www.ticketmaster.com/los-angeles-memorial-coliseum-tickets-los-angeles/venue/82780",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0A00651177664037/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-11-25T18:00:00Z",
+      "saleEnd": "2026-12-13T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "This event is RAIN or SHINE. Bag policy is strictly enforced. For more information visit lacoliseum.com/beclear. Coliseum is a cashless venue and only accepts payment with credit/debit cards or mobile pay. No Re-Entry. 18+ recommended but all ages welcome.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "John Summit"
+      ]
     },
     {
       "id": "vvG10Z_uQVhEzq",
@@ -804,7 +1540,29 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/6bf/d029e880-324b-4138-9150-7331553f06bf_1488761_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/bassrush-presents-virtual-riot-blanke-far-hollywood-california-12-11-2026/event/090064D6B46E7E1D"
+      "url": "https://www.ticketmaster.com/bassrush-presents-virtual-riot-blanke-far-hollywood-california-12-11-2026/event/090064D6B46E7E1D",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064D6B46E7E1D/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-06-26T17:00:00Z",
+      "saleEnd": "2026-12-12T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "GA 18+ Welcome w/ Valid ID VIP 21+ Welcome w/ Valid ID Doors: 8PM *All times and supporting acts are subject to change without notice Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 6:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Virtual Riot",
+        "Blanke",
+        "Tokyo Machine",
+        "NEOTEK",
+        "AYDO8"
+      ]
     },
     {
       "id": "vvG1iZ_b5O2Kg0",
@@ -820,7 +1578,27 @@
       "year": "2027",
       "time": "6:15 PM",
       "image": "https://s1.ticketm.net/dam/a/032/055f01f4-26d2-4449-9696-ca92bd59b032_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/third-eye-blind-311-hollywood-california-06-15-2027/event/0B006582E03D3D64"
+      "url": "https://www.ticketmaster.com/third-eye-blind-311-hollywood-california-06-15-2027/event/0B006582E03D3D64",
+      "status": "offsale",
+      "localTime": "18:15:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006582E03D3D64/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event. Garden & Terrace levels sold in multiples of 2.",
+      "saleStart": "2026-12-11T18:00:00Z",
+      "saleEnd": "2027-06-16T03:15:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns)",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Third Eye Blind",
+        "311",
+        "Saves the Day"
+      ]
     },
     {
       "id": "vvG1iZ_fLwpFYj",
@@ -836,7 +1614,27 @@
       "year": "2027",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/dda/04ee0a18-67ae-41a0-bede-937ba1ebddda_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/matchbox-twenty-30-hollywood-california-06-09-2027/event/0B006547F2588C1C"
+      "url": "https://www.ticketmaster.com/matchbox-twenty-30-hollywood-california-06-09-2027/event/0B006547F2588C1C",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006547F2588C1C/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event. Garden & Terrace sell in multiples of 2.",
+      "saleStart": "2026-10-23T17:00:00Z",
+      "saleEnd": "2027-06-10T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns)",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Matchbox Twenty",
+        "The Wallflowers",
+        "The Lucky"
+      ]
     },
     {
       "id": "vvG1iZ_pSOfJ5c",
@@ -852,7 +1650,29 @@
       "year": "2027",
       "time": "5:20 PM",
       "image": "https://s1.ticketm.net/dam/a/12a/0c2fc81a-54c0-48d3-8a59-d14a8ac5112a_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/madness-hollywood-california-05-08-2027/event/0B00656CE05262ED"
+      "url": "https://www.ticketmaster.com/madness-hollywood-california-05-08-2027/event/0B00656CE05262ED",
+      "status": "onsale",
+      "localTime": "17:20:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B00656CE05262ED/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event. Garden & Terrace sell in multiples of 2.",
+      "saleStart": "2026-11-17T18:00:00Z",
+      "saleEnd": "2027-05-09T04:20:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns)",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Madness",
+        "The Mighty Mighty Bosstones",
+        "Dance Hall Crashers",
+        "Goldfinger",
+        "Reel Big Fish"
+      ]
     },
     {
       "id": "vvG1iZ_Kj6Yzfl",
@@ -868,7 +1688,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/088/369098c4-977e-4c8b-9d36-a94735fd6088_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/a-perfect-circle-with-special-guest-hollywood-california-06-06-2027/event/0B00653707C3852B"
+      "url": "https://www.ticketmaster.com/a-perfect-circle-with-special-guest-hollywood-california-06-06-2027/event/0B00653707C3852B",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2301 N Highland Ave",
+      "venuePostalCode": "90068",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-bowl-tickets-hollywood/venue/90150",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B00653707C3852B/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event. Garden & Terrace sell in multiples of 2.",
+      "saleStart": "2026-10-02T17:00:00Z",
+      "saleEnd": "2027-06-07T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "NO REFUNDS, EXCHANGES OR CANCELATIONS. [Click here for Park and Ride or Shuttle tickets.](//www.ticketmaster.com/hollywood-bowl-transportation-tickets-los-angeles/venue/90243?tab=addOns)",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "A Perfect Circle",
+        "The Cult"
+      ]
     },
     {
       "id": "vv1AaZk4YGkdx6nVl",
@@ -884,7 +1723,27 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/682/f2b73bd0-b07b-408a-9ea3-60e421bfa682_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/purple-red-vinyl-room-the-palladium-hollywood-california-12-13-2026/event/09006570E21EAD2B"
+      "url": "https://www.ticketmaster.com/purple-red-vinyl-room-the-palladium-hollywood-california-12-13-2026/event/09006570E21EAD2B",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-11-17T18:00:00Z",
+      "saleEnd": "2026-12-14T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "THIS EVENT IS LOCATED IN THE VINYL ROOM @ THE HOLLYWOOD PALLADIUM. ENTRANCE ON EL CENTRO. Limited seating is available on a first come first served basis. All Ages Welcome Doors: 7PM *All times and supporting acts are subject to change",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Purple and Red",
+        "Afsheen",
+        "Laura Marano"
+      ]
     },
     {
       "id": "vv1F0Z_pp_GzZdGuC",
@@ -900,7 +1759,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/d93/7e555e44-1783-47e5-8a14-26d6418ded93_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/dashboard-confessional-unplugged-25th-anniversary-hollywood-california-04-01-2027/event/0900656599338BCD"
+      "url": "https://www.ticketmaster.com/dashboard-confessional-unplugged-25th-anniversary-hollywood-california-04-01-2027/event/0900656599338BCD",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900656599338BCD/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-11-13T18:00:00Z",
+      "saleEnd": "2027-04-02T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Dashboard Confessional"
+      ]
     },
     {
       "id": "vv1ke8vPGdGACTDBv",
@@ -916,7 +1793,29 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/f79/c44c3f4b-390c-47c3-901c-525346cb5f79_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/trippie-redd-the-nondisclosure-agreement-tour-hollywood-california-12-15-2026/event/090065303EFFBE81"
+      "url": "https://www.ticketmaster.com/trippie-redd-the-nondisclosure-agreement-tour-hollywood-california-12-15-2026/event/090065303EFFBE81",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065303EFFBE81/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-09-25T17:00:00Z",
+      "saleEnd": "2026-12-16T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Trippie Redd",
+        "K Suave",
+        "BalloutDaDon",
+        "Gigi Holland",
+        "Goldie"
+      ]
     },
     {
       "id": "vv16aZk4K-KZA5AA16",
@@ -932,7 +1831,26 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/29b/313d9036-7439-46ed-ad10-39e861dfe29b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/two-door-cinema-club-tourist-history-hollywood-california-05-22-2027/event/09006553853A4496"
+      "url": "https://www.ticketmaster.com/two-door-cinema-club-tourist-history-hollywood-california-05-22-2027/event/09006553853A4496",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006553853A4496/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-10-30T17:00:00Z",
+      "saleEnd": "2027-05-23T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Two Door Cinema Club",
+        "Friendly Fires"
+      ]
     },
     {
       "id": "vv1AaZkpeGkey5tYW",
@@ -948,7 +1866,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/9f4/b74e92f6-13ad-4480-8b6c-ba73df9259f4_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/all-time-low-presents-so-wrong-los-angeles-california-07-20-2027/event/09006582B92E9C3D"
+      "url": "https://www.ticketmaster.com/all-time-low-presents-so-wrong-los-angeles-california-07-20-2027/event/09006582B92E9C3D",
+      "status": "offsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2700 N. Vermont Ave",
+      "venuePostalCode": "90027",
+      "venueUrl": "https://www.ticketmaster.com/greek-theatre-tickets-los-angeles/venue/73753",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006582B92E9C3D/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-12-11T18:00:00Z",
+      "saleEnd": "2027-07-21T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All ages admitted. For parking & shuttle information: http://www.lagreektheatre.com",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "All Time Low",
+        "3OH!3",
+        "We the Kings"
+      ]
     },
     {
       "id": "vv1Fe8vPusGNZ7u7dF",
@@ -964,7 +1902,27 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/523/cf7599c3-4dda-4a46-83b4-dd32d0dc8523_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/mixed-feelings-presents-kim-petras-detour-hollywood-california-12-17-2026/event/090065371323C327"
+      "url": "https://www.ticketmaster.com/mixed-feelings-presents-kim-petras-detour-hollywood-california-12-17-2026/event/090065371323C327",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065371323C327/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 4 ticket limit for this event.",
+      "saleStart": "2026-10-02T17:00:00Z",
+      "saleEnd": "2026-12-18T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Kim Petras",
+        "Thoom",
+        "Mixed Feelings"
+      ]
     },
     {
       "id": "vvG10Z_5bLnVha",
@@ -980,7 +1938,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/434/6c97c7ee-f145-4391-8509-a68733397434_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/nothing-but-thieves-the-stray-dogs-hollywood-california-04-04-2027/event/090064B61FAB46C9"
+      "url": "https://www.ticketmaster.com/nothing-but-thieves-the-stray-dogs-hollywood-california-04-04-2027/event/090064B61FAB46C9",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064B61FAB46C9/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-06-05T17:00:00Z",
+      "saleEnd": "2027-04-05T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Nothing But Thieves"
+      ]
     },
     {
       "id": "vv16aZk49ZkZA28k2G",
@@ -996,7 +1972,27 @@
       "year": "2027",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/129/460ac8c0-a54b-4292-a3d5-57fd640be129_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/the-plot-in-you-world-tour-hollywood-california-03-20-2027/event/09006557006EF5EB"
+      "url": "https://www.ticketmaster.com/the-plot-in-you-world-tour-hollywood-california-03-20-2027/event/09006557006EF5EB",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006557006EF5EB/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-10-30T17:00:00Z",
+      "saleEnd": "2027-03-21T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 6PM Show: 7PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 4:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Plot In You",
+        "The Devil Wears Prada",
+        "156/Silence"
+      ]
     },
     {
       "id": "vv1AaZk4gGkddZIlr",
@@ -1012,7 +2008,28 @@
       "year": "2027",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/044/196d4465-2ad4-4f32-926f-d98570bcb044_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/dayseeker-the-creature-in-the-black-hollywood-california-04-03-2027/event/09006575C3028ADE"
+      "url": "https://www.ticketmaster.com/dayseeker-the-creature-in-the-black-hollywood-california-04-03-2027/event/09006575C3028ADE",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006575C3028ADE/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-12-04T18:00:00Z",
+      "saleEnd": "2027-04-04T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 6PM Show: 7PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 4:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Dayseeker",
+        "Fit for a King",
+        "Rain City Drive",
+        "Colorblind"
+      ]
     },
     {
       "id": "vv1AaZk48GkdSQpoU",
@@ -1028,7 +2045,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/c8e/0b4a619b-3da4-4618-8a83-b1c33139ec8e_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/chvrches-live-2027-hollywood-california-03-14-2027/event/09006550F3696476"
+      "url": "https://www.ticketmaster.com/chvrches-live-2027-hollywood-california-03-14-2027/event/09006550F3696476",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006550F3696476/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 4 ticket limit for this event.",
+      "saleStart": "2026-10-30T17:00:00Z",
+      "saleEnd": "2027-03-15T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM A portion of the proceeds from CHVRCHES 2027 tour will go to TAC and their work supporting LGBTQ Youth across the country.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "CHVRCHES"
+      ]
     },
     {
       "id": "vv1AaZkfKGkd9Zq63",
@@ -1044,7 +2079,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/979/7f842d94-48ac-47cb-bc6c-a6f81b9c8979_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/fakemink-a-terrible-beauty-the-tour-hollywood-california-01-19-2027/event/09006513D701D1D2"
+      "url": "https://www.ticketmaster.com/fakemink-a-terrible-beauty-the-tour-hollywood-california-01-19-2027/event/09006513D701D1D2",
+      "status": "rescheduled",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006513D701D1D2/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-08-26T17:00:00Z",
+      "saleEnd": "2027-01-20T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "fakemink"
+      ]
     },
     {
       "id": "vv1AaZkoJGkeB6Lh9",
@@ -1060,7 +2113,30 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/469/f6db8121-664a-4972-9853-b1eb4d318469_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/earl-sweatshirt-mike-home-on-the-hollywood-california-12-19-2026/event/09006466BA1DF6D7"
+      "url": "https://www.ticketmaster.com/earl-sweatshirt-mike-home-on-the-hollywood-california-12-19-2026/event/09006466BA1DF6D7",
+      "status": "rescheduled",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006466BA1DF6D7/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-03-13T17:00:00Z",
+      "saleEnd": "2026-12-20T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7PM Show: 8PM *All times and supporting acts are subject to change without notice. Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 5:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Earl Sweatshirt",
+        "MIKE",
+        "Black Noi$e",
+        "Anysia Kym",
+        "Niontay",
+        "Rockitneedspace"
+      ]
     },
     {
       "id": "vv1ke8vPfNGAuRsXh",
@@ -1076,7 +2152,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/e67/55b943ec-efcc-4fa1-a7f5-810e1c8b9e67_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/azyr-hollywood-california-01-02-2027/event/090065523DBF1F9B"
+      "url": "https://www.ticketmaster.com/azyr-hollywood-california-01-02-2027/event/090065523DBF1F9B",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6215 Sunset Blvd",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-palladium-tickets-hollywood/venue/73794",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090065523DBF1F9B/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-10-23T17:00:00Z",
+      "saleEnd": "2027-01-03T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "GA 18+ Welcome w/ Valid ID VIP 21+ Welcome w/ Valid ID Doors: 8PM *All times and supporting acts are subject to change without notice Premier Parking vouchers are valid starting two (2) hours prior to doors opening for the event. Earlier on-site parking access is not guaranteed. Vinyl Room Doors open @ 6:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Azyr"
+      ]
     },
     {
       "id": "Z7r9jZ1AAAUOt",
@@ -1092,7 +2186,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/8d6/a01d8edf-195c-4361-b3ce-7836d62f08d6_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAAUOt"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAAUOt",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "8433 Sunset Blvd",
+      "venuePostalCode": "90069",
+      "venueUrl": "",
+      "seatMapUrl": "",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T18:00:00Z",
+      "saleEnd": "2026-12-12T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Adam Ray"
+      ]
     },
     {
       "id": "Z7r9jZ1AAZsav",
@@ -1108,7 +2220,26 @@
       "year": "2026",
       "time": "9:00 PM",
       "image": "https://s1.ticketm.net/dam/a/47c/42056f93-6a2e-47ff-b63a-61ee2398547c_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAZsav"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAZsav",
+      "status": "onsale",
+      "localTime": "21:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6126 Hollywood Blvd.",
+      "venuePostalCode": "90028",
+      "venueUrl": "",
+      "seatMapUrl": "https://content.resale.ticketmaster.com/graphics/TMResale/2/VenueMaps/721-0-0-1-GAStage71229.png",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T06:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Frost Children",
+        "Kuru"
+      ]
     },
     {
       "id": "vvG1iZ_3kIz7A-",
@@ -1124,7 +2255,25 @@
       "year": "2026",
       "time": "1:00 PM",
       "image": "https://s1.ticketm.net/dam/a/65d/b5f910b2-ed52-4a16-b77c-54c5673a565d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/elf-the-musical-touring-los-angeles-california-12-12-2026/event/0B006521A8E04161"
+      "url": "https://www.ticketmaster.com/elf-the-musical-touring-los-angeles-california-12-12-2026/event/0B006521A8E04161",
+      "status": "onsale",
+      "localTime": "13:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "6233 Hollywood Blvd.",
+      "venuePostalCode": "90028",
+      "venueUrl": "https://www.ticketmaster.com/hollywood-pantages-theatre-tickets-los-angeles/venue/90160",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006521A8E04161/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 14 ticket limit for this event.",
+      "saleStart": "2026-09-18T16:00:00Z",
+      "saleEnd": "2026-12-12T21:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Everyone must have a ticket to attend the performance. No children under the age of 5 will be admitted. Guests under 14 years old must be accompanied by an adult chaperone. Recommended for ages 8 and up. This theatre does not have an elevator. Doors open 1 hour before showtime. Bag check will be conducted at the entrance. Please allow extra time for security screening. Running time: 2 hours and 30 minutes, including intermission. Content Advisory: This production uses strobe, haze and low fog. A strict limit of 14 tickets per person will be enforced across the entire run. Exceeding this limit may result in the cancellation of some or all tickets without notice. All prices are subject to change without notice. Contact our Group Sales Department to Save on Groups of 10+",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Elf the Musical (Touring)"
+      ]
     },
     {
       "id": "vv170Z_4GkVs6DFH",
@@ -1140,7 +2289,27 @@
       "year": "2026",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/003/e4f9afd5-f3be-45fe-90a1-31153bba3003_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/johnnie-guilbert-with-slackr-mid-june-los-angeles-california-12-12-2026/event/0900655D311FB23C"
+      "url": "https://www.ticketmaster.com/johnnie-guilbert-with-slackr-mid-june-los-angeles-california-12-12-2026/event/0900655D311FB23C",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "1154 Glendale Blvd",
+      "venuePostalCode": "90026",
+      "venueUrl": "https://www.ticketmaster.com/echoplex-tickets-los-angeles/venue/74535",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900655D311FB23C/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-11-05T18:00:00Z",
+      "saleEnd": "2026-12-13T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Doors: 6PM | Show: 7PM | All Ages | *All times and supporting acts may be subject to change at any time without notice*",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Johnnie Guilbert",
+        "mid june",
+        "Slackr"
+      ]
     },
     {
       "id": "vv170Z_pGkS682eX",
@@ -1156,7 +2325,28 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/8df/8da28419-b592-43b9-a87c-da9ac276f8df_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/jhene-aiko-presents-ark-to-agartha-anaheim-california-05-01-2027/event/0900656CC740F0BE"
+      "url": "https://www.ticketmaster.com/jhene-aiko-presents-ark-to-agartha-anaheim-california-05-01-2027/event/0900656CC740F0BE",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900656CC740F0BE/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 4 ticket limit for this event.",
+      "saleStart": "2026-11-20T18:00:00Z",
+      "saleEnd": "2027-05-02T03:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Jhene Aiko",
+        "H.E.R.",
+        "Swae Lee",
+        "Karri"
+      ]
     },
     {
       "id": "vv170Z_KGkBh3n6-",
@@ -1172,7 +2362,25 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/8b9/e5a81b39-6f6c-4aa6-b955-097e809a68b9_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/dancing-with-the-stars-live-2027-anaheim-california-04-01-2027/event/0900653E9B4AA1E1"
+      "url": "https://www.ticketmaster.com/dancing-with-the-stars-live-2027-anaheim-california-04-01-2027/event/0900653E9B4AA1E1",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900653E9B4AA1E1/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 6 tickets per person and per credit card on this event.",
+      "saleStart": "2026-10-13T17:00:00Z",
+      "saleEnd": "2027-04-02T02:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Dancing with the Stars"
+      ]
     },
     {
       "id": "vv16aZkfIvPZA5vuG5",
@@ -1188,7 +2396,26 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/810/ed7e8ba0-799a-489c-999a-f8d6952e7810_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/elevation-worship-steven-furtick-anaheim-california-03-03-2027/event/09006528065A0CBA"
+      "url": "https://www.ticketmaster.com/elevation-worship-steven-furtick-anaheim-california-03-03-2027/event/09006528065A0CBA",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006528065A0CBA/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-09-19T17:00:00Z",
+      "saleEnd": "2027-03-04T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Elevation Worship",
+        "Elevation Rhythm"
+      ]
     },
     {
       "id": "vv1AaZk4kGkeH-rr7",
@@ -1204,7 +2431,27 @@
       "year": "2027",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/959/f369d951-dfae-47a4-b237-3156a64ae959_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/nickelback-everything-under-the-sun-tour-anaheim-california-04-18-2027/event/09006546BC85E784"
+      "url": "https://www.ticketmaster.com/nickelback-everything-under-the-sun-tour-anaheim-california-04-18-2027/event/09006546BC85E784",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006546BC85E784/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-10-16T17:00:00Z",
+      "saleEnd": "2027-04-19T01:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Artist will donate $1 per ticket sold, in the currency applicable to each show (USD for US shows, CAD for Canadian shows), to the California Community Foundation, a 501(c)(3) organization that works directly with Nickelback's All The Right Reasons Foundation. Funds will support environmental, animal, and humanitarian causes worldwide, with the goal of leaving the world a better place than we found it. For more information, visit calfund.org. No portion of the ticket purchase is tax deductible.Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Nickelback",
+        "Don Broco",
+        "The Props"
+      ]
     },
     {
       "id": "vv170Z_fGkMCOHLK",
@@ -1220,7 +2467,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/a05/70211fb5-5106-4bed-b454-c85bf12dda05_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/marc-anthony-the-last-dance-anaheim-california-05-09-2027/event/0900654DCE83C7D3"
+      "url": "https://www.ticketmaster.com/marc-anthony-the-last-dance-anaheim-california-05-09-2027/event/0900654DCE83C7D3",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900654DCE83C7D3/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-11-13T18:00:00Z",
+      "saleEnd": "2027-05-10T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Marc Anthony"
+      ]
     },
     {
       "id": "vv1AaZk44GkdGR8BI",
@@ -1236,7 +2501,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/259/9afb1a6e-3bf4-4fa7-a4f1-0c2602b90259_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/calvin-harris-north-america-tour-anaheim-california-05-20-2027/event/09006555CCBD0EA8"
+      "url": "https://www.ticketmaster.com/calvin-harris-north-america-tour-anaheim-california-05-20-2027/event/09006555CCBD0EA8",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006555CCBD0EA8/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-10-22T19:00:00Z",
+      "saleEnd": "2027-05-21T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Calvin Harris"
+      ]
     },
     {
       "id": "vv170Z_3GkwTDbyN",
@@ -1252,7 +2535,25 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/092/4c0544e9-817e-4513-8d78-9f6399846092_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/hans-zimmer-live-the-next-level-anaheim-california-04-02-2027/event/0900652CBFED8E63"
+      "url": "https://www.ticketmaster.com/hans-zimmer-live-the-next-level-anaheim-california-04-02-2027/event/0900652CBFED8E63",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900652CBFED8E63/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-09-25T17:00:00Z",
+      "saleEnd": "2027-04-03T02:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Hans Zimmer"
+      ]
     },
     {
       "id": "vv110Z_KQbPJub",
@@ -1268,7 +2569,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/79d/8bcf830c-6388-4fad-b488-75ade6e3179d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/hilary-duff-the-lucky-me-tour-anaheim-california-11-20-2027/event/0900653698966358"
+      "url": "https://www.ticketmaster.com/hilary-duff-the-lucky-me-tour-anaheim-california-11-20-2027/event/0900653698966358",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900653698966358/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-10-02T17:00:00Z",
+      "saleEnd": "2027-11-21T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Hilary Duff",
+        "Tegan and Sara"
+      ]
     },
     {
       "id": "vv1AaZk4NGkd1rcLp",
@@ -1284,7 +2604,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/43b/9c4bfba5-c2f3-44a1-a3d5-f9f35ccb143b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/feid-ferxxo-the-green-star-tour-anaheim-california-04-25-2027/event/09006563CA7AD7D6"
+      "url": "https://www.ticketmaster.com/feid-ferxxo-the-green-star-tour-anaheim-california-04-25-2027/event/09006563CA7AD7D6",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006563CA7AD7D6/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 10 ticket limit for this event.",
+      "saleStart": "2026-11-12T18:00:00Z",
+      "saleEnd": "2027-04-26T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Feid"
+      ]
     },
     {
       "id": "vv16aZkf00fZA5k85a",
@@ -1300,7 +2638,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/716/3d7d2c31-d0a4-456a-9bbd-3566bc910716_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/damascus-road-tour-with-josiah-queen-anaheim-california-04-29-2027/event/09006524914A5FA8"
+      "url": "https://www.ticketmaster.com/damascus-road-tour-with-josiah-queen-anaheim-california-04-29-2027/event/09006524914A5FA8",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006524914A5FA8/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-09-18T17:00:00Z",
+      "saleEnd": "2027-04-30T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Josiah Queen"
+      ]
     },
     {
       "id": "vv170Z_KGkM7Preh",
@@ -1316,7 +2672,27 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/36b/9f788487-517e-4b3c-adaa-2f604bc1b36b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/greta-van-fleet-into-the-beginning-anaheim-california-03-19-2027/event/0900653DC495E09B"
+      "url": "https://www.ticketmaster.com/greta-van-fleet-into-the-beginning-anaheim-california-03-19-2027/event/0900653DC495E09B",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900653DC495E09B/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-10-15T17:00:00Z",
+      "saleEnd": "2027-03-20T02:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Greta Van Fleet",
+        "The Kooks",
+        "Sana Sana Musica"
+      ]
     },
     {
       "id": "vv1AaZkofGkeIDryM",
@@ -1332,7 +2708,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/7ae/9d11bef4-876c-4977-af8c-3d2c269147ae_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/cristian-castro-nada-solo-exitos-tour-anaheim-california-02-12-2027/event/09006454A8EDEE77"
+      "url": "https://www.ticketmaster.com/cristian-castro-nada-solo-exitos-tour-anaheim-california-02-12-2027/event/09006454A8EDEE77",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006454A8EDEE77/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-02-27T18:00:00Z",
+      "saleEnd": "2027-02-13T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Cristian Castro"
+      ]
     },
     {
       "id": "vv1AaZk4dGkdaMJ6h",
@@ -1348,7 +2742,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/5c8/f8fdf212-482e-4307-a5ff-cd9f523be5c8_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/la-arrolladora-banda-el-limon-si-anaheim-california-02-13-2027/event/09006543C9DE61DB"
+      "url": "https://www.ticketmaster.com/la-arrolladora-banda-el-limon-si-anaheim-california-02-13-2027/event/09006543C9DE61DB",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006543C9DE61DB/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-10-08T17:00:00Z",
+      "saleEnd": "2027-02-14T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "La Arrolladora Banda Limón"
+      ]
     },
     {
       "id": "vv110Z_p7FQe7O",
@@ -1364,7 +2776,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/7c8/63fa579e-2920-4f90-98f7-c5a8f16897c8_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/caifanes-anaheim-california-02-27-2027/event/0900656108682120"
+      "url": "https://www.ticketmaster.com/caifanes-anaheim-california-02-27-2027/event/0900656108682120",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900656108682120/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an eight (8) ticket limit for this event.",
+      "saleStart": "2026-11-06T18:00:00Z",
+      "saleEnd": "2027-02-28T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Caifanes"
+      ]
     },
     {
       "id": "vv1AaZkfUGkdYm2Qo",
@@ -1380,7 +2810,28 @@
       "year": "2027",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/14d/4f4da583-06f5-43e2-ab2c-8aec4124114d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/dropkick-murphys-st-patricks-day-2027-anaheim-california-02-09-2027/event/09006536F0B8F691"
+      "url": "https://www.ticketmaster.com/dropkick-murphys-st-patricks-day-2027-anaheim-california-02-09-2027/event/09006536F0B8F691",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006536F0B8F691/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-10-02T17:00:00Z",
+      "saleEnd": "2027-02-10T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Dropkick Murphys",
+        "Home Front",
+        "Spiritual Cramp",
+        "Nate Bergman"
+      ]
     },
     {
       "id": "vv1AaZk4kGkdDN9en",
@@ -1396,7 +2847,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/cc5/b564516c-d6e9-4ed6-b7a0-a9c35075fcc5_1409161_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/lost-in-dreams-presents-armnhmr-18-anaheim-california-01-01-2027/event/09006546FB8D70AA"
+      "url": "https://www.ticketmaster.com/lost-in-dreams-presents-armnhmr-18-anaheim-california-01-01-2027/event/09006546FB8D70AA",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006546FB8D70AA/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-10-07T19:00:00Z",
+      "saleEnd": "2027-01-02T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "ARMNHMR"
+      ]
     },
     {
       "id": "vv1AaZk4fGkdiBvvA",
@@ -1412,7 +2881,25 @@
       "year": "2027",
       "time": "12:00 PM",
       "image": "https://s1.ticketm.net/dam/a/ca1/abc11b54-19d1-4c26-8e65-5526c87b5ca1_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/koo-koo-santa-ana-california-01-17-2027/event/09006554ECE81045"
+      "url": "https://www.ticketmaster.com/koo-koo-santa-ana-california-01-17-2027/event/09006554ECE81045",
+      "status": "onsale",
+      "localTime": "12:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3503 South Harbor Boulevard",
+      "venuePostalCode": "92704",
+      "venueUrl": "https://www.ticketmaster.com/constellation-room-tickets-santa-ana/venue/74683",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006554ECE81045/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-10-23T14:00:00Z",
+      "saleEnd": "2027-01-17T22:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 12:00 PM Show: 1:00 PM *All tickets are General Admission, standing room only.* *All times and supporting acts are subject to change*",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Koo Koo"
+      ]
     },
     {
       "id": "vvG10Z_Cr0rPTV",
@@ -1428,7 +2915,25 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/130/06ba4e22-a1ba-4046-b822-f55c0e34f130_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/saint-levant-afandi-world-tour-anaheim-california-04-29-2027/event/090064E7A47A5FF4"
+      "url": "https://www.ticketmaster.com/saint-levant-afandi-world-tour-anaheim-california-04-29-2027/event/090064E7A47A5FF4",
+      "status": "rescheduled",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064E7A47A5FF4/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-07-24T17:00:00Z",
+      "saleEnd": "2027-04-30T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Saint Levant"
+      ]
     },
     {
       "id": "vv170Z_pGkMQbSkf",
@@ -1444,7 +2949,26 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/fe6/c8162101-855b-4e55-98e5-549f77bb1fe6_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/tori-kelly-god-must-really-love-anaheim-california-03-19-2027/event/0900656DDA633194"
+      "url": "https://www.ticketmaster.com/tori-kelly-god-must-really-love-anaheim-california-03-19-2027/event/0900656DDA633194",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0900656DDA633194/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 4 ticket limit for this event.",
+      "saleStart": "2026-11-20T18:00:00Z",
+      "saleEnd": "2027-03-20T04:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Tori Kelly",
+        "HILLARI"
+      ]
     },
     {
       "id": "vv1AaZk4YGkdWijH4",
@@ -1460,7 +2984,25 @@
       "year": "2027",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/08f/dfb74e4a-95f6-46fd-bdb0-c699706e708f_1011401_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/club-90s-presents-glee-night-18-anaheim-california-01-22-2027/event/09006570FDB1CF15"
+      "url": "https://www.ticketmaster.com/club-90s-presents-glee-night-18-anaheim-california-01-22-2027/event/09006570FDB1CF15",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006570FDB1CF15/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-11-19T20:00:00Z",
+      "saleEnd": "2027-01-23T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Club 90s"
+      ]
     },
     {
       "id": "vv1AaZkf6GkdxX2lY",
@@ -1476,7 +3018,26 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/56d/9638c963-033e-415a-a69b-754e19edb56d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/michelle-branch-everywhere-and-back-again-anaheim-california-03-12-2027/event/09006507E2F8FAF0"
+      "url": "https://www.ticketmaster.com/michelle-branch-everywhere-and-back-again-anaheim-california-03-12-2027/event/09006507E2F8FAF0",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006507E2F8FAF0/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-08-21T17:00:00Z",
+      "saleEnd": "2027-03-13T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Michelle Branch",
+        "SASAMI"
+      ]
     },
     {
       "id": "vvG10Z_GEa9xhx",
@@ -1492,7 +3053,27 @@
       "year": "2027",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/d0c/4429459a-7a75-4e95-899b-955fa0bded0c_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/polyphia-be-not-afraid-world-tour-anaheim-california-02-11-2027/event/090064C9C95E26E2"
+      "url": "https://www.ticketmaster.com/polyphia-be-not-afraid-world-tour-anaheim-california-02-11-2027/event/090064C9C95E26E2",
+      "status": "rescheduled",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064C9C95E26E2/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 4 ticket limit for this event.",
+      "saleStart": "2026-06-19T17:00:00Z",
+      "saleEnd": "2027-02-12T04:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Polyphia",
+        "Ladrones",
+        "RJ Pasin"
+      ]
     },
     {
       "id": "vv1AaZkoNGkdV5OSo",
@@ -1508,7 +3089,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/d47/ee964853-1477-4432-83ab-f0cb034d4d47_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/derrick-stroup-running-hot-tour-anaheim-california-12-11-2026/event/09006463F42E0CD1"
+      "url": "https://www.ticketmaster.com/derrick-stroup-running-hot-tour-anaheim-california-12-11-2026/event/09006463F42E0CD1",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2200 East Katella Ave.",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/digalert-grove-of-anaheim-tickets-anaheim/venue/74000",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006463F42E0CD1/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall ticket limit of 8 for this event.",
+      "saleStart": "2026-03-13T17:00:00Z",
+      "saleEnd": "2026-12-12T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Grove of Anaheim is a Cashless and Smoke Free venue. Visit the Grove of Anaheim [FAQ page](https://www.groveofanaheim.com/plan-your-visit/faq) for bag policy, accessible accommodation requests, and more.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Derrick Stroup"
+      ]
     },
     {
       "id": "vvG10Z_2ShLWPv",
@@ -1524,7 +3123,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-11-2026/event/090064FCDB7FD941"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-11-2026/event/090064FCDB7FD941",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDB7FD941/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-12T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2UQ9kGl",
@@ -1540,7 +3158,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-11-2026/event/090064FD9A5C632B"
+      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-11-2026/event/090064FD9A5C632B",
+      "status": "offsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FD9A5C632B/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "Premium Club Seats include access via private entrance and theater-style seating. Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_u5HWo28",
@@ -1556,7 +3193,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/f99/9270b3d3-76a6-40f9-a26d-c9b66c5aff99_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/harbour-santa-ana-california-12-11-2026/event/090064D2FCF513D0"
+      "url": "https://www.ticketmaster.com/harbour-santa-ana-california-12-11-2026/event/090064D2FCF513D0",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3503 South Harbor Boulevard",
+      "venuePostalCode": "92704",
+      "venueUrl": "https://www.ticketmaster.com/constellation-room-tickets-santa-ana/venue/74683",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064D2FCF513D0/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-06-26T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7:00 PM Show: 8:00 PM *All tickets are General Admission, standing room only.* *All times and supporting acts are subject to change*",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "HARBOUR",
+        "The Silkies"
+      ]
     },
     {
       "id": "vv1AaZkfxGkd_E1XE",
@@ -1572,7 +3228,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/b4e/1cbf7d03-2f48-49ed-95b5-3704bbf2fb4e_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/the-strike-with-support-from-the-santa-ana-california-12-11-2026/event/09006522D99CAFA7"
+      "url": "https://www.ticketmaster.com/the-strike-with-support-from-the-santa-ana-california-12-11-2026/event/09006522D99CAFA7",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3503 S. Harbor Blvd.",
+      "venuePostalCode": "92704",
+      "venueUrl": "https://www.ticketmaster.com/the-observatory-tickets-santa-ana/venue/73867",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006522D99CAFA7/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-09-11T16:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7:00 PM Show: 8:00 PM *All times and supporting acts are subject to change",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Strike",
+        "The Romance"
+      ]
     },
     {
       "id": "vvG1iZ_6Nw7P4B",
@@ -1588,7 +3263,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/796/66db7215-d93a-445f-a780-c3ec70626796_1546151_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/jake-shimabukuros-holidays-in-hawaii-cerritos-california-12-11-2026/event/0B006478F212557A"
+      "url": "https://www.ticketmaster.com/jake-shimabukuros-holidays-in-hawaii-cerritos-california-12-11-2026/event/0B006478F212557A",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "18000 Park Plaza Drive",
+      "venuePostalCode": "90703",
+      "venueUrl": "https://www.ticketmaster.com/cerritos-center-for-the-performing-arts-tickets-cerritos/venue/90443",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/0B006478F212557A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-04-10T17:00:00Z",
+      "saleEnd": "2026-12-12T05:00:00Z",
+      "eventImage": "https://s1.ticketm.net/dam/e/c30/659038ba-4210-433c-8bec-ee6246b5cc30_RETINA_LANDSCAPE_16_9.jpg",
+      "eventNotice": "Trade the cold for the coast this holiday season. Experience an unforgettable night of aloha spirit and island magic with award-winning ukulele master Jake Shimabukuro. Often referred to as the Jimi Hendrix, Bruce Lee, and Tiger Woods of his craft, This holiday, Jake takes the ukulele to places no one has gone before, wrapping awe-inspiring music in the warmth of a Hawaiian Christmas, ranging from Jazz, Blues, and Rock to Bluegrass, Classical, and Folk. The most wonderful time of the year just got a little more aloha.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Jake Shimabukuro"
+      ]
     },
     {
       "id": "vvG10Z_2ShxqPG",
@@ -1604,7 +3297,26 @@
       "year": "2026",
       "time": "11:00 AM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB89D94C"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB89D94C",
+      "status": "onsale",
+      "localTime": "11:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDB89D94C/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-12T19:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2UQbkuL",
@@ -1620,7 +3332,26 @@
       "year": "2026",
       "time": "11:00 AM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A60635F"
+      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A60635F",
+      "status": "offsale",
+      "localTime": "11:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FD9A60635F/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "Premium Club Seats include access via private entrance and theater-style seating. Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2ShEcP-",
@@ -1636,7 +3367,26 @@
       "year": "2026",
       "time": "3:00 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB9ED961"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB9ED961",
+      "status": "onsale",
+      "localTime": "15:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDB9ED961/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-12T23:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2UQQUCe",
@@ -1652,7 +3402,26 @@
       "year": "2026",
       "time": "3:00 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A6B6382"
+      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A6B6382",
+      "status": "offsale",
+      "localTime": "15:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FD9A6B6382/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "Premium Club Seats include access via private entrance and theater-style seating. Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2Sh0WPb",
@@ -1668,7 +3437,26 @@
       "year": "2026",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB93D958"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-12-2026/event/090064FCDB93D958",
+      "status": "onsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDB93D958/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-13T02:30:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2UQ_puY",
@@ -1684,7 +3472,26 @@
       "year": "2026",
       "time": "6:30 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A656370"
+      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-12-2026/event/090064FD9A656370",
+      "status": "offsale",
+      "localTime": "18:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FD9A656370/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "Premium Club Seats include access via private entrance and theater-style seating. Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vv1AaZkfxGkeESkOO",
@@ -1700,7 +3507,25 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/df9/eedbee1d-7e39-4105-b290-cdc962101df9_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/couch-dog-santa-ana-california-12-12-2026/event/09006522A7CC6820"
+      "url": "https://www.ticketmaster.com/couch-dog-santa-ana-california-12-12-2026/event/09006522A7CC6820",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3503 South Harbor Boulevard",
+      "venuePostalCode": "92704",
+      "venueUrl": "https://www.ticketmaster.com/constellation-room-tickets-santa-ana/venue/74683",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006522A7CC6820/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an 8 ticket limit for this event.",
+      "saleStart": "2026-09-03T17:00:00Z",
+      "saleEnd": "2026-12-13T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7:00 PM Show: 8:00 PM *All tickets are General Admission, standing room only.* *All times and supporting acts are subject to change*",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Couch Dog"
+      ]
     },
     {
       "id": "vv1AaZkf4Gkdq-TCc",
@@ -1716,7 +3541,26 @@
       "year": "2026",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/020/a2c4a4ec-313e-45a7-8901-7256b7b72020_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/yung-gravy-the-joyrider-tour-santa-ana-california-12-12-2026/event/09006515DD87F3AD"
+      "url": "https://www.ticketmaster.com/yung-gravy-the-joyrider-tour-santa-ana-california-12-12-2026/event/09006515DD87F3AD",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3503 S. Harbor Blvd.",
+      "venuePostalCode": "92704",
+      "venueUrl": "https://www.ticketmaster.com/the-observatory-tickets-santa-ana/venue/73867",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006515DD87F3AD/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 6 ticket limit for this event.",
+      "saleStart": "2026-08-28T17:00:00Z",
+      "saleEnd": "2026-12-13T05:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All Ages Welcome Doors: 7pm Show: 8pm *All times and supporting acts are subject to change",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Yung Gravy",
+        "Terror Reid"
+      ]
     },
     {
       "id": "vvG10Z_2ShnqPI",
@@ -1732,7 +3576,26 @@
       "year": "2026",
       "time": "11:00 AM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-13-2026/event/090064FCDBA9D968"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-13-2026/event/090064FCDBA9D968",
+      "status": "onsale",
+      "localTime": "11:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDBA9D968/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-13T19:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vvG10Z_2UQjkC1",
@@ -1748,7 +3611,26 @@
       "year": "2026",
       "time": "11:00 AM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-13-2026/event/090064FD9A70638A"
+      "url": "https://www.ticketmaster.com/premium-club-seats-disney-on-ice-anaheim-california-12-13-2026/event/090064FD9A70638A",
+      "status": "offsale",
+      "localTime": "11:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FD9A70638A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "Premium Club Seats include access via private entrance and theater-style seating. Visit Honda Center's [Know Before You Go](https://www.hondacenter.com/arena-info/know-before-you-go/) for bag policy and more. You can also download the HONDA CENTER + DUCKS app to order food & drinks for pickup directly from your seat, and manage tickets using your Ticketmaster.com account.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "vv1AaZkfkGkdREv_o",
@@ -1764,7 +3646,35 @@
       "year": "2026",
       "time": "3:00 PM",
       "image": "https://s1.ticketm.net/dam/a/13e/fa4c7a6c-b28d-45c8-89e4-7286bda6913e_1766121_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/slackfest-west-anaheim-california-12-13-2026/event/09006506EF9C1651"
+      "url": "https://www.ticketmaster.com/slackfest-west-anaheim-california-12-13-2026/event/09006506EF9C1651",
+      "status": "onsale",
+      "localTime": "15:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "400 W Disney Way, #337",
+      "venuePostalCode": "92802",
+      "venueUrl": "https://www.ticketmaster.com/house-of-blues-anaheim-tickets-anaheim/venue/74096",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/09006506EF9C1651/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an eight (8) ticket limit for this event.",
+      "saleStart": "2026-08-13T17:00:00Z",
+      "saleEnd": "2026-12-14T01:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Upgrade Your Experience: https://www.sevenrooms.com/events/hobanaheim/hobwebsite",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Slackers",
+        "B Side Players",
+        "Catbite",
+        "A-100s",
+        "Eureka Sound",
+        "Half Past Two",
+        "The Black Diamond Riders",
+        "The Elysians",
+        "Los East Side Stories",
+        "DJ Boss Harmony",
+        "DJ Queen of Hearts"
+      ]
     },
     {
       "id": "vvG10Z_2ShRWPB",
@@ -1780,7 +3690,26 @@
       "year": "2026",
       "time": "3:00 PM",
       "image": "https://s1.ticketm.net/dam/a/abe/98126acc-e812-4b18-beff-d0c28f09babe_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-13-2026/event/090064FCDBBFD97A"
+      "url": "https://www.ticketmaster.com/disney-on-ice-presents-jump-in-anaheim-california-12-13-2026/event/090064FCDBBFD97A",
+      "status": "onsale",
+      "localTime": "15:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "2695 E. Katella",
+      "venuePostalCode": "92806",
+      "venueUrl": "https://www.ticketmaster.com/honda-center-tickets-anaheim/venue/73797",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/090064FCDBBFD97A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-08-18T17:00:00Z",
+      "saleEnd": "2026-12-13T23:00:00Z",
+      "eventImage": "",
+      "eventNotice": "All guests age 2 & older are required to have a ticket. No costumes for guests 14 & older. Please monitor the venue website for venue policies, including health and safety protocols, which are subject to change. All tickets are subject to availability. Prices are subject to change. Visit DisneyOnIce.com for more event info and Ticket Terms and Conditions. By purchasing or using a ticket to attend the event, you agree to the Event Organizer?s Ticket Terms and Conditions.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Disney On Ice presents Jump In!",
+        "Disney On Ice"
+      ]
     },
     {
       "id": "1kAYvP7_GA25ajZ",
@@ -1796,7 +3725,26 @@
       "year": "2027",
       "time": "7:00 PM",
       "image": "https://s1.ticketm.net/dam/a/f3b/4e5c700e-50bb-4b8c-9673-9e4f9f2bef3b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700"
+      "url": "https://www.ticketmaster.com/oasis-live-27-las-vegas-nevada-08-20-2027/event/170065119F2C9700",
+      "status": "onsale",
+      "localTime": "19:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3333 Al Davis Way",
+      "venuePostalCode": "89118",
+      "venueUrl": "https://www.ticketmaster.com/allegiant-stadium-tickets-las-vegas/venue/189482",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/170065119F2C9700/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 20 tickets per person and per credit card on this event. Raiders PSL Member Presale has a ticket limit of 4",
+      "saleStart": "",
+      "saleEnd": "",
+      "eventImage": "",
+      "eventNotice": "The tour has chosen to use Ticketmaster's Face Value Exchange. If you need to resell your ticket, they recommend that you do so on Ticketmaster for the price you paid. Per the tour's request, ticket transfer and resale will be available by December 31st, 2026. Please note, a valid bank account or debit card within the country of your event is required to sell on the Face Value Exchange.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Oasis",
+        "Richard Ashcroft"
+      ]
     },
     {
       "id": "1A9Zk4EGkdnwojT",
@@ -1812,7 +3760,25 @@
       "year": "2027",
       "time": "9:00 PM",
       "image": "https://s1.ticketm.net/dam/a/77d/3b9bc911-e514-494a-883b-24f1ae95977d_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/pnk-live-at-sphere-las-vegas-nevada-09-29-2027/event/17006567EAC9173F"
+      "url": "https://www.ticketmaster.com/pnk-live-at-sphere-las-vegas-nevada-09-29-2027/event/17006567EAC9173F",
+      "status": "onsale",
+      "localTime": "21:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/17006567EAC9173F/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "This event has an overall ticket limit of 8.",
+      "saleStart": "2026-11-20T18:00:00Z",
+      "saleEnd": "2027-09-30T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Pricing is all-in and includes fees (before taxes if applicable). This event may include immersive elements such as seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, and atmospheric simulations. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration these elements, including if they have a history of discomfort or physical symptoms when experiencing them. Visit the Sphere FAQs on thespherevegas.com closer to your event date for the newest event information.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "P!NK"
+      ]
     },
     {
       "id": "1A9Zk3dGkdpXRsO",
@@ -1828,7 +3794,25 @@
       "year": "2026",
       "time": "8:30 PM",
       "image": "https://s1.ticketm.net/dam/a/531/e32ef1da-b869-442c-9357-428baa6f0531_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/eagles-live-at-sphere-las-vegas-nevada-12-11-2026/event/17006483D6FAFC60"
+      "url": "https://www.ticketmaster.com/eagles-live-at-sphere-las-vegas-nevada-12-11-2026/event/17006483D6FAFC60",
+      "status": "onsale",
+      "localTime": "20:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/17006483D6FAFC60/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "This event has an overall ticket limit of 8.",
+      "saleStart": "2026-07-17T17:00:00Z",
+      "saleEnd": "2026-12-12T06:30:00Z",
+      "eventImage": "",
+      "eventNotice": "PLEASE NOTE: Pricing is all-in and includes fees (before taxes if applicable). This event may include immersive elements such as seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, and atmospheric simulations. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration these elements, including if they have a history of discomfort or physical symptoms when experiencing them. Visit the Sphere FAQs on thespherevegas.com closer to your event date for the newest event information.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Eagles"
+      ]
     },
     {
       "id": "1avjZ_9oMoPZd8Fe",
@@ -1844,7 +3828,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/e91/b548f1f2-bcac-4f28-b165-1d06fdc8be91_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-las-vegas-nevada-10-09-2027/event/1700657477465F71"
+      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-las-vegas-nevada-10-09-2027/event/1700657477465F71",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3333 Al Davis Way",
+      "venuePostalCode": "89118",
+      "venueUrl": "https://www.ticketmaster.com/allegiant-stadium-tickets-las-vegas/venue/189482",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/1700657477465F71/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "Please note: There is a ticket limit of 4 tickets per person and per credit card on this event.",
+      "saleStart": "2026-12-04T18:00:00Z",
+      "saleEnd": "2027-10-10T06:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "U2",
+        "The War On Drugs"
+      ]
     },
     {
       "id": "1A9Zko-GkePzXFF",
@@ -1860,7 +3863,25 @@
       "year": "2027",
       "time": "8:30 PM",
       "image": "https://s1.ticketm.net/dam/a/6bf/4d98a9bf-2443-4152-8137-143cfa25a6bf_1853051_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208"
+      "url": "https://www.ticketmaster.com/metallica-life-burns-faster-las-vegas-nevada-03-13-2027/event/17006461A5E3E208",
+      "status": "onsale",
+      "localTime": "20:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/17006461A5E3E208/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "This event has an overall ticket limit of 4.",
+      "saleStart": "2026-03-06T23:00:00Z",
+      "saleEnd": "2027-03-14T06:30:00Z",
+      "eventImage": "",
+      "eventNotice": "PLEASE NOTE: Pricing is all-in and includes fees (before taxes if applicable). This event may include immersive elements such as seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, and atmospheric simulations. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration these elements, including if they have a history of discomfort or physical symptoms when experiencing them. Visit the Sphere FAQs on thespherevegas.com closer to your event date for the newest event information.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Metallica"
+      ]
     },
     {
       "id": "1AvjZ_aGkws6GFV",
@@ -1876,7 +3897,30 @@
       "year": "2026",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/975/02e31abe-ffb0-4ccc-9185-ae6fcc229975_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/luke-bryan-jason-aldean-double-down-las-vegas-nevada-12-11-2026/event/1700649CB11CC234"
+      "url": "https://www.ticketmaster.com/luke-bryan-jason-aldean-double-down-las-vegas-nevada-12-11-2026/event/1700649CB11CC234",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3333 Al Davis Way",
+      "venuePostalCode": "89118",
+      "venueUrl": "https://www.ticketmaster.com/allegiant-stadium-tickets-las-vegas/venue/189482",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/1700649CB11CC234/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-05-08T17:00:00Z",
+      "saleEnd": "2026-12-12T11:59:00Z",
+      "eventImage": "",
+      "eventNotice": "Doors open at 5:00PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Luke Bryan",
+        "Jason Aldean",
+        "Jon Pardi",
+        "Chase Matthew",
+        "DJ Rock",
+        "Dee Jay Silver"
+      ]
     },
     {
       "id": "17AYv0G62TQWIR3",
@@ -1892,7 +3936,25 @@
       "year": "2026",
       "time": "8:00 PM",
       "image": "https://s1.ticketm.net/dam/a/63c/cbf1f8fb-6505-41e5-9f61-11a6642e963c_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/backstreet-boys-into-the-millennium-las-vegas-nevada-12-26-2026/event/170064FFDAF68BD2"
+      "url": "https://www.ticketmaster.com/backstreet-boys-into-the-millennium-las-vegas-nevada-12-26-2026/event/170064FFDAF68BD2",
+      "status": "onsale",
+      "localTime": "20:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/170064FFDAF68BD2/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "This event has an overall ticket limit of 8.",
+      "saleStart": "2026-08-21T17:00:00Z",
+      "saleEnd": "2026-12-27T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "PLEASE NOTE: Pricing is all-in and includes fees (before taxes if applicable). This event may include immersive elements such as seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, and atmospheric simulations. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration these elements, including if they have a history of discomfort or physical symptoms when experiencing them. Visit the Sphere FAQs on thespherevegas.com closer to your event date for the newest event information.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Backstreet Boys"
+      ]
     },
     {
       "id": "1Ad0ZbzGkSoGukX",
@@ -1908,7 +3970,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/a54/c2ce6c63-a1c5-4997-ba4c-26dd63ebfa54_1409301_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/eiffel-tower-viewing-deck-las-vegas-nevada-12-10-2026/event/3900638CD130D1BE"
+      "url": "https://www.ticketmaster.com/eiffel-tower-viewing-deck-las-vegas-nevada-12-10-2026/event/3900638CD130D1BE",
+      "status": "onsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3655 Las Vegas Blvd South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/eiffel-tower-viewing-deck-at-paris-tickets-las-vegas/venue/467860",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/3900638CD130D1BE/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 30 ticket limit for this event.",
+      "saleStart": "2025-12-17T18:00:00Z",
+      "saleEnd": "2026-12-11T07:59:00Z",
+      "eventImage": "",
+      "eventNotice": "The Eiffel Tower is open Daily, 12pm-12am. Experience the breathtaking view from the single most romantic spot in all of Las Vegas. A signature of the Las Vegas skyline and one of the best things to do in Las Vegas, the Eiffel Tower Ride at Paris Las Vegas is a replica of one of Europe's most famous landmarks. This Las Vegas attraction is located in the heart of the Las Vegas Strip, 46 stories above the city. On your journey to the observation deck of the Eiffel Tower Ride, our knowledgeable Ambassadors will point out unforgettable Las Vegas landmarks. Once on the observation deck, you will encounter a breathtaking 360 degree view of the Las Vegas Valley.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Eiffel Tower Viewing Deck"
+      ]
     },
     {
       "id": "1Ad0ZbUGkBzIjHF",
@@ -1924,7 +4004,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/0bc/7f3168e1-1472-4a08-bf16-88c5e54930bc_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/high-roller-wheel-at-the-linq-las-vegas-nevada-12-10-2026/event/3900636EB8A1CF08"
+      "url": "https://www.ticketmaster.com/high-roller-wheel-at-the-linq-las-vegas-nevada-12-10-2026/event/3900636EB8A1CF08",
+      "status": "onsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3545 Las Vegas Blvd S",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/high-roller-wheel-at-the-linq-tickets-las-vegas/venue/467912",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/3900636EB8A1CF08/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 30 ticket limit for this event.",
+      "saleStart": "2025-11-19T18:00:00Z",
+      "saleEnd": "2026-12-11T07:59:00Z",
+      "eventImage": "",
+      "eventNotice": "Admission ticket good for ONE ride NON-TRANSFERABLE / NONREFUNDABLE / VOID IF ALTERED/NOT FOR RESALE OR EXCHANGE. Tickets may be valid for one time use only, and valid up to 3 days for redemption. Attraction may close due to refurbishing, capacity, weather or special events. Caesars LINQ, LLC (Owner) reserves the right to change operating hours and/or other specifics of the ride or to discontinue service without notice and without liability to Owner or its affiliates. Not valid for separately ticketed special events. You are required to comply with all safety rules and are cautioned to heed all warnings. HOURS OF OPERATION: Open 7 Days a Week, Monday-Thursday 12pm - 12am, Friday-Sunday 12pm - 2am. Ride like a VIP! Cabin and wheel buyouts for Private Parties and Corporate Events are available. For more information, email highrollersales@caesars.com. The venue reserves the right to implement security procedures designed to protect the experience for our customers.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "High Roller Wheel at The LINQ"
+      ]
     },
     {
       "id": "1Ad0ZbgGkS5x1bP",
@@ -1940,7 +4038,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/f9c/5d6e7c2d-580a-4138-96a2-fa68fbd5ff9c_1100211_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/real-bodies-las-vegas-nevada-12-10-2026/event/3900635CCB88A625"
+      "url": "https://www.ticketmaster.com/real-bodies-las-vegas-nevada-12-10-2026/event/3900635CCB88A625",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3645 Las Vegas Blvd. South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/horseshoe-las-vegas-tickets-las-vegas/venue/467864",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 30 ticket limit for this event.",
+      "saleStart": "2025-10-30T17:00:00Z",
+      "saleEnd": "2026-12-11T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "REAL BODIES HOURS OF OPERATION: Open 7 days a week -- Friday-Monday: 11:00 AM -- 7:30 PM (Last guest in at 6:30pm) Tuesday-Thursday: 11:00 AM -- 6:30 PM (Last guest in at 5:30pm) (Self-guided tour takes 30-45 min). The venue reserves the right to implement security procedures designed to protect the experience for all of our customers.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Real Bodies"
+      ]
     },
     {
       "id": "16yZkuEP3ZA85akA",
@@ -1956,7 +4072,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/86c/ab7879ce-0844-4541-8025-73a56de2e86c_1351591_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/fly-linq-zipline-at-the-linq-las-vegas-nevada-12-10-2026/event/39006367952FA854"
+      "url": "https://www.ticketmaster.com/fly-linq-zipline-at-the-linq-las-vegas-nevada-12-10-2026/event/39006367952FA854",
+      "status": "onsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3545 S Las Vegas Blvd",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/fly-linq-zipline-at-the-linq-tickets-las-vegas/venue/467927",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/39006367952FA854/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 30 ticket limit for this event.",
+      "saleStart": "2025-11-12T18:00:00Z",
+      "saleEnd": "2026-12-11T07:59:00Z",
+      "eventImage": "",
+      "eventNotice": "HOURS: Monday - Thursday 12pm to 7:30pm, Friday - Sunday 12pm to 11pm. Admission ticket good for ONE ride. NON TRANSFERABLE / NONREFUNDABLE / VOID IF ALTERED/NOT FOR RESALE OR EXCHANGE. Attraction may close due to refurbishing, capacity, weather or special events. Caesars LINQ, LLC (Owner) reserves the right to change operating hours and/or other specifics of the ride or to discontinue service without notice and without liability to Owner or its affiliates. Not valid for separately ticketed special events. You are required to comply with all safety rules and are cautioned to heed all warnings. The venue reserves the right to implement security procedures designed to protect the experience for our customers.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Fly LINQ Zipline at THE LINQ"
+      ]
     },
     {
       "id": "G5ezZbUpH2AOG",
@@ -1972,7 +4106,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/bbe/08852ff1-4c56-49f5-bc56-bf8f72db9bbe_1404371_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/the-big-apple-coaster-at-nyny-las-vegas-nevada-12-10-2026/event/2E006365BC3C580C"
+      "url": "https://www.ticketmaster.com/the-big-apple-coaster-at-nyny-las-vegas-nevada-12-10-2026/event/2E006365BC3C580C",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3790 S Las Vegas Blvd",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/nyny-ga-tickets-las-vegas/venue/376959",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2025-11-14T18:00:00Z",
+      "saleEnd": "2026-12-11T03:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Heart-stopping action and excitement Get your thrills going over 67mph on the world's first coaster to feature a 180-degree \"heartline\" twist and dive maneuver and 203ft drop, providing more than 1.4 million riders with heart-stopping action and excitement each year. Hours: 11:00AM - 12:00AM, last ride 11:30PM",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Big Apple Coaster at NYNY"
+      ]
     },
     {
       "id": "G5ezZ_CBx9--L",
@@ -1988,7 +4140,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/635/ea18e84c-17de-4ad1-b3e3-f921297a2635_1471191_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/ultimate-4d-experience-las-vegas-nevada-12-10-2026/event/2E0064EEA25E185F"
+      "url": "https://www.ticketmaster.com/ultimate-4d-experience-las-vegas-nevada-12-10-2026/event/2E0064EEA25E185F",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3850 Las Vegas Blvd South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/excalibur-hotel-and-casino-tickets-las-vegas/venue/376853",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 8 ticket limit for this event.",
+      "saleStart": "2026-07-17T17:00:00Z",
+      "saleEnd": "2026-12-11T06:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Become a part of the story as high definition 3-D projection and thrilling special effects place you right in the middle of the action! Join the high adventure at The Ultimate 4-D Experience, located in the Fun Dungeon at Excalibur Hotel and Casino. Hours of Operation: Monday - Thursday: 10am - 10pm Friday - Sunday: 10am - 11pm Ticket is valid for all three movies. Movie selections may change at any time.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Ultimate 4D Experience"
+      ]
     },
     {
       "id": "G5ezZbSxwaIw9",
@@ -2004,7 +4174,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/89f/41860056-0ca8-47cf-ab01-de0da9a6a89f_353991_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/titanic-the-artifact-exhibition-las-vegas-nevada-12-10-2026/event/2E006338B2268C97"
+      "url": "https://www.ticketmaster.com/titanic-the-artifact-exhibition-las-vegas-nevada-12-10-2026/event/2E006338B2268C97",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 Las Vegas Boulevard South",
+      "venuePostalCode": "89119",
+      "venueUrl": "https://www.ticketmaster.com/titanic-the-artifact-exhibition-at-luxor-tickets-las-vegas/venue/376861",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 12 ticket limit for this event.",
+      "saleStart": "2025-10-01T17:00:00Z",
+      "saleEnd": "2026-12-11T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "THE FOLLOWING ARE PROHIBITED INSIDE THE GALLERIES: Food or beverages Pets - Guide dogs and other service animals only Photography - cameras, video camera phones Large packages, shopping bags, or backpacks Cellular phones must be turned off in the Exhibition Smoking is not permitted in any area of the Exhibition Center",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Titanic - the Artifact Exhibition"
+      ]
     },
     {
       "id": "G5ezZbSrByIqs",
@@ -2020,7 +4208,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/570/cb95c4c0-4591-4d00-bf49-9b2a64ff9570_354001_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/bodies-the-exhibition-las-vegas-nevada-12-10-2026/event/2E006337BAE68771"
+      "url": "https://www.ticketmaster.com/bodies-the-exhibition-las-vegas-nevada-12-10-2026/event/2E006337BAE68771",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 Las Vegas Boulevard South",
+      "venuePostalCode": "89119",
+      "venueUrl": "https://www.ticketmaster.com/bodies-the-exhibition-at-luxor-hotel-tickets-las-vegas/venue/376860",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 12 ticket limit for this event.",
+      "saleStart": "2025-10-01T17:00:00Z",
+      "saleEnd": "2026-12-11T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "THE FOLLOWING ARE PROHIBITED INSIDE THE GALLERIES: Food or beverages Pets - Guide dogs and other service animals only Photography - cameras, video camera phones Large packages, shopping bags, or backpacks Cellular phones must be turned off in the Exhibition Smoking is not permitted in any area of the Exhibition Center",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Bodies, the Exhibition"
+      ]
     },
     {
       "id": "G5ezZbSDgVa2j",
@@ -2036,7 +4242,25 @@
       "year": "2026",
       "time": "Time TBA",
       "image": "https://s1.ticketm.net/dam/a/fe6/f9498132-1719-4784-afe3-8c2ffb412fe6_1795071_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/discovering-king-tuts-tomb-las-vegas-nevada-12-10-2026/event/2E00633EF5D093DC"
+      "url": "https://www.ticketmaster.com/discovering-king-tuts-tomb-las-vegas-nevada-12-10-2026/event/2E00633EF5D093DC",
+      "status": "offsale",
+      "localTime": "",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 Las Vegas Boulevard South",
+      "venuePostalCode": "89119",
+      "venueUrl": "https://www.ticketmaster.com/king-tut-the-exhibition-at-luxor-tickets-las-vegas/venue/376966",
+      "seatMapUrl": "",
+      "ticketLimit": "There is an overall 50 ticket limit for this event.",
+      "saleStart": "2025-10-09T17:00:00Z",
+      "saleEnd": "2026-12-11T03:00:00Z",
+      "eventImage": "",
+      "eventNotice": "The Exhibition is open daily from: 10:00AM - 8:00PM | Last Arrival 7:00PM No Food or beverages No Large backpacks, shopping bags, or packages Pets - Guide dogs and other service animals only. No flash photography. Cellular phones must be turned off in the Exhibition. Smoking is not permitted in any area of the Exhibition Center. All minors must be accompanied by an adult",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Discovering King Tut's Tomb"
+      ]
     },
     {
       "id": "16vjZ_d7KG7cRAs",
@@ -2052,7 +4276,25 @@
       "year": "2026",
       "time": "11:00 AM",
       "image": "https://s1.ticketm.net/dam/a/411/3f944dde-1402-4026-9e41-80c1b5d25411_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/the-wizard-of-oz-at-sphere-las-vegas-nevada-12-11-2026/event/1700643113B6F171"
+      "url": "https://www.ticketmaster.com/the-wizard-of-oz-at-sphere-las-vegas-nevada-12-11-2026/event/1700643113B6F171",
+      "status": "onsale",
+      "localTime": "11:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/1700643113B6F171/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is a limit of 8 tickets per transaction and per purchaser for each film experience, as well as a total limit of 25 tickets per purchaser in any calendar year.",
+      "saleStart": "2026-01-23T18:00:00Z",
+      "saleEnd": "2026-12-11T19:00:00Z",
+      "eventImage": "",
+      "eventNotice": "This film experience begins at the time listed on your ticket. There is no late seating permitted for this event. Doors open 45 minutes before the time listed on your ticket. This event is an immersive experience with various elements, that may include seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, falling and flying objects, projectiles, pyrotechnics and atmospheric simulations such as fog, scent, mist and wind. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration if they have a history of discomfort or physical symptoms when experiencing these elements. If you have any concerns and/or are pregnant, you should consult with your physician prior to attending an immersive experience. Event content, dates, times, prices, and availability subject to change. Tickets are non-refundable. There is a 25 ticket limit per purchase per calendar year. All guests require a ticket.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Wizard of Oz at Sphere"
+      ]
     },
     {
       "id": "16vjZbUffG7HjYw",
@@ -2068,7 +4310,25 @@
       "year": "2026",
       "time": "1:45 PM",
       "image": "https://s1.ticketm.net/dam/a/411/3f944dde-1402-4026-9e41-80c1b5d25411_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/the-wizard-of-oz-at-sphere-las-vegas-nevada-12-11-2026/event/1700636514F1CC32"
+      "url": "https://www.ticketmaster.com/the-wizard-of-oz-at-sphere-las-vegas-nevada-12-11-2026/event/1700636514F1CC32",
+      "status": "onsale",
+      "localTime": "13:45:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "255 Sands Avenue",
+      "venuePostalCode": "89169",
+      "venueUrl": "https://www.ticketmaster.com/sphere-tickets-las-vegas/venue/189524",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/1700636514F1CC32/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is a limit of 8 tickets per transaction and per purchaser for each film experience, as well as a total limit of 25 tickets per purchaser in any calendar year.",
+      "saleStart": "2025-11-11T00:00:00Z",
+      "saleEnd": "2026-12-11T21:45:00Z",
+      "eventImage": "",
+      "eventNotice": "This film experience begins at the time listed on your ticket. There is no late seating permitted for this event. Doors open 45 minutes before the time listed on your ticket. This event is an immersive experience with various elements, that may include seat haptics, movement sensations, flashing lights, intense lighting, visual effects, loud noises, falling and flying objects, projectiles, pyrotechnics and atmospheric simulations such as fog, scent, mist and wind. Such elements may aggravate certain medical or physical conditions, and guests should take into consideration if they have a history of discomfort or physical symptoms when experiencing these elements. If you have any concerns and/or are pregnant, you should consult with your physician prior to attending an immersive experience. Event content, dates, times, prices, and availability subject to change. Tickets are non-refundable. There is a 25 ticket limit per purchase per calendar year. All guests require a ticket.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "The Wizard of Oz at Sphere"
+      ]
     },
     {
       "id": "17AYv0G651ihPIb",
@@ -2084,7 +4344,25 @@
       "year": "2026",
       "time": "2:30 PM",
       "image": "https://s1.ticketm.net/dam/a/afd/50ac4d13-8646-40ff-87ce-34b6792ddafd_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/popovich-comedy-pet-theater-las-vegas-nevada-12-11-2026/event/170064B2AC6E5A18"
+      "url": "https://www.ticketmaster.com/popovich-comedy-pet-theater-las-vegas-nevada-12-11-2026/event/170064B2AC6E5A18",
+      "status": "onsale",
+      "localTime": "14:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3663 Las Vegas Blvd South Suite 360A",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/v-theater-at-planet-hollywood-inside-tickets-las-vegas/venue/189381",
+      "seatMapUrl": "",
+      "ticketLimit": "",
+      "saleStart": "2026-05-19T19:00:00Z",
+      "saleEnd": "2026-12-11T21:30:00Z",
+      "eventImage": "",
+      "eventNotice": "The most beloved family show in the world featuring more than 30 house cats, dogs, parrots even a miniature horse! All performing pets were rescued from animal shelters and now enjoy life in the limelight with co-star, Gregory Popovich.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Popovich Comedy Pet Theater"
+      ]
     },
     {
       "id": "1kC8v0uyGAGA5an",
@@ -2100,7 +4378,26 @@
       "year": "2026",
       "time": "4:00 PM",
       "image": "https://s1.ticketm.net/dam/a/d64/1b7cf93b-eb68-4d4d-9ca2-0b0fbc7f1d64_601401_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/paranormal-mind-reading-magic-las-vegas-nevada-12-11-2026/event/390064379C14B26A"
+      "url": "https://www.ticketmaster.com/paranormal-mind-reading-magic-las-vegas-nevada-12-11-2026/event/390064379C14B26A",
+      "status": "onsale",
+      "localTime": "16:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3645 Las Vegas Blvd. South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/laugh-factory-at-horseshoe-las-vegas-tickets-las-vegas/venue/467871",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/390064379C14B26A/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 20 ticket limit for this event.",
+      "saleStart": "2026-01-28T18:00:00Z",
+      "saleEnd": "2026-12-12T00:00:00Z",
+      "eventImage": "",
+      "eventNotice": "This is a general admission venue. Seating within each section is assigned upon arrival. GROUPS Orders of 20 or more should be referred to the Group Sales department at EntGroupSales@Caesars.com The venue reserves the right to implement security procedures designed to protect the experience for our customers.",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Frederic Da Silva",
+        "Paranormal"
+      ]
     },
     {
       "id": "Z7r9jZ1AAv48-",
@@ -2116,7 +4413,25 @@
       "year": "2026",
       "time": "4:00 PM",
       "image": "https://s1.ticketm.net/dam/a/34c/d46ef3ba-5a35-47c8-b851-1766175e934c_757601_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAv48-"
+      "url": "https://www.ticketmaster.com/event/Z7r9jZ1AAv48-",
+      "status": "onsale",
+      "localTime": "16:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "300 W Sahara Ave",
+      "venuePostalCode": "89102",
+      "venueUrl": "",
+      "seatMapUrl": "",
+      "ticketLimit": "",
+      "saleStart": "1900-01-01T18:00:00Z",
+      "saleEnd": "2026-12-12T00:00:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": null,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Adam London"
+      ]
     },
     {
       "id": "17C8v0G613Kyg5H",
@@ -2132,7 +4447,25 @@
       "year": "2026",
       "time": "4:30 PM",
       "image": "https://s1.ticketm.net/dam/a/2ea/a021bf8a-9aca-4c9f-9393-f9d000b0a2ea_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/farrell-dillon-at-the-magicians-room-las-vegas-nevada-12-11-2026/event/390064A493E752FC"
+      "url": "https://www.ticketmaster.com/farrell-dillon-at-the-magicians-room-las-vegas-nevada-12-11-2026/event/390064A493E752FC",
+      "status": "onsale",
+      "localTime": "16:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3535 Las Vegas Blvd South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/the-magicians-room-tickets-las-vegas/venue/467990",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/390064A493E752FC/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "",
+      "saleStart": "2026-05-04T20:00:00Z",
+      "saleEnd": "2026-12-12T01:30:00Z",
+      "eventImage": "",
+      "eventNotice": "Age restrictions may apply. Bags are subject to search upon entry to the showroom. Please be aware RSVD seats are subject to change if you arrive 15 minutes after the show begins. The venue reserves the right to implement security procedures designed to protect the experience for all of our customers. Groups over 20 should be referred to info@themagiciansroom.com",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Farrell Dillon Comedy Magician"
+      ]
     },
     {
       "id": "G5ezZbw2xP9Ei",
@@ -2148,7 +4481,26 @@
       "year": "2026",
       "time": "5:00 PM",
       "image": "https://s1.ticketm.net/dam/a/ec1/ef3ab74c-b260-4753-9edd-e9c7b90dfec1_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/blue-man-group-las-vegas-las-vegas-nevada-12-11-2026/event/2E006323E29579EC"
+      "url": "https://www.ticketmaster.com/blue-man-group-las-vegas-las-vegas-nevada-12-11-2026/event/2E006323E29579EC",
+      "status": "onsale",
+      "localTime": "17:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3900 S Las Vegas Blvd",
+      "venuePostalCode": "89119",
+      "venueUrl": "https://www.ticketmaster.com/blue-man-theater-at-luxor-tickets-las-vegas/venue/376921",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/2E006323E29579EC/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 9 ticket limit for this event.",
+      "saleStart": "2025-09-22T17:00:00Z",
+      "saleEnd": "2026-12-12T01:00:00Z",
+      "eventImage": "",
+      "eventNotice": "Late arrivals will be subject to a seating hold. It is advised that you arrive early. Late patrons are seated at the discretion of House Management at a time when seating will not interrupt the show. Blue Man Group is dedicated to fostering a safe and secure environment for our guests. All guests and their bags are subject to security screenings and/or searches upon arrival at the theater. Weapons of any kind, regardless of permit, are not allowed in the theater. This show is recommended for children three years of age and older. Children under the age of four do not require a paid ticket if they are sitting on a parent's lap.",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Blue Man Group Las Vegas",
+        "Blue Man Group"
+      ]
     },
     {
       "id": "G5ezZbRBq2ffs",
@@ -2164,7 +4516,25 @@
       "year": "2026",
       "time": "5:30 PM",
       "image": "https://s1.ticketm.net/dam/a/464/d43221ad-87f6-4d0b-b908-35c32bdac464_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/jabbawockeez-las-vegas-nevada-12-11-2026/event/2E0062FE9D3D4531"
+      "url": "https://www.ticketmaster.com/jabbawockeez-las-vegas-nevada-12-11-2026/event/2E0062FE9D3D4531",
+      "status": "onsale",
+      "localTime": "17:30:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "3799 Las Vegas Blvd South",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/jabbawockeez-theater-at-mgm-grand-hotel-tickets-las-vegas/venue/376924",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/2E0062FE9D3D4531/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 12 ticket limit for this event.",
+      "saleStart": "2025-08-12T17:00:00Z",
+      "saleEnd": "2026-12-12T01:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "Jabbawockeez"
+      ]
     },
     {
       "id": "1kC8v00aGAuRwXZ",
@@ -2180,7 +4550,25 @@
       "year": "2026",
       "time": "6:00 PM",
       "image": "https://s1.ticketm.net/dam/a/b4b/d3bc079f-0987-4284-903f-9cb4be061b4b_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/battlebots-destructathon-las-vegas-nevada-12-11-2026/event/390064909DBF2F80"
+      "url": "https://www.ticketmaster.com/battlebots-destructathon-las-vegas-nevada-12-11-2026/event/390064909DBF2F80",
+      "status": "onsale",
+      "localTime": "18:00:00",
+      "timezone": "America/Los_Angeles",
+      "venueAddress": "4165 Koval Ln",
+      "venuePostalCode": "89109",
+      "venueUrl": "https://www.ticketmaster.com/battlebots-arena-behind-horseshoe-las-vegas-tickets-las-vegas/venue/467944",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/390064909DBF2F80/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall 10 ticket limit for this event.",
+      "saleStart": "2026-04-21T16:00:00Z",
+      "saleEnd": "2026-12-12T02:00:00Z",
+      "eventImage": "",
+      "eventNotice": "The venue reserves the right to implement security procedures designed to protect the experience for all of our customers. PLATINUM CLUB Fantastic Ringside View, FREE post show Backstage Tour, hostess & table service, complimentary snacks, BattleBots Platinum credential & lanyard, early entry, discounts on merch w/dedicated lanes (Note: Single tickets may be seated with other parties). VIP Front half of Sections B, C, G, H Outstanding View of the robot action, BattleBots VIP credential & lanyard, early entry, discounts on merch with dedicated lanes Center Sections CENTER VIEW Rear half of Sections B, C, G, H Great View of the robot action Center Sections SIDE VIEW Sections A & F & Central/Middle seats in Sections D & I Good View of the robot action Side Sections OBSTRUCTED VIEW Side seats in Sections D & I Extreme Side Sections The View from these seats may be Obstructed",
+      "safeTix": false,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "BattleBots Destruct-A-Thon"
+      ]
     },
     {
       "id": "k7vGF_9LrNhEN",
@@ -2196,7 +4584,26 @@
       "year": "2027",
       "time": "7:30 PM",
       "image": "https://s1.ticketm.net/dam/a/e91/b548f1f2-bcac-4f28-b165-1d06fdc8be91_RETINA_LANDSCAPE_16_9.jpg",
-      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-east-rutherford-new-jersey-08-28-2027/event/00006577DE8DB9E3"
+      "url": "https://www.ticketmaster.com/u2-the-greatest-show-on-earth-east-rutherford-new-jersey-08-28-2027/event/00006577DE8DB9E3",
+      "status": "onsale",
+      "localTime": "19:30:00",
+      "timezone": "America/New_York",
+      "venueAddress": "One MetLife Stadium Drive",
+      "venuePostalCode": "07073",
+      "venueUrl": "https://www.ticketmaster.com/metlife-stadium-tickets-east-rutherford/venue/1233",
+      "seatMapUrl": "https://mapsapi.tmol.io/maps/geometry/3/event/00006577DE8DB9E3/staticImage?type=png&systemId=HOST",
+      "ticketLimit": "There is an overall (4) four ticket limit for this event.",
+      "saleStart": "2026-12-04T15:00:00Z",
+      "saleEnd": "2027-08-29T01:30:00Z",
+      "eventImage": "",
+      "eventNotice": "",
+      "safeTix": true,
+      "allInclusivePricing": true,
+      "priceRanges": [],
+      "lineup": [
+        "U2",
+        "Stephen Wilson Jr."
+      ]
     }
   ]
 }

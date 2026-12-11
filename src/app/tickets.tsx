@@ -4,7 +4,6 @@ import {
   ChevronRight,
   LoaderCircle,
   Armchair,
-  Ban,
 } from "lucide-react";
 import { art, catalog } from "./events";
 import "./tickets.css";
@@ -295,7 +294,25 @@ export function MyTickets({
             <button aria-label="Back to Upcoming" onClick={back}>
               <ChevronLeft size={27} />
             </button>
-            <h1>Seat Preview</h1>
+            <div className="pager">
+              <button
+                disabled={index === 0}
+                aria-label="Previous ticket"
+                onClick={() => move(index - 1)}
+              >
+                <ChevronLeft />
+              </button>
+              <h1 aria-live="polite" aria-atomic="true">
+                Seat {index + 1} of {seats.length}
+              </h1>
+              <button
+                disabled={index === seats.length - 1}
+                aria-label="Next ticket"
+                onClick={() => move(index + 1)}
+              >
+                <ChevronRight />
+              </button>
+            </div>
           </header>
           <div className="scroll passBody">
             <div
@@ -305,28 +322,6 @@ export function MyTickets({
               style={art(show)}
             />
             <div className="passInfo">
-              <div className="sampleRow">
-                <span className="sample">SEAT PREVIEW</span>
-                <div className="pager">
-                  <button
-                    disabled={index === 0}
-                    aria-label="Previous ticket"
-                    onClick={() => move(index - 1)}
-                  >
-                    <ChevronLeft />
-                  </button>
-                  <b aria-live="polite">
-                    Seat {index + 1} of {seats.length}
-                  </b>
-                  <button
-                    disabled={index === seats.length - 1}
-                    aria-label="Next ticket"
-                    onClick={() => move(index + 1)}
-                  >
-                    <ChevronRight />
-                  </button>
-                </div>
-              </div>
               <div>
                 <h2>JOHN SUMMIT: CTRL ESCAPE TOUR</h2>
                 <p>
@@ -347,15 +342,14 @@ export function MyTickets({
               <div className="seatSummary">
                 <div>
                   <span>
-                    {listedPrice(seat) ? "Standard Adult" : "Seat preview"}
+                    {listedPrice(seat) ? "Standard Adult" : "Selected seat"}
                   </span>
                   <b>{listedPrice(seat) || "Price unknown"}</b>
                 </div>
-                <div className="entryWarning">
-                  <Ban size={18} />
-                  Preview only · No admission
+                <div className="demoGraphic">
+                  <strong>DEMO</strong>
+                  <small>Cannot be scanned for entry</small>
                 </div>
-                <p>No ticket has been issued.</p>
               </div>
             </div>
           </div>

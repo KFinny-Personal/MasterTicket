@@ -1,4 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 import {
   Check,
   ChevronDown,
@@ -17,22 +22,178 @@ const sections = data as unknown as Record<string, Point[]>;
 const id = (s: Seat) => [s.Section, s.Row, s.Seat].join("-");
 const money = (count: number) => "$" + ((count * 13724) / 100).toFixed(2);
 
+type Position = { x: number; y: number };
+const limitZoom = (value: number) => Math.min(4, Math.max(1, value));
+
+/** Scroll coordinates stay in CSS pixels. Pinching preserves the point under the fingers. */
+function useChartNavigation() {
+  const view = useRef<HTMLDivElement>(null);
+  const surface = useRef<SVGSVGElement>(null);
+  const pointers = useRef(new Map<number, Position>());
+  const start = useRef({
+    x: 0,
+    y: 0,
+    distance: 0,
+    left: 0,
+    top: 0,
+    magnification: 1,
+  });
+  const moved = useRef(false);
+  const frame = useRef(0);
+  const current = useRef(1);
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+
+  function render(level: number, left: number, top: number) {
+    const el = view.current,
+      svg = surface.current;
+    if (!el || !svg) return;
+    if (level !== current.current) {
+      // Avoid reconciling hundreds of SVG nodes on each pointer event.
+      svg.style.width = level * 100 + "%";
+      svg.classList.toggle("numbered", level >= 1.65);
+      current.current = level;
+    }
+    el.scrollTo(left, top);
+  }
+  function goTo(level: number, left: number, top: number, animate = true) {
+    const el = view.current;
+    if (!el) return;
+    cancelAnimationFrame(frame.current);
+    const before = current.current,
+      x = el.scrollLeft,
+      y = el.scrollTop;
+    setZoom(level);
+    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      render(level, left, top);
+      return;
+    }
+    const begin = performance.now();
+    const tick = (now: number) => {
+      const t = Math.max(0, Math.min(1, (now - begin) / 220)),
+        k = 1 - Math.pow(1 - t, 3);
+      render(
+        before + (level - before) * k,
+        x + (left - x) * k,
+        y + (top - y) * k,
+      );
+      if (t < 1) frame.current = requestAnimationFrame(tick);
+    };
+    frame.current = requestAnimationFrame(tick);
+  }
+  function step(by: number) {
+    const el = view.current;
+    if (!el) return;
+    const next = limitZoom(zoom + by),
+      ratio = next / current.current;
+    const anchor = el.scrollTop < 10 ? el.clientWidth : el.clientWidth / 2;
+    const top =
+      el.scrollTop < 10
+        ? 0
+        : (el.scrollTop + el.clientHeight / 2) * ratio - el.clientHeight / 2;
+    goTo(next, (el.scrollLeft + anchor) * ratio - anchor, top);
+  }
+  function midpoint() {
+    const [a, b] = Array.from(pointers.current.values());
+    return b
+      ? {
+          x: (a.x + b.x) / 2,
+          y: (a.y + b.y) / 2,
+          distance: Math.hypot(a.x - b.x, a.y - b.y),
+        }
+      : { ...a, distance: 0 };
+  }
+  function rebase() {
+    const el = view.current!;
+    start.current = {
+      ...midpoint(),
+      left: el.scrollLeft,
+      top: el.scrollTop,
+      magnification: current.current,
+    };
+  }
+  function point(e: ReactPointerEvent<HTMLDivElement>) {
+    const box = e.currentTarget.getBoundingClientRect();
+    return { x: e.clientX - box.left, y: e.clientY - box.top };
+  }
+  function down(e: ReactPointerEvent<HTMLDivElement>) {
+    if (e.button !== 0 || pointers.current.size >= 2) return;
+    cancelAnimationFrame(frame.current);
+    // Capture on the original target, so a stationary tap still reaches its seat.
+    (e.target as Element).setPointerCapture(e.pointerId);
+    pointers.current.set(e.pointerId, point(e));
+    moved.current = pointers.current.size > 1;
+    rebase();
+  }
+  function move(e: ReactPointerEvent<HTMLDivElement>) {
+    if (!pointers.current.has(e.pointerId)) return;
+    pointers.current.set(e.pointerId, point(e));
+    const a = start.current,
+      b = midpoint();
+    if (!moved.current && Math.hypot(a.x - b.x, a.y - b.y) < 6) return;
+    moved.current = true;
+    const next = limitZoom(
+      a.magnification * (a.distance ? b.distance / a.distance : 1),
+    );
+    const ratio = next / a.magnification;
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() =>
+      render(next, (a.left + a.x) * ratio - b.x, (a.top + a.y) * ratio - b.y),
+    );
+  }
+  function up(e: ReactPointerEvent<HTMLDivElement>) {
+    if (!pointers.current.delete(e.pointerId)) return;
+    if (pointers.current.size) rebase();
+    else requestAnimationFrame(() => setZoom(current.current));
+  }
+  return {
+    view,
+    surface,
+    zoom,
+    goTo,
+    step,
+    handlers: {
+      onPointerDown: down,
+      onPointerMove: move,
+      onPointerUp: up,
+      onPointerCancel: up,
+      onLostPointerCapture: up,
+      onClickCapture: (e: React.MouseEvent<HTMLDivElement>) => {
+        if (moved.current && e.detail !== 0) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+    },
+  };
+}
+
 export function SeatMap({
   seats,
+  initialSection = "107B",
+  initialRow,
+  suggestedFrom,
+  suggestedCount,
   dismiss,
   apply,
 }: {
   seats: Seat[];
+  initialSection?: string;
+  initialRow?: string;
+  suggestedFrom?: number;
+  suggestedCount?: number;
   dismiss: () => void;
   apply: (next: Seat[]) => void;
 }) {
-  const [section, setSection] = useState("107B");
+  const [section, setSection] = useState(
+    Object.hasOwn(sections, initialSection) ? initialSection : "107B",
+  );
   const [draft, setDraft] = useState(seats);
-  const [zoom, setZoom] = useState(1);
+  const { view, surface, zoom, goTo, step, handlers } = useChartNavigation();
   const [tip, setTip] = useState("");
   const [info, setInfo] = useState("");
   const modal = useRef<HTMLDialogElement>(null);
-  const view = useRef<HTMLDivElement>(null);
+  const [focusRow, setFocusRow] = useState(initialRow || "");
 
   useEffect(() => {
     const dialog = modal.current!;
@@ -43,15 +204,54 @@ export function SeatMap({
   const points = sections[section];
   const xs = points.map((p) => p[2]),
     ys = points.map((p) => p[3]);
-  const x0 = Math.min(...xs) - 14,
+  const x0 = Math.min(...xs) - 28,
     y0 = Math.min(...ys) - 18;
   const width = Math.max(180, Math.max(...xs) - x0 + 14);
   const height = Math.max(...ys) - y0 + 18;
+  const rowEdges = new Map<number, Point>();
+  for (const point of points) {
+    if ((rowEdges.get(point[0])?.[2] ?? Infinity) > point[2])
+      rowEdges.set(point[0], point);
+  }
+  const rows = Array.from(rowEdges.values());
+  function jumpTo(row: string, animate = true) {
+    const el = view.current;
+    const positions = points.filter((p) => p[0] === Number(row));
+    if (!positions.length || !el) return;
+    const level = Math.min(4, Math.max(2, width / 170));
+    const px = (el.clientWidth * level) / width;
+    const pos = positions[0];
+    const left = (pos[2] - x0) * px - el.clientWidth * 0.84;
+    const top = (pos[3] - y0) * px - el.clientHeight * 0.42;
+    goTo(level, left, top, animate);
+    setTip(
+      "Row " +
+        row +
+        " · " +
+        positions.filter((p) => p[4] !== "unavailable").length +
+        " marked available in snapshot",
+    );
+  }
+  const firstJump = useRef(jumpTo);
+  useEffect(() => {
+    if (initialRow) firstJump.current(initialRow, false);
+  }, [initialRow]);
   const chosen = new Set(draft.map(id));
   const available = points.filter(
     ([r, s, , , state]) =>
       state !== "unavailable" && !chosen.has([section, r, s].join("-")),
   ).length;
+  const suggested =
+    section === initialSection &&
+    focusRow === initialRow &&
+    suggestedFrom &&
+    suggestedCount
+      ? Array.from({ length: suggestedCount }, (_, i) => ({
+          Section: section,
+          Row: focusRow,
+          Seat: String(suggestedFrom + i),
+        }))
+      : [];
   const known = draft.every((s) => listedPrice(s));
   function toggle(s: Seat) {
     setInfo("");
@@ -72,24 +272,10 @@ export function SeatMap({
   }
   function changeSection(next: string) {
     setSection(next);
-    setZoom(1);
+    goTo(1, 0, 0, false);
+    setFocusRow("");
     setTip("");
     view.current?.scrollTo(0, 0);
-  }
-  function scale(next: number) {
-    const el = view.current!;
-    const ratio = next / zoom;
-    const anchor =
-      el.scrollTop < 10 && section === "107B"
-        ? el.clientWidth
-        : el.clientWidth / 2;
-    const left = (el.scrollLeft + anchor) * ratio - anchor;
-    const top =
-      el.scrollTop < 10
-        ? 0
-        : (el.scrollTop + el.clientHeight / 2) * ratio - el.clientHeight / 2;
-    setZoom(next);
-    requestAnimationFrame(() => el.scrollTo(left, top));
   }
   return (
     <dialog
@@ -132,18 +318,38 @@ export function SeatMap({
             ))}
           </select>
         </label>
+        <label className="rowJump">
+          Row {focusRow}
+          <ChevronDown size={15} />
+          <select
+            aria-label="Jump to row"
+            value={focusRow}
+            onChange={(e) => {
+              setFocusRow(e.target.value);
+              if (e.target.value) jumpTo(e.target.value);
+              else changeSection(section);
+            }}
+          >
+            <option value="">All rows</option>
+            {rows.map(([r]) => (
+              <option key={r} value={r}>
+                Row {r}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="mapScale">
           <button
             aria-label="Enlarge seats"
-            disabled={zoom >= 3}
-            onClick={() => scale(zoom + 1)}
+            disabled={zoom >= 3.99}
+            onClick={() => step(1)}
           >
             <Plus />
           </button>
           <button
             aria-label="Shrink seats"
-            disabled={zoom <= 1}
-            onClick={() => scale(zoom - 1)}
+            disabled={zoom <= 1.01}
+            onClick={() => step(-1)}
           >
             <Minus />
           </button>
@@ -159,15 +365,36 @@ export function SeatMap({
         <b>
           {available} open · {points.length} mapped
         </b>
-        <span>Snapshot · Not live</span>
+        <span>Dec 10 snapshot · Not live</span>
       </div>
       <div className="mapWindow">
-        <div className="mapScroll" ref={view}>
+        <div className="mapScroll" ref={view} {...handlers}>
           <svg
             viewBox={[x0, y0, width, height].join(" ")}
-            style={{ width: zoom * 100 + "%" }}
+            ref={surface}
             aria-label={"Section " + section + " seat positions"}
           >
+            {focusRow && (
+              <polyline
+                className="rowFocus"
+                aria-hidden="true"
+                points={points
+                  .filter(([r]) => String(r) === focusRow)
+                  .map(([, , x, y]) => x + "," + y)
+                  .join(" ")}
+              />
+            )}
+            {rows.map(([r, , x, y]) => (
+              <text
+                className="rowLabel"
+                aria-hidden="true"
+                x={x - 16}
+                y={y + 2.8}
+                key={r}
+              >
+                {r}
+              </text>
+            ))}
             {points.map(([r, n, x, y, state]) => {
               const seat = {
                 Section: section,
@@ -212,7 +439,6 @@ export function SeatMap({
                       strokeLinejoin="round"
                     />
                   ) : (
-                    zoom >= 2 &&
                     !disabled && (
                       <text
                         y="2.1"
@@ -238,9 +464,40 @@ export function SeatMap({
         <span>Unavailable</span>
       </div>
       <footer>
-        <div className="mapStatus" role="status">
-          {tip || "Tap a seat to add or remove it. Zoom for numbers."}
+        <div className="draftActions">
+          <div className="mapStatus" role="status">
+            {tip || "Pinch to zoom. Drag to move. Tap to select."}
+          </div>
+          {draft.length > 0 && (
+            <button
+              onClick={() => {
+                setDraft([]);
+                setTip("Tap seats to start a new group.");
+                setInfo("");
+              }}
+            >
+              Clear
+            </button>
+          )}
         </div>
+        {suggested.length > 0 && !suggested.every((s) => chosen.has(id(s))) && (
+          <button
+            className="groupPick"
+            onClick={() => {
+              setDraft(suggested);
+              setTip("Row " + focusRow + " selected · Price unknown");
+              setInfo("");
+            }}
+          >
+            Preview Row {focusRow} ·{" "}
+            {suggested.length === 1
+              ? "Seat " + suggested[0].Seat
+              : "Seats " +
+                suggested[0].Seat +
+                "–" +
+                suggested[suggested.length - 1].Seat}
+          </button>
+        )}
         <div className={"seatRail" + (draft.length > 5 ? " many" : "")}>
           {draft.map((s, i) => (
             <button
@@ -253,6 +510,9 @@ export function SeatMap({
                   {s.Section} · R{s.Row}
                 </small>
                 <b>Seat {s.Seat}</b>
+                <small className="mapPrice">
+                  {listedPrice(s) || "Unknown"}
+                </small>
               </span>
               <X size={12} />
             </button>

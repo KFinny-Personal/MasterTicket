@@ -15,6 +15,27 @@ const pin = snapshot.events.find((event) => event.id === snapshot.pinned) ?? {
   genre: "Dance/Electronic",
   image: "/photos/summit.webp",
   url: "",
+  status: "",
+  timezone: "",
+  venueAddress: "",
+  venuePostalCode: "",
+  venueUrl: "",
+  seatMapUrl: "",
+  ticketLimit: "",
+  eventNotice: "",
+  localTime: "",
+  saleStart: "",
+  saleEnd: "",
+  eventImage: "",
+  safeTix: null,
+  allInclusivePricing: null,
+  priceRanges: [] as {
+    min: number;
+    max: number;
+    currency: string;
+    type: string;
+  }[],
+  lineup: [] as string[],
 };
 export const catalog = [
   pin,

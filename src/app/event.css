@@ -410,24 +410,319 @@
 .venue {
   background: #e8e8e8;
 }
-.tools:has(.openSection) button {padding:0 12px;justify-content:center;flex:auto;gap:5px;white-space:nowrap}
-.tools .openSection:first-child {background:#eff4ff;border-color:#b8cdfb;color:#074abf;font-weight:700}
-.stadium span {transition-duration:.2s}
-.stadium, .listings {animation:appear .3s ease-in both}
-.skeleton i {animation:shine 2s .9s ease-in-out infinite}
-@media (max-width:365px) {.tools:has(.openSection){gap:5px;padding-inline:10px}.tools:has(.openSection) button{font-size:13px;padding:0 7px}}
+.tools:has(.openSection) button {
+  padding: 0 12px;
+  justify-content: center;
+  flex: auto;
+  gap: 5px;
+  white-space: nowrap;
+}
+.tools .openSection:first-child {
+  background: #eff4ff;
+  border-color: #b8cdfb;
+  color: #074abf;
+  font-weight: 700;
+}
+.stadium span {
+  transition-duration: 0.2s;
+}
+.stadium,
+.listings {
+  animation: appear 0.3s ease-in both;
+}
+.skeleton i {
+  animation: shine 2s 0.9s ease-in-out infinite;
+}
+@media (max-width: 365px) {
+  .tools:has(.openSection) {
+    gap: 5px;
+    padding-inline: 10px;
+  }
+  .tools:has(.openSection) button {
+    font-size: 13px;
+    padding: 0 7px;
+  }
+}
 
-.eventHead div,.eventHead small{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.eventHead div,
+.eventHead small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-.realEvent {flex:1;min-height:0;padding-bottom:calc(22px + var(--bottom))}
-.realEvent .picture {aspect-ratio:16/9;width:100%}
-.realEvent section {padding:24px 20px}
-.realEvent section>small {color:#0751d4;font-weight:700;font-size:14px}
-.realEvent h1 {font-size:26px;line-height:1.16;letter-spacing:-.45px;margin:7px 0 24px;overflow-wrap:anywhere}
-.realEvent section>div {display:flex;gap:14px;align-items:flex-start;padding:18px 0;border-top:1px solid #e3e5e8;color:#545c69;font-size:15px;line-height:1.5}
-.realEvent section svg {color:#0954da}
-.realEvent b {display:block;color:#15181e;font-size:17px}
-.realEvent a,.officialEvent {display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;color:white;background:#0653da;border-radius:6px;min-height:50px;margin-top:12px;font-size:16px}
-.realEvent a svg {color:white}
-.realEvent p,.feedSource {text-align:center;font-size:12px;line-height:1.5;color:#606774;margin-top:15px}
-.officialEvent {background:#eef4ff;font-size:14px;color:#064bc2;min-height:42px;margin:0;border-radius:0}
+.realEvent {
+  flex: 1;
+  min-height: 0;
+  padding-bottom: calc(22px + var(--bottom));
+}
+.realEvent .picture {
+  aspect-ratio: 16/9;
+  width: 100%;
+}
+.realEvent section {
+  padding: 24px 20px;
+}
+.realEvent section > small {
+  color: #0751d4;
+  font-weight: 700;
+  font-size: 14px;
+}
+.realEvent h1 {
+  font-size: 26px;
+  line-height: 1.16;
+  letter-spacing: -0.45px;
+  margin: 7px 0 24px;
+  overflow-wrap: anywhere;
+}
+.realEvent section > div {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px 0;
+  border-top: 1px solid #e3e5e8;
+  color: #545c69;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.realEvent section svg {
+  color: #0954da;
+}
+.realEvent b {
+  display: block;
+  color: #15181e;
+  font-size: 17px;
+}
+.realEvent a,
+.officialEvent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  color: white;
+  background: #0653da;
+  border-radius: 6px;
+  min-height: 50px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.realEvent a svg {
+  color: white;
+}
+.realEvent p,
+.feedSource {
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #606774;
+  margin-top: 15px;
+}
+.officialEvent {
+  background: #eef4ff;
+  font-size: 14px;
+  color: #064bc2;
+  min-height: 42px;
+  margin: 0;
+  border-radius: 0;
+}
+
+.arena {
+  height: clamp(178px, 26dvh, 255px);
+  position: relative;
+  overflow: hidden;
+  background: #edf0f4;
+  flex: none;
+  transition: height 0.22s ease-out;
+}
+.arena.expanded {
+  height: min(48dvh, 465px);
+}
+.arenaViewport {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+}
+.arenaViewport svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  transform-origin: center;
+}
+.arenaViewport g {
+  cursor: pointer;
+}
+.arenaViewport g:focus-visible path,
+.arenaViewport .mappedBlock:active path {
+  fill: #009267;
+}
+.arenaExpand,
+.arenaControls,
+.arenaNote {
+  position: absolute;
+  color: #1149ac;
+  box-shadow: 0 2px 8px #0002;
+  background: white;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+}
+.arenaExpand {
+  top: 10px;
+  left: 10px;
+  height: 37px;
+  font-size: 13px;
+  font-weight: 700;
+  gap: 5px;
+  padding: 0 10px;
+}
+.arenaControls {
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  flex-direction: column;
+}
+.arenaControls button {
+  width: 38px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.arenaControls button + button {
+  border-top: 1px solid #eaebee;
+}
+.arenaNote {
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 95%;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #17273b;
+}
+.captureTitle {
+  padding: 15px 16px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.captureTitle b {
+  font-size: 18px;
+}
+.captureTitle span {
+  font-size: 12px;
+  color: #576477;
+}
+.eventFacts {
+  border-bottom: 1px solid #e6e8ef;
+  font-size: 14px;
+}
+.eventFacts summary {
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+.eventFacts summary::-webkit-details-marker {
+  display: none;
+}
+.eventFacts[open] summary svg {
+  transform: rotate(180deg);
+}
+.eventFacts > div {
+  padding: 2px 16px 12px;
+  color: #3b4351;
+  line-height: 1.5;
+}
+.eventFacts > div p {
+  font-size: 14px;
+  color: #455161;
+  text-align: left;
+  margin: 4px 0 9px;
+}
+.eventFacts > div a {
+  background: none;
+  color: #074ecb;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  min-height: 38px;
+  margin: 0 16px 0 0;
+}
+.realEvent .eventFacts {
+  margin-top: 12px;
+}
+.realEvent .eventFacts summary,
+.realEvent .eventFacts > div {
+  padding-inline: 0;
+}
+.listings .listing {
+  height: 82px;
+  grid-template-columns: 60px 1fr auto;
+  padding-inline: 16px;
+}
+.listing > span > span {
+  font-size: 14px;
+}
+.rowSymbol {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1144b3;
+  background: #eaf1ff;
+  border: 1px solid #d3e0ff;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 48px;
+}
+.listings .listing > b {
+  font-size: 14px;
+}
+.emptyRuns {
+  padding: 30px 22px;
+  line-height: 1.5;
+  text-align: center;
+}
+.eventPage .sheet .filterSubmit {
+  position: sticky;
+  bottom: 0;
+  box-shadow: 0 10px 0 10px white;
+}
+.eventPage .pay {
+  font-size: 14px;
+  height: 48px;
+  border-bottom-width: 3px;
+  padding: 0 16px;
+}
+.eventPage .pay b {
+  font-size: 15px;
+  margin-right: 12px;
+}
+.eventPage .pay button {
+  font-size: 14px;
+}
+@media (max-width: 370px) {
+  .captureTitle b {
+    font-size: 15px;
+  }
+  .listings .listing {
+    grid-template-columns: 52px 1fr auto;
+    padding-inline: 10px;
+  }
+  .listings .listing > b {
+    font-size: 12px;
+  }
+}

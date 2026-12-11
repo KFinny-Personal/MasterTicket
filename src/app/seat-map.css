@@ -303,3 +303,122 @@
     font-size: 12px;
   }
 }
+
+/* The SVG owns touch gestures. Keep page zoom and scroll outside the map. */
+.mapScroll {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  overflow-anchor: none;
+}
+.mapScroll:active {
+  cursor: grabbing;
+}
+.mapScroll svg {
+  touch-action: none;
+  width: 100%;
+}
+.mapScroll .dot text {
+  display: none;
+  pointer-events: none;
+}
+.mapScroll .numbered .dot text {
+  display: block;
+}
+.mapScroll .rowLabel {
+  pointer-events: none;
+  fill: #6a7584;
+  font-size: 8px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.mapScroll .dot.chosen path {
+  pointer-events: none;
+}
+.seatRail .mapPrice {
+  color: #48566a;
+  font-size: 11px;
+}
+.seatRail button {
+  min-height: 61px;
+}
+.mapScale button {
+  min-height: 42px;
+}
+.mapToolbar label.rowJump {
+  min-width: 82px;
+}
+.mapToolbar label {
+  font-size: 13px;
+}
+.mapToolbar {
+  gap: 6px;
+}
+@media (max-width: 400px) {
+  .mapToolbar label {
+    font-size: 12px;
+    gap: 1px;
+    padding-inline: 9px;
+  }
+  .mapScale button {
+    width: 38px;
+  }
+  .mapToolbar label.rowJump {
+    min-width: 68px;
+  }
+  .mapCounts {
+    font-size: 11px;
+  }
+}
+@media (max-width: 350px) {
+  .mapToolbar {
+    padding-inline: 6px;
+    gap: 4px;
+  }
+  .mapToolbar label {
+    padding-inline: 6px;
+  }
+  .mapScale button {
+    width: 32px;
+  }
+}
+.mapScroll .rowFocus {
+  fill: none;
+  pointer-events: none;
+  stroke: #dbeaff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 19px;
+}
+
+.draftActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+}
+.draftActions .mapStatus {
+  line-height: 1.25;
+  font-size: 13px;
+}
+.draftActions button {
+  font-weight: 700;
+  color: #084dbb;
+  min-height: 32px;
+  min-width: 42px;
+  text-align: right;
+}
+.seatMap .groupPick {
+  width: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #eaf2ff;
+  color: #0845b8;
+  font-weight: 700;
+  text-align: center;
+  min-height: 40px;
+  margin: 5px 0;
+}

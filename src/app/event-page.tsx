@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRightLeft,
   CalendarDays,
   MapPin,
   ExternalLink,
@@ -12,11 +11,9 @@ import {
   SlidersHorizontal,
   Ticket,
   X,
-  RotateCcw,
-  Minus,
-  Plus,
 } from "lucide-react";
 import { art, refreshed, type Show } from "./events";
+import { VenueMap, groups, mapped, type OpenMap } from "./venue-map";
 import "./event.css";
 
 export type EventProps = {
@@ -25,24 +22,64 @@ export type EventProps = {
   toggle: () => void;
   close: () => void;
   quick: boolean;
-  openMap: () => void;
+  openMap: OpenMap;
   more: () => void;
   info: (title: string) => void;
 };
-type Filter = "All sections" | "Section 323" | "Section 214" | "Floor";
-const filters: Filter[] = [
+const filters = [
   "All sections",
-  "Section 323",
-  "Section 214",
-  "Floor",
+  "107B",
+  ...mapped.filter((section) => section !== "107B"),
 ];
-const inventory = [
-  12, 15, 17, 19, 21, 22, 23, 24, 28, 29, 30, 31, 5, 8, 9, 3, 4, 5,
-].map((row, i) => ({
-  row,
-  section: i < 12 ? "323" : i < 15 ? "214" : "Floor",
-  price: i < 12 ? 45.78 : i < 15 ? 79.5 : 124.5,
-}));
+function EventFacts({ show }: { show: Show }) {
+  const statuses: Record<string, string> = {
+    onsale: "On sale",
+    offsale: "Off sale",
+    cancelled: "Cancelled",
+    canceled: "Cancelled",
+    rescheduled: "Rescheduled",
+    postponed: "Postponed",
+  };
+  const status = statuses[show.status] ?? "Check event page";
+  const price = show.priceRanges[0];
+  return (
+    <details className="eventFacts">
+      <summary>
+        {status} · Event information <ChevronDown size={18} />
+      </summary>
+      <div>
+        <b>{show.venue}</b>
+        <p>
+          {[show.venueAddress, show.city, show.state, show.venuePostalCode]
+            .filter(Boolean)
+            .join(", ")}
+        </p>
+        {show.lineup.length > 1 && <p>{show.lineup.join(" · ")}</p>}
+        {show.ticketLimit && <p>{show.ticketLimit}</p>}
+        {price && (
+          <p>
+            {price.currency} {price.min}–{price.max}
+          </p>
+        )}
+        {show.eventNotice && <p>{show.eventNotice}</p>}
+        <p>
+          Updated {refreshed} · Check the official listing for current
+          availability and prices.
+        </p>
+        {show.seatMapUrl && (
+          <a href={show.seatMapUrl} target="_blank" rel="noopener noreferrer">
+            Official seating chart <ExternalLink size={15} />
+          </a>
+        )}
+        {show.venueUrl && (
+          <a href={show.venueUrl} target="_blank" rel="noopener noreferrer">
+            Venue information <ExternalLink size={15} />
+          </a>
+        )}
+      </div>
+    </details>
+  );
+}
 function Loading({ skip }: { skip: () => void }) {
   return (
     <button className="loading" onClick={skip} aria-label="Skip loading">
@@ -73,94 +110,6 @@ function Skeleton({ skip }: { skip: () => void }) {
   );
 }
 
-function Venue({ select }: { select: (f: Filter) => void }) {
-  const [zoom, setZoom] = useState(1),
-    [offset, setOffset] = useState({ x: 0, y: 0 });
-  const drag = useRef({ x: 0, y: 0, moved: false });
-  function scale(n: number) {
-    setZoom(Math.max(1, Math.min(4, n)));
-    setOffset({ x: 0, y: 0 });
-  }
-  return (
-    <div className="venue">
-      <button
-        className="stadium"
-        aria-label="Zoom seating map"
-        onPointerDown={(e) => {
-          drag.current = {
-            x: e.clientX - offset.x,
-            y: e.clientY - offset.y,
-            moved: false,
-          };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          if (!e.currentTarget.hasPointerCapture(e.pointerId) || zoom === 1)
-            return;
-          const x = e.clientX - drag.current.x,
-            y = e.clientY - drag.current.y;
-          if (Math.abs(x - offset.x) + Math.abs(y - offset.y) > 3)
-            drag.current.moved = true;
-          const clamp = (v: number, n: number) => Math.max(-n, Math.min(n, v));
-          setOffset({
-            x: clamp(x, (zoom - 1) * 112),
-            y: clamp(y, (zoom - 1) * 80),
-          });
-        }}
-        onClick={(e) => {
-          if (drag.current.moved) return;
-          if (zoom === 1) {
-            scale(2.7);
-            return;
-          }
-          const r = e.currentTarget.getBoundingClientRect();
-          const x = (e.clientX - r.left - r.width / 2 - offset.x) / zoom,
-            y = (e.clientY - r.top - r.height / 2 - offset.y) / zoom;
-          select(
-            Math.abs(x) < 52 && Math.abs(y) < 26
-              ? "Floor"
-              : x < -52
-                ? "Section 214"
-                : "Section 323",
-          );
-        }}
-      >
-        <span
-          style={{
-            transform:
-              "translate(" +
-              offset.x +
-              "px," +
-              offset.y +
-              "px) scale(" +
-              zoom +
-              ")",
-          }}
-        >
-          <i />
-          <i />
-        </span>
-      </button>
-      <button className="mapToggle" onClick={() => scale(zoom === 1 ? 2.7 : 1)}>
-        <ArrowRightLeft size={21} />
-        {zoom === 1 ? "Switch to Map" : "Switch to List"}
-      </button>
-      {zoom > 1 && (
-        <div className="zoom">
-          <button aria-label="Zoom in" onClick={() => scale(zoom + 0.5)}>
-            <Plus />
-          </button>
-          <button aria-label="Zoom out" onClick={() => scale(zoom - 0.5)}>
-            <Minus />
-          </button>
-          <button aria-label="Reset map" onClick={() => scale(1)}>
-            <RotateCcw />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
 export function EventPage({
   show,
   saved,
@@ -174,11 +123,10 @@ export function EventPage({
   const [phase, setPhase] = useState(0),
     [leaving, setLeaving] = useState(false),
     [notice, setNotice] = useState(true);
-  const [amount, setAmount] = useState(2),
-    [filter, setFilter] = useState<Filter>("All sections"),
-    [selection, setSelection] = useState<Filter>("All sections");
-  const [sheet, setSheet] = useState(""),
-    [pick, setPick] = useState(inventory[0]);
+  const [amount, setAmount] = useState(5),
+    [filter, setFilter] = useState("All sections"),
+    [selection, setSelection] = useState("All sections");
+  const [sheet, setSheet] = useState("");
   const touch = useRef({ x: 0, y: 0 }),
     list = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -197,15 +145,17 @@ export function EventPage({
       matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 380,
     );
   }
-  function apply(f: Filter) {
+  function apply(f: string) {
     setFilter(f);
     setSelection(f);
     setSheet("");
     list.current?.scrollTo(0, 0);
   }
   const skip = () => setPhase(3);
-  const rows = inventory.filter(
-    (row) => filter === "All sections" || filter.endsWith(row.section),
+  const rows = groups.filter(
+    (row) =>
+      (filter === "All sections" || filter === row.section) &&
+      row.to - row.from + 1 >= amount,
   );
   const [, day, month] = show.date.split(" ");
   return (
@@ -219,6 +169,7 @@ export function EventPage({
           dy = e.changedTouches[0].clientY - touch.current.y;
         if (
           !sheet &&
+          !(e.target as Element).closest(".arena") &&
           ((touch.current.x < 26 && dx > 70 && Math.abs(dy) < 60) ||
             (touch.current.y < 105 && dy > 78))
         )
@@ -277,6 +228,7 @@ export function EventPage({
             <a href={show.url} target="_blank" rel="noopener noreferrer">
               View official event <ExternalLink size={18} />
             </a>
+            <EventFacts show={show} />
             <p>Ticketmaster Discovery · Updated {refreshed}</p>
           </section>
         </div>
@@ -289,11 +241,19 @@ export function EventPage({
               <Loading skip={skip} />
             </div>
           ) : (
-            <Venue select={apply} />
+            <VenueMap
+              openMap={openMap}
+              section={filter === "All sections" ? "107B" : filter}
+            />
           )}
           <div className="tools">
             {show.index === 0 && (
-              <button className="openSection" onClick={openMap}>
+              <button
+                className="openSection"
+                onClick={() =>
+                  openMap(filter === "All sections" ? "107B" : filter)
+                }
+              >
                 Seat map
               </button>
             )}
@@ -301,7 +261,12 @@ export function EventPage({
               {amount} Ticket{amount === 1 ? "" : "s"}
               <ChevronDown size={19} />
             </button>
-            <button onClick={() => setSheet("Filters")}>
+            <button
+              onClick={() => {
+                setSelection(filter);
+                setSheet("Filters");
+              }}
+            >
               <SlidersHorizontal size={18} />
               Filters{filter !== "All sections" ? " (1)" : ""}
             </button>
@@ -322,8 +287,10 @@ export function EventPage({
                   Seat preview · View official event <ExternalLink size={15} />
                 </a>
               )}
-              <div className="fees">
-                <b>We’re All In:</b> Prices include fees (before taxes).
+              <EventFacts show={show} />
+              <div className="captureTitle">
+                <b>Seats together</b>
+                <span>Dec 10 snapshot · Not live</span>
               </div>
               <div className="pay">
                 <b>Pay in 4</b>Buy Now, Pay Later
@@ -339,25 +306,34 @@ export function EventPage({
                   {filter} <X size={15} />
                 </button>
               )}
+              {!rows.length && (
+                <div className="emptyRuns">
+                  No matching groups in the saved map. Try a smaller group or
+                  another section.
+                </div>
+              )}
               {rows.map((row, i) => (
                 <button
-                  key={row.section + row.row}
+                  key={[row.section, row.row, row.from].join("-")}
                   className="listing"
-                  style={{ animationDelay: Math.min(i, 12) * 70 + "ms" }}
-                  onClick={() => {
-                    setPick(row);
-                    setSheet("Ticket details");
-                  }}
+                  style={{ animationDelay: Math.min(i, 6) * 35 + "ms" }}
+                  onClick={() =>
+                    openMap(row.section, String(row.row), row.from, amount)
+                  }
                 >
-                  <span className="miniMap" />
+                  <span className="rowSymbol">{row.section}</span>
                   <span>
                     <b>
-                      {row.section === "Floor" ? "Floor" : "Sec " + row.section}{" "}
-                      • Row {row.row}
+                      Sec {row.section} · Row {row.row}
                     </b>
-                    <span>Standard Adult</span>
+                    <span>
+                      {row.from === row.to
+                        ? "Seat " + row.from
+                        : "Seats " + row.from + "–" + row.to}
+                      {row.kind === "resale" ? " · Resale" : ""}
+                    </span>
                   </span>
-                  <b>${row.price.toFixed(2)}</b>
+                  <b>View seats</b>
                 </button>
               ))}
             </div>
@@ -398,6 +374,7 @@ export function EventPage({
                   key={n}
                   className="option"
                   onClick={() => {
+                    list.current?.scrollTo(0, 0);
                     setAmount(n);
                     setSheet("");
                   }}
@@ -414,33 +391,15 @@ export function EventPage({
                     key={f}
                     onClick={() => setSelection(f)}
                   >
-                    {f}
+                    {f === "All sections" ? f : "Section " + f}
                     {selection === f && <Check />}
                   </button>
                 ))}
-                <button className="primary" onClick={() => apply(selection)}>
-                  Show tickets
-                </button>
-              </>
-            )}
-            {sheet === "Ticket details" && (
-              <>
-                <h2>{show.title}</h2>
-                <p>
-                  {show.venue}
-                  <br />
-                  {show.date} • {show.time}
-                </p>
-                <p>
-                  {pick.section === "Floor" ? "Floor" : "Sec " + pick.section} •
-                  Row {pick.row}
-                  <br />
-                  {amount} × ${pick.price.toFixed(2)}
-                </p>
-                <strong>Subtotal ${(amount * pick.price).toFixed(2)}</strong>
-                <p>Demo only · No purchase will be made.</p>
-                <button className="primary" onClick={() => setSheet("")}>
-                  Back to listings
+                <button
+                  className="primary filterSubmit"
+                  onClick={() => apply(selection)}
+                >
+                  Show matching rows
                 </button>
               </>
             )}

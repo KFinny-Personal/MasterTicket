@@ -155,6 +155,7 @@
   }
 }
 .pass .walletHeader {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   padding-inline: 8px;
 }
 .pass .walletHeader button {
@@ -177,15 +178,7 @@
   display: grid;
   gap: 18px;
 }
-.sampleRow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #5c6670;
-  font-weight: 600;
-  font-size: 13px;
-}
-.sampleRow .sample, .editShow .sample {
+.editShow .sample {
   white-space: nowrap;
   font-size: 12px;
   letter-spacing: .45px;
@@ -270,28 +263,21 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.sampleRow {
-  justify-content: space-between;
-}
-.pager {
+.pass .pager {
   display: flex;
   align-items: center;
-  font-size: 14px;
-  color: #1f262d;
+  justify-content: center;
+  gap: 4px;
 }
-.pager button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  color: var(--blue);
+.pass .pager h1 {
+  min-width: 90px;
+  font-variant-numeric: tabular-nums;
 }
-.pager svg {
-  stroke-width: 2;
+.pass .pager button:disabled {
+  opacity: 0.32;
 }
-.pager button:disabled {
-  color: #8b929a;
-  opacity: 0.45;
+.pass .pager svg {
+  width: 20px;
 }
 .passInfo {
   gap: 14px;
@@ -312,25 +298,51 @@
 .seatList .seatPrice {margin-left: auto; color: #094bc8; font-size: 15px}
 .seatList button > span:nth-child(2) {min-width: 0}
 .seatList button b {font-size: 15px;overflow-wrap:anywhere}
-.entryWarning {
-  display:flex;
-  justify-content:center;
-  gap:7px;
-  align-items:center;
-  font-size:15px;
-  font-weight:700;
-  color:#6d4200;
-  background:#fff5d8;
-  padding:13px;
+.seatSummary {
+  border: 1px solid #e0e5eb;
+  border-radius: 12px;
+  overflow: hidden;
 }
-.seatSummary {border:1px solid #e0e5eb;border-radius:12px;overflow:hidden}
-.seatSummary>div:first-child {
-  display:flex;
-  justify-content:space-between;
-  font-size:16px;
-  padding:16px;
+.seatSummary > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  padding: 16px;
 }
-.seatSummary p {text-align:center;color:#6d4200;background:#fff5d8;padding:0 10px 14px;margin:0;font-size:14px}
+.demoGraphic {
+  border-top: 1px dashed #c9d1dc;
+  padding: 20px 16px 16px;
+  text-align: center;
+  color: #48586b;
+}
+.demoGraphic strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #24416e;
+  font-size: clamp(28px, 9vw, 38px);
+  letter-spacing: 0.08em;
+  font-weight: 800;
+}
+/* Equal-width, mirrored waveform stripes are purely decorative. */
+.demoGraphic strong::before,
+.demoGraphic strong::after {
+  content: "";
+  flex: 1;
+  height: 70px;
+  background: repeating-linear-gradient(90deg, #5374a7 0 4px, transparent 4px 8px);
+  clip-path: polygon(0 36%, 18% 21%, 34% 32%, 56% 3%, 78% 28%, 100% 14%,
+    100% 86%, 78% 72%, 56% 97%, 34% 68%, 18% 79%, 0 64%);
+}
+.demoGraphic strong::after {
+  transform: scaleX(-1);
+}
+.demoGraphic small {
+  display: block;
+  font-size: 14px;
+  margin-top: 12px;
+}
 @media(max-width:400px){
   .seatList {padding-inline:12px}
   .seatList button {gap:6px}
@@ -338,7 +350,6 @@
   .editShow .picture {width:46px;height:44px}
   .editShow {gap:8px}
   .editShow small {font-size:12px}
-  .pager button {width:36px}
 }
 .editShow {
   display: flex;
@@ -427,9 +438,7 @@
   .walletBody {
     padding: 12px;
   }
-  .sampleRow {gap: 2px}
   .editShow .picture, .seatGlyph {display:none}
-  .sampleRow .sample {font-size:11px;padding:6px;}
   .seatList {
     padding-inline: 10px;
   }
