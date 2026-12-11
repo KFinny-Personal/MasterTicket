@@ -1,0 +1,209 @@
+.ticketTools {
+  display: flex;
+  align-self: center;
+  flex: none;
+  width: min(320px, 92%);
+  margin: 2px auto 12px;
+  padding: 4px;
+  border: 1px solid #e4e6eb;
+  border-radius: 32px;
+  box-shadow: 0 3px 14px #12213c17;
+  background: white;
+}
+.ticketTools button {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  min-height: 48px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ticketTools svg { color: #0954d9; stroke-width: 2; }
+.ticketTools button + button { border-left: 1px solid #e2e6eb; }
+.panel.wallet .eventCard .seatList {
+  grid-auto-rows: minmax(clamp(56px, 7dvh, 66px), auto);
+}
+.passActions .walletTrigger {
+  min-width: 0;
+  padding: 4px 11px;
+  gap: 8px;
+  text-align: left;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.15px;
+}
+.walletTrigger svg { color: #98c4ff; }
+.walletTrigger small { display: block; color: #c8c9cd; font-size: 12px; font-weight: 500; }
+@media (max-width: 360px) {
+  .passActions .walletTrigger, .passActions button:last-child {
+    font-size: 14px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+}
+.actionSheet {
+  position: fixed;
+  inset: auto 0 max(8px, env(safe-area-inset-bottom, 0px));
+  margin: auto;
+  width: min(414px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - var(--top) - env(safe-area-inset-bottom, 0px) - 18px);
+  padding: 0;
+  border: 1px solid #414147;
+  border-radius: 24px;
+  background: #1c1c1e;
+  color: #fff;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actionSheet[open] { animation: slideUp .23s cubic-bezier(.2,.8,.32,1); }
+}
+.actionSheet::backdrop { background: #0009; }
+.actionSheet > div { padding: 0 18px 18px; }
+.actionSheet header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #1c1c1e;
+  min-height: 60px;
+}
+.actionSheet header h2 { font-size: 20px; letter-spacing: -.4px; }
+.actionSheet header button {
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #37373b 49%, transparent 51%);
+}
+.actionSheet h3 { margin: 0; font-size: 17px; }
+.actionSheet button:focus-visible { outline: 2px solid #80bbff; outline-offset: -2px; }
+.actionSheet .actionPrimary {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 50px;
+  background: #0758dd;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.actionSheet .actionPrimary:disabled { background: #47474d; color: #c1c2c9; opacity: 1; cursor: default; }
+.actionNote { color: #c5c6cc; margin: 14px 0; font-size: 15px; line-height: 1.4; }
+.walletSample {
+  border-radius: 16px;
+  overflow: hidden;
+  background: #12367c;
+  box-shadow: 0 3px 12px #0002;
+}
+.walletBand, .actionEvent, .actionField, .actionChoices {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.walletBand { padding: 13px 16px; }
+.walletBand span { font-size: 18px; font-style: italic; font-weight: 800; letter-spacing: -.6px; }
+.walletBand b, .actionEvent b {
+  color: #d5e8ff;
+  border: 1px solid #86acdf;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.walletPhoto.picture {
+  height: clamp(134px, 22dvh, 200px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-position: 50% 16%;
+  border-image: fill 0 linear-gradient(transparent 25%, #000d);
+  padding: 16px;
+}
+.walletPhoto h3 { font-size: 28px; letter-spacing: -.6px; }
+.walletPhoto span { font-size: 15px; margin-top: 2px; }
+.walletVenue { padding: 14px 16px; font-size: 16px; font-weight: 600; }
+.walletSample dl {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: 14px 0;
+  margin: 0 16px;
+  border-top: 1px solid #ffffff40;
+}
+.walletSample dl div { container-type: inline-size; }
+.walletSample dl div:nth-child(2) { text-align: center; }
+.walletSample dl div:last-child { text-align: right; }
+.walletSample dt { color: #c1daff; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.walletSample dd { margin: 3px 0 0; font-size: clamp(13px, 21cqi, 24px); font-weight: 800; overflow-wrap: anywhere; }
+.walletSample dd.long { font-size: clamp(12px, 14cqi, 16px); }
+.walletSample > strong {
+  display: block;
+  background: #e8f1ff;
+  color: #12367c;
+  padding: 12px;
+  font-size: 15px;
+  text-align: center;
+}
+.actionEvent .picture { width: 54px; height: 54px; flex: none; border-radius: 9px; }
+.actionEvent > div { flex: 1; }
+.actionEvent p { color: #cbccd1; margin-top: 3px; }
+.actionSeats { background: #29292d; border-radius: 14px; padding: 0 14px; }
+.actionSeats button, .actionSeats > div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 0;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.actionSeats > * + * { border-top: 1px solid #414146; }
+.actionSeats button span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #83838a;
+  flex: none;
+  border-radius: 50%;
+}
+.actionSeats button[aria-pressed=true] span { background: #156af5; border-color: #156af5; }
+.actionSeats svg { stroke-width: 2.6; }
+.actionField, .actionReview { margin: 16px 0; font-size: 16px; font-weight: 600; }
+.actionField input, .actionField select {
+  padding: 10px;
+  min-width: 0;
+  max-width: 58%;
+  width: 160px;
+  min-height: 44px;
+  background: #323237;
+  border-radius: 9px;
+  font-size: 16px;
+}
+.actionField select {
+  appearance: none;
+  height: 44px;
+  padding-right: 28px;
+  background-image: linear-gradient(45deg, transparent 50%, #ddd 50%),
+                    linear-gradient(135deg, #ddd 50%, transparent 50%);
+  background-position: right 16px center, right 10px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.actionField input[aria-invalid=true] { outline: 2px solid #ff9090; }
+.actionChoices button:first-child { min-width: 80px; min-height: 48px; text-align: center; font-weight: 600; font-size: 16px; }

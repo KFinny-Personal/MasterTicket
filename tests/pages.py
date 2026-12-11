@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     tap("Ticket Info")
     assert page.locator(".ticketDetails[open] dd").all_inner_texts()[:3] == ["107B", "2", "1"]
     tap("Close ticket info")
-    tap("All Tickets")
+    tap("Back to Upcoming")
     page.wait_for_selector(".pass", state="detached")
     tap("Past (3)")
     page.wait_for_selector(".pastCard")

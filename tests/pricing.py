@@ -40,7 +40,7 @@ with sync_playwright() as pw:
             tap("My Tickets")
             tap("Open ticket 1")
             expect(page.locator(".ticketSlide:not([inert]) .seatQuote")).to_contain_text("$137.24 · Dec 10")
-            tap("All Tickets")
+            tap("Back to Upcoming")
             page.wait_for_selector(".pass",state="detached")
         tap("Account")
         expect(page.locator(".account header h1").first).to_have_text("Kyle Finberg")

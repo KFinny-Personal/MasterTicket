@@ -2,6 +2,8 @@
 
 An independent, mobile-first event browsing prototype originally designed as Finny. It includes event search, Watchlist, a zoomable seating chart, five editable seat previews and a swipeable carousel. All passes are marked as samples. Seat choices stay in browser storage. The project cannot issue tickets or reserve seats.
 
+Open **My Tickets → Upcoming** to preview Upgrade, Sell or Transfer. Choose a seat, then swipe between tickets or tap the edge of a neighboring card. Desktop users can also use the arrow buttons or arrow keys. **Preview Apple Wallet** adds a sample to a temporary demo wallet that clears when you leave My Tickets or reload. These previews never create real passes, send tickets, list seats for sale or change your saved selections.
+
 ## Local preview
 
 Use Node 24 and npm. Run the following commands and open [localhost:3000](http://localhost:3000).

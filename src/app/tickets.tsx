@@ -1,10 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { TicketActions, WalletPreview } from "./ticket-actions";
 import { TicketCarousel } from "./ticket-carousel";
 import { TicketCard, ticketArt } from "./ticket-card";
 import {
   ArrowLeft,
   Info,
-  Tickets,
+  WalletCards,
   X,
   ChevronLeft,
   ChevronRight,
@@ -262,6 +263,7 @@ export function MyTickets({
   openMap: () => void;
   seats: Seat[];
 }) {
+  const [wallet, setWallet] = useState<string[]>([]);
   const [past, setPast] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -364,6 +366,7 @@ export function MyTickets({
           </section>
         )}
       </div>
+      {!past && <TicketActions seats={seats} viewing={viewing} />}
       {notice && !past && !viewing && (
         <div className="seatResult">
           <span role="status">
@@ -382,6 +385,10 @@ export function MyTickets({
         <TicketViewer
           seats={seats}
           initialIndex={preview}
+          wallet={wallet}
+          toggleWallet={(id) => setWallet((items) =>
+            items.includes(id) ? items.filter((item) => item !== id) : [...items, id],
+          )}
           onClose={() => setPreview(null)}
         />
       )}
@@ -392,10 +399,14 @@ export function MyTickets({
 function TicketViewer({
   seats,
   initialIndex,
+  wallet,
+  toggleWallet,
   onClose,
 }: {
   seats: Seat[];
   initialIndex: number;
+  wallet: string[];
+  toggleWallet: (id: string) => void;
   onClose: () => void;
 }) {
   const [index, setIndex] = useState(initialIndex);
@@ -406,6 +417,9 @@ function TicketViewer({
   const show = catalog[0];
   const current = seats[index];
   const pricing = useEventPrice(show);
+  const [walletOpen, setWalletOpen] = useState(false);
+  const walletId = [index, current.Section, current.Row, current.Seat].join(":");
+  const added = wallet.includes(walletId);
 
   // All five previews share the already loaded Upcoming artwork. Keep the
   // cards mounted and stable while only the track and page controls change.
@@ -515,13 +529,27 @@ function TicketViewer({
         </button>
       </div>
       <footer className="passActions">
-        <button onClick={back}>
-          <Tickets size={21} aria-hidden="true" /> All Tickets
+        <button
+          className="walletTrigger"
+          aria-label="Apple Wallet preview"
+          aria-haspopup="dialog"
+          onClick={() => setWalletOpen(true)}
+        >
+          <WalletCards size={25} aria-hidden="true" />
+          <span><small>{added ? "In demo wallet" : "Preview"}</small>Apple Wallet</span>
         </button>
         <button aria-haspopup="dialog" onClick={() => info.current?.showModal()}>
           <Info size={22} aria-hidden="true" /> Ticket Info
         </button>
       </footer>
+      {walletOpen && (
+        <WalletPreview
+          seat={current}
+          added={added}
+          toggle={() => toggleWallet(walletId)}
+          onClose={() => setWalletOpen(false)}
+        />
+      )}
       <dialog
         ref={info}
         className="ticketDetails"
