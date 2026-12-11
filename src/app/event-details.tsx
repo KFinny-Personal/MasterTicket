@@ -71,14 +71,14 @@ export function EventDetails({
             {extras ? (
               <div className="orderExtras">
                 <h2>No extras in this order</h2>
-                <p>Parking and VIP packages aren’t included with these sample tickets.</p>
+                <p>Parking and VIP packages aren’t included with these tickets.</p>
               </div>
             ) : (
               <>
                 <div className="orderHeading">
                   <div>
-                    <h2>Order #MT-48261</h2>
-                    <p>×{count} {count === 1 ? "Ticket" : "Tickets"} · Not valid for entry</p>
+                    <h2>Order #KF-48261</h2>
+                    <p>×{count} {count === 1 ? "Ticket" : "Tickets"} ·</p>
                   </div>
                   <button aria-label="Order options" aria-expanded={options}
                     onClick={() => setOptions(!options)}>
@@ -104,8 +104,8 @@ export function EventDetails({
                         aria-describedby={`order-seat-${index} order-badge-${index}`}
                         onClick={event => openPreview(index, event.currentTarget)}>
                         <strong id={`order-badge-${index}`}>
-                          {isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Sample ${index + 1}`}
-                          <span>{isGA ? `Sample ${index + 1}` : price ? price + " · Dec 10" : "Seat price not listed"}</span>
+                          {isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Ticket ${index + 1}`}
+                          <span>{isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : }</span>
                         </strong>
                         <span id={`order-seat-${index}`}>
                           {isGA ? <GeneralAdmissionFields section={seat.Section} /> : (
