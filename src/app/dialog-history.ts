@@ -2,8 +2,8 @@
 // Keep the underlying event or ticket marker for the next Back action.
 export function showLayer(dialog: HTMLDialogElement) {
   dialog.showModal();
-  const { ticketPreview, eventPreview } = history.state ?? {};
-  const marker = { ticketPreview, eventPreview, previewLayer: true };
+  const { ticketPreview, eventPreview, orderDetails } = history.state ?? {};
+  const marker = { ticketPreview, eventPreview, orderDetails, previewLayer: true };
   try {
     if (history.state?.previewLayer) history.replaceState(marker, "");
     else history.pushState(marker, "");

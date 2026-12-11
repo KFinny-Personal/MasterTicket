@@ -103,7 +103,7 @@ const info: Record<string, string> = {
   "Saved Payment Methods":
     "You have no saved payment methods. Payments are disabled in this demo.",
   "Need Help?":
-    "Tap a John Summit seat in My Tickets to preview it. Swipe to compare seats. Account → Edit Details changes the preview only. This site cannot reserve seats or issue tickets.",
+    "Open John Summit in My Tickets, then tap View Tickets. Swipe to compare samples. Use the order menu to edit seats or switch rows. This site cannot reserve seats or issue tickets.",
   Privacy:
     "MasterTicket stores your demo seats in this browser. This demo does not collect your location, send notifications, or connect to a ticketing account.",
   Legal:
@@ -638,6 +638,7 @@ export default function MasterTicket() {
             openMap={() => openMap(seats[0].Section, seats[0].Row)}
             seats={seats}
             help={() => promptFor("Need Help?")}
+            edit={() => promptFor("Edit Details")}
           />
         )}
       </div>

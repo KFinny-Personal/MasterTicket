@@ -1,7 +1,7 @@
 import { showLayer } from "./dialog-history";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import {
-  ArrowUpCircle, Check, CircleDollarSign, Send, WalletCards, X,
+  ArrowUp, ArrowUpCircle, ArrowUpRight, Check, CircleDollarSign, RefreshCw, Send, WalletCards, X,
 } from "lucide-react";
 import { catalog } from "./events";
 import { ticketArt } from "./ticket-card";
@@ -10,6 +10,7 @@ import "./ticket-actions.css";
 
 const show = catalog[0];
 const actions = { Upgrade: ArrowUpCircle, Sell: CircleDollarSign, Transfer: Send };
+const detailActions = { Upgrade: ArrowUp, Transfer: ArrowUpRight, Sell: RefreshCw };
 type Action = keyof typeof actions;
 
 function PreviewSheet({
@@ -87,13 +88,18 @@ export function WalletPreview({
   );
 }
 
-export function TicketActions({ seats, viewing }: { seats: Seat[]; viewing: boolean }) {
+export function TicketActions({ seats, viewing, floating = false }: {
+  seats: Seat[];
+  viewing: boolean;
+  floating?: boolean;
+}) {
+  const icons = floating ? detailActions : actions;
   const [action, setAction] = useState<Action | null>(null);
   return (
     <>
-      <div className="ticketTools" role="group" aria-label="Manage tickets" inert={viewing}>
-        {(Object.keys(actions) as Action[]).map((label) => {
-          const Icon = actions[label];
+      <div className="ticketTools" role="group" aria-label="Manage tickets" inert={viewing} aria-hidden={viewing}>
+        {(Object.keys(icons) as Action[]).map((label) => {
+          const Icon = icons[label];
           return (
             <button key={label} aria-haspopup="dialog" onClick={() => setAction(label)}>
               <Icon size={19} aria-hidden="true" />{label}
