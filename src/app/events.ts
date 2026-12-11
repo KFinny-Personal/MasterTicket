@@ -13,7 +13,7 @@ const pin = snapshot.events.find((event) => event.id === snapshot.pinned) ?? {
   city: "Los Angeles",
   state: "CA",
   genre: "Dance/Electronic",
-  image: "/photos/summit.webp",
+  image: (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/summit.webp",
   url: "",
   status: "",
   timezone: "",

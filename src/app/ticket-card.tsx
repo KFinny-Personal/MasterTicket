@@ -3,7 +3,7 @@ import { catalog } from "./events";
 import type { Seat } from "./tickets";
 
 // Upcoming paints the same local artwork before the carousel opens.
-export const ticketArt = { backgroundImage: "url(/photos/summit.webp)" };
+export const ticketArt = { backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/summit.webp)" };
 const show = catalog[0];
 const fields = ["Section", "Row", "Seat"] as const;
 

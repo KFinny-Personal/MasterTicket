@@ -87,7 +87,7 @@
 .stadium i {
   position: absolute;
   inset: 0;
-  background: url(/photos/venue.png) center/100% 100% no-repeat;
+  background: url(../../public/photos/venue.png) center/100% 100% no-repeat;
 }
 .stadium i:first-child {
   transform: scaleY(-1);
@@ -201,7 +201,7 @@
 .miniMap {
   width: 72px;
   height: 68px;
-  background: url(/photos/tiny-map.png) center/contain no-repeat;
+  background: url(../../public/photos/tiny-map.png) center/contain no-repeat;
   transform: translate(1px, -6px);
 }
 .listing > span > span {

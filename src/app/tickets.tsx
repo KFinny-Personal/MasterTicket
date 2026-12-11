@@ -307,7 +307,7 @@ export function MyTickets({
             <article className="pastCard" key={image}>
               <div
                 className="picture"
-                style={{ backgroundImage: "url(/photos/" + image + ".webp)" }}
+                style={{ backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/" + image + ".webp)" }}
               />
               <div>
                 <small>{date} · Past event</small>
