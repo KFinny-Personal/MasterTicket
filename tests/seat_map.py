@@ -19,7 +19,7 @@ with sync_playwright() as p:
  def dims():return page.locator('.mapScroll').evaluate('el=>[el.clientWidth,el.scrollWidth,el.scrollLeft,el.scrollTop]')
  def count():return page.locator('.dot.chosen').count()
  tap('My Tickets')
- page.wait_for_selector('.eventCard')
+ page.wait_for_selector('.eventDetails')
  tap('Seat map')
  page.wait_for_selector('.seatMap[open]')
  snap('base')
@@ -75,19 +75,19 @@ with sync_playwright() as p:
  assert 'limit reached' in page.locator('.mapStatus').inner_text()
  snap('many')
  page.locator('.useSeats').tap()
- assert page.locator('.seatList button').count()==8
- assert 'Row 3 · Seat 1' in page.locator('.seatList').inner_text()
+ assert page.locator('.orderSeats button').count()==8
+ assert ['107B','3','1'] in [c.locator('b').all_inner_texts() for c in page.locator('.orderTicket').all()]
  page.reload(wait_until='domcontentloaded')
  page.wait_for_selector('.ready')
  tap('My Tickets')
- page.wait_for_selector('.eventCard')
- assert page.locator('.seatList button').count()==8
+ page.wait_for_selector('.eventDetails')
+ assert page.locator('.orderSeats button').count()==8
  tap('Seat map')
  page.wait_for_selector('.seatMap[open]')
  tap('Reset')
  assert count()==5
  tap('Close seat map')
- assert page.locator('.seatList button').count()==8
+ assert page.locator('.orderSeats button').count()==8
  assert not errs,errs
  print(engine,w,'map checks passed')
  b.close()

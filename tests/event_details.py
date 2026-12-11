@@ -1,4 +1,4 @@
-"""Exercise the My Events drill-down with touch, browser history and a local Pages build."""
+"""Exercise the Upcoming order with touch, browser history and a local Pages build."""
 import os
 import re
 from pathlib import Path
@@ -59,11 +59,13 @@ def run(browser, width, height, installed, motion):
         page.goto(base, wait_until="domcontentloaded")
         page.wait_for_selector(".ready .feature")
         tap("My Tickets")
-        tap("John Summit event details")
-        settle(".eventDetails")
+        settle(".detailScroll")
         page.evaluate("document.fonts.ready")
         shot("details")
-        expect(page.locator("nav")).to_be_hidden()
+        expect(page.locator("nav")).to_be_visible()
+        expect(page.locator(".eventCover, .eventCard")).to_have_count(0)
+        expect(page.get_by_role("button", name="Upcoming (5)")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".viewTickets")).to_be_in_viewport()
         expect(cards).to_have_count(5)
         expect(details.locator(".detailLocation b")).to_have_text("×5")
         expect(details.locator(".orderHeading")).to_contain_text("Not valid for entry")
@@ -71,8 +73,10 @@ def run(browser, width, height, installed, motion):
         assert details.evaluate("""e=>[...e.querySelectorAll('h1,button,.orderFields b')].every(
             b=>b.scrollWidth <= b.clientWidth + 1)""")
         dock = details.locator(".ticketTools").bounding_box()
-        assert dock["y"] + dock["height"] <= height - (34 if installed else 0)
-        assert page.locator(".detailNav button").first.bounding_box()["y"] >= (59 if installed else 0)
+        assert dock["y"] + dock["height"] <= page.locator("nav").bounding_box()["y"]
+        bounds = scroll.bounding_box()
+        assert bounds["y"] + bounds["height"] <= dock["y"]
+        assert page.locator(".walletHeader button").first.bounding_box()["y"] >= (59 if installed else 0)
         if width == 430:
             assert page.locator(".detailSummary h1").bounding_box()["height"] < 30
         if height == 932:
@@ -88,7 +92,7 @@ def run(browser, width, height, installed, motion):
         page.go_back()
         expect(page.locator("dialog[open]")).to_have_count(0)
         check_ticket(5, "1")
-        tap("Back to Event Details")
+        tap("Back to Upcoming")
         expect(page.locator(".pass")).to_have_count(0)
         expect(details).to_be_visible()
         tap("Help")
@@ -117,14 +121,13 @@ def run(browser, width, height, installed, motion):
             assert abs(scroll.evaluate("e=>e.scrollTop") - before) < 2
         page.go_forward()
         check_ticket(5, "1")
-        tap("Back to Event Details")
+        tap("Back to Upcoming")
         expect(page.locator(".pass")).to_have_count(0)
         scroll.press("End")
         page.wait_for_function("""() => {
             const e=document.querySelector('.detailScroll');
             return e.scrollHeight-e.scrollTop-e.clientHeight < 2;
         }""")
-        settle(".detailNav")
         shot("venue")
         assert details.locator(".ticketTools").bounding_box() == dock
         link = details.locator(".moreOptions a")
@@ -147,14 +150,15 @@ def run(browser, width, height, installed, motion):
         page.get_by_label("Ticket 4 Seat", exact=True).fill("12")
         tap("Save changes")
         expect(cards.nth(3).locator("b")).to_have_text(["107B", "2", "12"])
-        tap("Back to My Events")
+        tap("Past (3)")
         expect(details).to_have_count(0)
+        expect(page.locator(".pastCard")).to_have_count(3)
         expect(page.locator("nav")).to_be_visible()
-        expect(page.locator(".seatList b").nth(3)).to_contain_text("Seat 12")
+        tap("Upcoming (5)")
+        expect(cards.nth(3).locator("b")).to_have_text(["107B", "2", "12"])
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector(".ready")
         tap("My Tickets")
-        tap("John Summit event details")
         expect(cards.nth(3).locator("b")).to_have_text(["107B", "2", "12"])
         tap("View seat map")
         page.locator(".seatRail button").first.tap()
@@ -162,9 +166,12 @@ def run(browser, width, height, installed, motion):
         expect(cards).to_have_count(4)
         expect(details.locator(".detailLocation b")).to_have_text("×4")
         expect(details.locator(".orderHeading")).to_contain_text("×4 Tickets")
-        page.go_back()
-        expect(details).to_have_count(0)
-        expect(page.locator(".seatList button")).to_have_count(4)
+        tap("Past (3)")
+        tap("Upcoming (4)")
+        expect(cards).to_have_count(4)
+        tap("Home")
+        tap("My Tickets")
+        expect(cards).to_have_count(4)
         assert not errors, errors
         print("PASS", case, motion, flush=True)
     except Exception:

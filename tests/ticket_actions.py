@@ -49,8 +49,10 @@ with sync_playwright() as pw:
         }"""), selector
 
     tap("My Tickets")
-    page.wait_for_selector(".seatList")
-    initial = page.locator(".seatList b").all_inner_texts()
+    page.wait_for_selector(".orderSeats")
+    initial = page.locator(".orderFields b").all_inner_texts()
+    labels = [f"Sec {sec} · Row {row} · Seat {seat}" for sec, row, seat in
+              (card.locator("b").all_inner_texts() for card in page.locator(".orderFields").all())]
     snap("upcoming")
     for action, option in (("Upgrade", "Floor"), ("Sell", "125.50"), ("Transfer", "Demo guest 2")):
         tap(action)
@@ -73,7 +75,7 @@ with sync_playwright() as pw:
             dialog.locator("select").select_option(option)
         snap(action.lower())
         review.tap()
-        expect(dialog.locator(".actionSeats > div")).to_have_text([initial[0], initial[4]])
+        expect(dialog.locator(".actionSeats > div")).to_have_text([labels[0], labels[4]])
         expect(dialog.get_by_role("status")).to_contain_text("$251.00" if action == "Sell" else option)
         snap(action.lower() + "-review")
         tap("Edit")
@@ -81,7 +83,7 @@ with sync_playwright() as pw:
         review.tap()
         tap("Done")
         expect(dialog).to_have_count(0)
-        expect(page.locator(".seatList b")).to_have_text(initial)
+        expect(page.locator(".orderFields b")).to_have_text(initial)
 
     tap("Open ticket 4")
     tap("Apple Wallet preview")

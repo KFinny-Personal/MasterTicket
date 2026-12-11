@@ -55,8 +55,8 @@ with sync_playwright() as pw:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
-    expect(page.locator(".seatList b")).to_have_text(
-        [f"Sec 107B · Row 2 · Seat {s['Seat']}" for s in distinct])
+    expect(page.locator(".orderFields b")).to_have_text(
+        [value for s in distinct for value in ("107B", "2", s["Seat"])])
     expect(button("Upcoming (4)")).to_be_visible()
     assert stored() == raw
     edit()

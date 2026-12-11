@@ -1,6 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
-  ArrowLeft, ArrowUpRight, ChevronRight, EllipsisVertical, MapPin,
+  ArrowUpRight, ChevronRight, EllipsisVertical, MapPin,
   Pencil, ScanBarcode, Tickets, Undo2,
 } from "lucide-react";
 import { catalog } from "./events";
@@ -19,54 +19,23 @@ const mapUrl = "https://maps.apple.com/?q=" + encodeURIComponent(show.venue + ",
 type DetailsProps = {
   seats: Seat[];
   viewing: boolean;
-  closing: boolean;
-  back: () => void;
-  onExited: () => void;
-  help: () => void;
   edit: () => void;
   openMap: () => void;
   openPreview: (index: number, button: HTMLButtonElement) => void;
-  notice: string;
+  priceFor: (seat: Seat) => string;
   undo?: () => void;
 };
 
 export function EventDetails({
-  seats, viewing, closing, back, onExited, help, edit, openMap, openPreview, notice, undo,
+  seats, viewing, edit, openMap, openPreview, priceFor, undo,
 }: DetailsProps) {
   const [extras, setExtras] = useState(false);
   const [options, setOptions] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const screen = useRef<HTMLElement>(null);
   const count = seats.length;
-  useLayoutEffect(() => {
-    screen.current?.focus({ preventScroll: true });
-  }, []);
 
   return (
-    <article
-      ref={screen}
-      className={"eventDetails" + (closing ? " closing" : "")}
-      aria-label="Event Details"
-      tabIndex={-1}
-      inert={viewing}
-      aria-hidden={viewing}
-      onAnimationEnd={event => {
-        if (closing && event.target === event.currentTarget && event.animationName === "passBack")
-          onExited();
-      }}
-      onKeyDown={event => {
-        if (event.key === "Escape" && !event.defaultPrevented) back();
-      }}
-    >
-      <header className={"detailNav" + (scrolled ? " shaded" : "")}>
-        <button aria-label="Back to My Events" onClick={back}>
-          <span><ArrowLeft size={21} aria-hidden="true" /></span>
-        </button>
-        <b aria-hidden="true">Event Details</b>
-        <button onClick={help} aria-haspopup="dialog"><span>Help</span></button>
-      </header>
-      <div className="detailScroll scroll" tabIndex={0} aria-label="Order and venue"
-        onScroll={event => setScrolled(event.currentTarget.scrollTop > 65)}>
+    <article className="eventDetails" aria-label="Event Details" inert={viewing} aria-hidden={viewing}>
+      <div className="walletBody detailScroll scroll" tabIndex={0} aria-label="Order and venue">
         <div className="detailPhoto picture" style={ticketArt} />
         <div className="detailContent">
           <section className="detailSummary">
@@ -128,10 +97,14 @@ export function EventDetails({
                 <div className="orderSeats">
                   {seats.map((seat, index) => (
                     <button key={index} className="orderTicket"
-                      aria-label={`View sample ticket ${index + 1}, section ${seat.Section}, row ${seat.Row}, seat ${seat.Seat}`}
+                      aria-label={`Open ticket ${index + 1}`}
+                      aria-describedby={`order-seat-${index}`}
                       onClick={event => openPreview(index, event.currentTarget)}>
-                      <strong>Sample {index + 1}</strong>
-                      <span className="orderFields">
+                      <strong>
+                        Sample {index + 1}
+                        <span>{priceFor(seat) ? priceFor(seat) + " · Dec 10" : "Seat price not listed"}</span>
+                      </strong>
+                      <span id={`order-seat-${index}`} className="orderFields">
                         {(["Section", "Row", "Seat"] as const).map(field => (
                           <span key={field}>{field}<b>{seat[field]}</b></span>
                         ))}
@@ -157,7 +130,6 @@ export function EventDetails({
           </section>
         </div>
       </div>
-      {notice && <p role="status" className="orderNotice">{notice}</p>}
       <TicketActions seats={seats} viewing={viewing} floating />
     </article>
   );

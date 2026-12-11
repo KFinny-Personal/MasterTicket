@@ -41,8 +41,8 @@ def run(browser,w,h,motion):
         visible(".seatResult")
         inside('.seatResult')
         tap("Undo")
-        visible(".seatList")
-        assert "Seat 2" in p.locator(".seatList b").first.inner_text()
+        visible(".orderSeats")
+        assert p.locator(".orderTicket").first.locator("b").all_inner_texts() == ["107B", "2", "2"]
         inside('.ticketTools')
         shot("upcoming")
         tap("Open ticket 5")
@@ -78,7 +78,7 @@ def run(browser,w,h,motion):
         tap('Back to feed')
         p.locator('.eventPage').wait_for(state='detached')
         tap('My Tickets')
-        visible('.seatList')
+        visible('.orderSeats')
         assert not errors,errors
         print("PASS",case,flush=True)
     except Exception:

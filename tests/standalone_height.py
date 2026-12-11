@@ -45,20 +45,28 @@ with sync_playwright() as pw:
             page.get_by_role("button", name=name, exact=True).first.tap()
 
         tap("My Tickets")
-        seats = page.locator(".seatList button")
+        seats = page.locator(".orderSeats button")
         expect(seats).to_have_count(5)
 
         def measure():
             return page.evaluate("""() => {
                 const r = s => document.querySelector(s).getBoundingClientRect();
                 return [r('nav').bottom, r('.walletBody').bottom,
-                        r('.seatList button:last-child').bottom, r('.ticketTools').top];
+                        r('.orderSeats button:last-child').bottom, r('.ticketTools').top];
             }""")
 
         case = f"{engine}-{height}-{short or 'normal'}"
         page.locator(".walletBody").evaluate("""el => Promise.all(el.getAnimations({subtree:true})
             .filter(a=>a.effect.getTiming().iterations===1).map(a=>a.finished.catch(()=>{})))""")
         page.screenshot(path=out / (case + ".png"), scale="css", animations="disabled")
+        # The order now scrolls. All five cards must be reachable above the dock.
+        for seat in seats.all():
+            seat.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+            assert seat.evaluate("""el => {
+                const r=el.getBoundingClientRect(), s=el.closest('.walletBody').getBoundingClientRect();
+                return r.top >= s.top-1 && r.bottom <= s.bottom+1 &&
+                    el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+            }""")
         bottom, scroll, last, actions = measure()
         print(case, bottom, scroll, last, actions, flush=True)
         assert abs(bottom - height) < 1 and last <= scroll + 1 and scroll <= actions
@@ -74,6 +82,7 @@ with sync_playwright() as pw:
         tap("Edit Details")
         tap("Row 3, seats 1–5")
         expect(page.locator(".seatResult")).to_be_visible()
+        seats.last.scroll_into_view_if_needed()
         assert measure()[2] <= measure()[1] + 1, measure()
         tap("Undo")
         assert not errors, errors

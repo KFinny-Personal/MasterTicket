@@ -135,7 +135,7 @@ with sync_playwright() as pw:
     touch("Move", 120, 245)
     touch("End")
     expect(page.locator(".pass")).to_have_count(0)
-    expect(page.locator(".seatList button")).to_have_count(5)
+    expect(page.locator(".orderSeats button")).to_have_count(5)
     expect(page.get_by_role("button", name="Upcoming (5)")).to_have_attribute("aria-pressed", "true")
     assert not errors, errors
     browser.close()

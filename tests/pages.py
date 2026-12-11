@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         page.get_by_role("button", name=name, exact=True).first.tap()
 
     tap("My Tickets")
-    page.wait_for_selector(".seatList")
+    page.wait_for_selector(".orderSeats")
     tap("Open ticket 1")
     page.wait_for_selector(".pass")
     for i in range(1, 6):

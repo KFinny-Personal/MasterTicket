@@ -1,6 +1,6 @@
 import { showLayer } from "./dialog-history";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { TicketActions, WalletPreview } from "./ticket-actions";
+import { WalletPreview } from "./ticket-actions";
 import { EventDetails } from "./event-details";
 import { TicketCarousel } from "./ticket-carousel";
 import { TicketCard, ticketArt } from "./ticket-card";
@@ -11,7 +11,6 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Armchair,
   Check,
   Undo2,
 } from "lucide-react";
@@ -298,40 +297,7 @@ export function MyTickets({
   const [past, setPast] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const [details, setDetails] = useState<"open" | "closing" | null>(null);
-  const cover = useRef<HTMLButtonElement | null>(null);
   const viewing = preview !== null;
-  const covered = viewing || !!details;
-
-  function openDetails(button: HTMLButtonElement) {
-    cover.current = button;
-    try {
-      window.history.pushState({ orderDetails: true }, "");
-    } catch {
-      // In-app Back also works in restricted web views.
-    }
-    setDetails("open");
-  }
-
-  function leaveDetails() {
-    if (details !== "open") return;
-    if (window.history.state?.orderDetails) window.history.back();
-    setDetails("closing");
-  }
-
-  useEffect(() => {
-    if (details !== "closing") return;
-    const timer = window.setTimeout(() => setDetails(null), 320);
-    return () => clearTimeout(timer);
-  }, [details]);
-
-  useLayoutEffect(() => {
-    if (!covered && cover.current) {
-      cover.current.focus({ preventScroll: true });
-      cover.current = null;
-    }
-  }, [covered]);
-  const show = catalog[0];
 
   // One history entry per viewer, never one per swipe. Safari's own back
   // gesture and the in-app back button both return to the same scrolled list.
@@ -339,7 +305,7 @@ export function MyTickets({
     opener.current = button;
     if (!window.history.state?.ticketPreview) {
       try {
-        window.history.pushState({ ticketPreview: index + 1, orderDetails: !!details }, "");
+        window.history.pushState({ ticketPreview: index + 1 }, "");
       } catch {
         // Restricted web views still have the in-app controls and edge gesture.
       }
@@ -349,13 +315,7 @@ export function MyTickets({
 
   useEffect(() => {
     function restore() {
-      const { ticketPreview: position, orderDetails } = window.history.state ?? {};
-      if (orderDetails) {
-        setPast(false);
-        setDetails("open");
-      } else {
-        setDetails(current => current ? "closing" : null);
-      }
+      const position = window.history.state?.ticketPreview;
       if (Number.isInteger(position) && position >= 1 && position <= seats.length) {
         setPast(false);
         setPreview(position - 1);
@@ -373,14 +333,14 @@ export function MyTickets({
 
   return (
     <>
-      <header className="walletHeader" inert={covered} aria-hidden={covered}>
+      <header className="walletHeader" inert={viewing} aria-hidden={viewing}>
         <button className="mapLink" onClick={openMap}>
           Seat map
         </button>
         <h1>My Events</h1>
         <button onClick={help}>Help</button>
       </header>
-      <div className="walletTabs" inert={covered} aria-hidden={covered}>
+      <div className="walletTabs" inert={viewing} aria-hidden={viewing}>
         <button aria-pressed={!past} onClick={() => setPast(false)}>
           Upcoming ({seats.length})
         </button>
@@ -388,9 +348,9 @@ export function MyTickets({
           Past (3)
         </button>
       </div>
-      <div className="walletBody scroll" key={String(past)} inert={covered} aria-hidden={covered}>
-        {past ? (
-          pastEvents.map(({ image, name, date, place }) => (
+      {past ? (
+        <div className="walletBody scroll">
+          {pastEvents.map(({ image, name, date, place }) => (
             <article className="pastCard" key={image}>
               <div
                 className="picture"
@@ -402,54 +362,21 @@ export function MyTickets({
                 <p>{place}</p>
               </div>
             </article>
-          ))
-        ) : (
-          <section className="eventCard">
-            <button
-              className="eventCover"
-              aria-label="John Summit event details"
-              onClick={event => openDetails(event.currentTarget)}
-            >
-              <span className="picture" style={ticketArt}>
-                <b>{show.date}</b>
-              </span>
-              <span className="walletText">
-                <strong>JOHN SUMMIT: CTRL ESCAPE TOUR</strong>
-                <ChevronRight size={18} aria-hidden="true" />
-                <span>
-                  {show.time} · {show.venue}
-                </span>
-              </span>
-            </button>
-            <div className="seatList">
-              {seats.map((s, i) => (
-                <button
-                  key={i}
-                  aria-label={"Open ticket " + (i + 1)}
-                  onClick={(e) => openPreview(i, e.currentTarget)}
-                >
-                  <span className="seatGlyph">
-                    <Armchair size={21} />
-                  </span>
-                  <span>
-                    <b>
-                      Sec {s.Section} · Row {s.Row} · Seat {s.Seat}
-                    </b>
-                    <small>
-                      {listedPrice(s) ? "Standard Adult · Dec 10" : "Seat price not listed"}
-                    </small>
-                  </span>
-                  <strong className="seatPrice">{listedPrice(s)}</strong>
-                  <ChevronRight size={20} />
-                </button>
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-      {!past && <TicketActions seats={seats} viewing={covered} />}
-      {notice && !past && !covered && (
-        <div className="seatResult">
+          ))}
+        </div>
+      ) : (
+        <EventDetails
+          seats={seats}
+          viewing={viewing}
+          edit={edit}
+          openMap={openMap}
+          openPreview={openPreview}
+          undo={undo}
+          priceFor={listedPrice}
+        />
+      )}
+      {notice && !past && (
+        <div className="seatResult" inert={viewing} aria-hidden={viewing}>
           <span role="status">
             <Check size={17} aria-hidden="true" />
             {notice}
@@ -462,24 +389,8 @@ export function MyTickets({
           )}
         </div>
       )}
-      {details && (
-        <EventDetails
-          seats={seats}
-          viewing={viewing}
-          closing={details === "closing"}
-          back={leaveDetails}
-          onExited={() => setDetails(null)}
-          help={help}
-          edit={edit}
-          openMap={openMap}
-          openPreview={openPreview}
-          notice={notice}
-          undo={undo}
-        />
-      )}
       {viewing && (
         <TicketViewer
-          fromDetails={!!details}
           seats={seats}
           initialIndex={preview}
           wallet={wallet}
@@ -494,7 +405,6 @@ export function MyTickets({
 }
 
 function TicketViewer({
-  fromDetails,
   seats,
   initialIndex,
   wallet,
@@ -502,7 +412,6 @@ function TicketViewer({
   onClose,
 }: {
   seats: Seat[];
-  fromDetails: boolean;
   initialIndex: number;
   wallet: string[];
   toggleWallet: (id: string) => void;
@@ -601,7 +510,7 @@ function TicketViewer({
       }}
     >
       <header className="walletHeader">
-        <button aria-label={fromDetails ? "Back to Event Details" : "Back to Upcoming"} onClick={back}>
+        <button aria-label="Back to Upcoming" onClick={back}>
           <ArrowLeft size={23} aria-hidden="true" />
         </button>
         <div className="ticketHeading">

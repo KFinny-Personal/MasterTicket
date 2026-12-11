@@ -23,14 +23,14 @@ with sync_playwright() as p:
   page.wait_for_selector('.quickSeats')
  def values():return page.locator('.editorLine input').evaluate_all('els=>els.map(i=>i.value)')
  def check(row,first):
-  page.wait_for_selector('.seatList')
+  page.wait_for_selector('.orderSeats')
   assert page.locator('.sheet, .scrim, .wallet .spin').count()==0
   assert page.locator('nav [aria-current=page]').get_attribute('aria-label')=='My Tickets'
   assert page.locator('.walletTabs button').first.get_attribute('aria-pressed')=='true'
   assert '(5)' in page.locator('.walletTabs button').first.inner_text()
   expect=list('25431') if row==2 and first==1 else [str(i) for i in range(first,first+5)]
-  assert page.locator('.seatList button').count()==5
-  assert page.locator('.seatList b').all_inner_texts()==[f'Sec 107B · Row {row} · Seat {n}' for n in expect]
+  assert page.locator('.orderSeats button').count()==5
+  assert page.locator('.orderFields b').all_inner_texts()==[v for n in expect for v in ('107B', str(row), n)]
   assert page.locator('.walletBody').evaluate('el=>el.clientWidth===el.scrollWidth')
  def group(row,first):
   edit()
@@ -42,7 +42,7 @@ with sync_playwright() as p:
   assert page.locator('.seatResult').evaluate('el=>el.clientWidth===el.scrollWidth')
   assert page.locator('.seatResult').evaluate('el=>el.getBoundingClientRect().bottom<=document.querySelector("nav").getBoundingClientRect().top+1')
  tap('My Tickets')
- page.wait_for_selector('.seatList')
+ page.wait_for_selector('.orderSeats')
  page.locator('.walletTabs button').last.tap()
  page.wait_for_selector('.pastCard')
  group(3,1)
@@ -61,7 +61,7 @@ with sync_playwright() as p:
   page.wait_for_selector('.sampleGraphic')
   assert page.locator('.ticketSlide[aria-hidden=false] .seatInfo strong').all_inner_texts()==['107B','12',str(i+6)]
   assert page.locator('.ticketSlide[aria-hidden=false] .sampleGraphic strong').inner_text()=='SAMPLE'
-  assert page.locator('.seatResult').count()==0
+  assert page.locator('.seatResult[inert]').count()==1
   assert 'Not valid for entry' in page.locator('.ticketSlide[aria-hidden=false]').inner_text()
   tap('Back to Upcoming')
   page.wait_for_selector('.pass',state='detached')
@@ -82,13 +82,13 @@ with sync_playwright() as p:
  page.get_by_label('Ticket 4 Seat',exact=True).fill('12')
  tap('Save changes')
  tap('My Tickets')
- page.wait_for_selector('.seatList')
- assert page.locator('.seatList b').nth(3).inner_text().endswith('Seat 12')
+ page.wait_for_selector('.orderSeats')
+ assert page.locator('.orderTicket').nth(3).locator('b').last.inner_text()=='12'
  group(4,1)
  edit()
  tap('Undo')
- page.wait_for_selector('.seatList')
- assert page.locator('.seatList b').nth(3).inner_text().endswith('Seat 12')
+ page.wait_for_selector('.orderSeats')
+ assert page.locator('.orderTicket').nth(3).locator('b').last.inner_text()=='12'
  assert not errors,errors
  print(engine,width,'all 22 groups, auto return from Past, reselect, both Undo paths, reload, 5 detail screens, map and manual edits passed')
  b.close()

@@ -48,7 +48,7 @@ def check_sync(page):
 
     def save(count):
         page.locator(".useSeats").tap()
-        expect(page.locator(".seatList button")).to_have_count(count)
+        expect(page.locator(".orderSeats button")).to_have_count(count)
 
     tap("My Tickets")
     tap("Seat map")
@@ -101,7 +101,7 @@ def check_sync(page):
     expect(page.get_by_label("Jump to row")).to_have_value("")
     expect(page.locator(".useSeats b")).to_have_text("$686.20")
     tap("Close seat map")
-    expect(page.locator(".seatList b").first).to_contain_text("105B")
+    expect(page.locator(".orderFields b").first).to_contain_text("105B")
 
 
 if __name__ == "__main__":

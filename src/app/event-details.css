@@ -1,62 +1,29 @@
-/* Keep the existing Upcoming scroll position and tab-bar geometry underneath. */
-.walletText { position: relative; }
-.walletText > svg { position: absolute; right: 10px; top: 16px; color: #5c6670; }
-.walletText strong { padding-right: 15px; }
-.panel.wallet:has(.eventDetails) {
-  overflow: visible;
-  z-index: 5;
-}
-.phone:has(.eventDetails) > nav { visibility: hidden; }
+/* Upcoming occupies the space between the My Events tabs and the app bar.
+   The action row has its own space outside the scrollable order. */
 .eventDetails {
-  --dock: calc(var(--bottom) + 10px);
-  position: absolute;
-  inset: 0 0 calc(-1 * var(--bar));
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
   color: white;
   background: #121212;
   container-type: inline-size;
-  animation: enter .32s cubic-bezier(.22,.73,.21,1) both;
 }
-.eventDetails.closing { animation: passBack .25s ease-in both; pointer-events: none; }
-.eventDetails:focus, .detailScroll:focus { outline: none; }
+.eventDetails .detailScroll {
+  container-type: size;
+  padding: 0;
+  scroll-padding-block: 8px;
+}
+.detailScroll:focus { outline: none; }
 .eventDetails :is(button, a):focus-visible { outline: 2px solid #96c5ff; outline-offset: -3px; }
-.detailScroll {
-  height: 100%;
-  scroll-padding: calc(var(--top) + 54px) 0 calc(var(--dock) + 76px);
-}
-.detailNav {
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto;
-  padding: max(8px, var(--top)) 16px 6px;
-  display: flex;
-  justify-content: space-between;
-  pointer-events: none;
-  transition: background-color .18s;
-}
-.detailNav.shaded { background-color: #121212; }
-.detailNav button { min-width: 44px; height: 44px; display: grid; place-items: center; pointer-events: auto; }
-.detailNav span {
-  display: grid;
-  place-items: center;
-  height: 34px;
-  min-width: 34px;
-  border-radius: 20px;
-  background: #101012a6;
-  backdrop-filter: blur(8px);
-  font-size: 14px;
-}
-.detailNav > b { align-self: center; font-size: 16px; opacity: 0; transition: opacity .18s; }
-.detailNav.shaded > b { opacity: 1; }
-.detailNav svg { stroke-width: 2; }
-.detailNav button:last-child span { padding: 0 13px; }
-.detailNav.shaded span { background: #343436; }
 .detailPhoto.picture {
   width: 100%;
-  aspect-ratio: 2;
-  background-position: center;
+  /* Reserve space for the summary and three cards on a Pro Max. */
+  height: clamp(108px, 100cqh - 501px, 215px);
+  background-position: 50% 20%;
   border-image: fill 0 linear-gradient(#0005, transparent 30%, transparent 75%, #0002);
 }
-.detailContent { margin: 0 16px; padding-bottom: calc(var(--dock) + 82px); }
+.detailContent { margin: 0 16px; padding-bottom: 16px; }
 .detailSummary { position: relative; background: #242424; padding-top: 12px; }
 .detailDate {
   position: absolute;
@@ -82,7 +49,7 @@
   justify-content: space-between;
   gap: 8px;
 }
-.detailLocation { margin: 13px 16px 0; padding-bottom: 17px; font-size: 13px; line-height: 1.35; }
+.detailLocation { margin: 9px 16px 0; padding-bottom: 12px; font-size: 13px; line-height: 1.35; }
 .detailLocation > span { text-wrap: pretty; }
 .detailLocation b { flex: none; gap: 2px; font-size: 15px; }
 .viewTickets {
@@ -101,7 +68,7 @@
 }
 .detailTabs button {
   flex: 1;
-  height: 51px;
+  height: 44px;
   color: #e1e1e1;
   font-size: 13px;
   text-align: center;
@@ -118,7 +85,7 @@
   transition: transform .22s ease-out;
 }
 .detailTabs:has(button:last-child[aria-selected=true])::after { transform: translateX(calc(100% + 12px)); }
-.orderHeading { padding: 20px 0 12px; }
+.orderHeading { padding: 10px 0 8px; }
 .orderHeading button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; }
 .orderHeading svg { stroke-width: 2.5; }
 .eventDetails h2 { font-size: 16px; font-weight: 800; }
@@ -127,11 +94,13 @@
 .orderOptions { margin-bottom: 12px; background: #28282a; padding-inline: 16px; }
 .orderOptions button { width: 100%; min-height: 48px; justify-content: flex-start; font-weight: 600; }
 .orderOptions svg:nth-child(2) { margin-left: auto; }
-.orderSeats { display: grid; gap: 12px; }
+.orderSeats { display: grid; gap: 8px; }
 .orderTicket { background: #242424; width: 100%; scroll-margin-block: 4px; }
 .orderTicket > strong {
-  display: block;
-  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 16px;
   line-height: 17px;
   font-size: 13px;
   border-bottom: 2px solid #121212;
@@ -139,7 +108,7 @@
 .orderFields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0,1fr));
-  padding: 13px 16px;
+  padding: 7px 16px;
   font-size: 12px;
   line-height: 16px;
   color: #d1d1d1;
@@ -150,7 +119,7 @@
 .orderFields > span:last-child { text-align: right; }
 .orderFields b {
   display: block;
-  margin-top: 6px;
+  margin-top: 3px;
   color: white;
   font-size: 16px;
   font-weight: 800;
@@ -171,58 +140,22 @@
 .venueAddress, .moreOptions button { width: 100%; background: #242424; padding: 16px; font-size: 15px; }
 .venueAddress small { display: block; color: #ccc; margin-top: 5px; font-size: 13px; }
 .moreOptions button { margin-top: 2px; font-weight: 700; }
+.orderTicket > strong span { font-weight: 400; color: #c8c8cb; }
+.orderTicket:active { background: #333; }
 .eventDetails > .ticketTools {
-  position: absolute;
-  inset: auto 0 var(--dock);
   width: min(234px, 82%);
   border: none;
-  margin: auto;
+  margin: 8px auto;
   color: #171717;
-  box-shadow: 0 3px 18px #0004;
+  box-shadow: 0 2px 12px #0006;
 }
 .eventDetails .ticketTools button { font-size: 12px; font-weight: 400; gap: 4px; }
 .eventDetails .ticketTools svg { stroke-width: 1.65; }
-.orderNotice {
-  position: absolute;
-  inset: auto 12px calc(var(--dock) + 67px);
-  margin: auto;
-  width: fit-content;
-  padding: 10px 14px;
-  border-radius: 24px;
-  background: #38383c;
-  box-shadow: 0 2px 8px #0006;
-  font-weight: 600;
-  pointer-events: none;
-}
 @container (max-width: 370px) {
   .eventDetails .detailSummary h1 { font-size: 18px; }
   .orderFields b { font-size: 15px; }
 }
-/* On tall screens the controls float over the scrolling list. Leave
-   enough room for three complete cards at the 430 × 932 target. */
-@media (min-height: 960px) {
-  .eventDetails { --dock: calc(var(--bottom) + 16px); }
-  .orderFields { padding-block: 18px; }
-  .orderTicket > strong { padding-block: 13px; }
-}
-
-
-/* On shorter screens keep scrollable content above the controls so that
-   the dock cannot obscure the middle column or an order action. */
-@media (max-height: 895px), (max-width: 400px) {
-  .detailScroll {
-    height: calc(100% - var(--dock) - 66px);
-    scroll-padding-bottom: 8px;
-  }
-  .detailContent { padding-bottom: 4px; }
-  .eventDetails > .ticketTools { box-shadow: 0 2px 12px #0006; }
-}
-@media (max-height: 620px) {
-  .detailPhoto.picture { height: clamp(112px, 22dvh, 136px); background-position: 50% 24%; }
+@container (max-height: 440px) {
   .detailSummary { padding-top: 8px; }
   .detailLocation { margin-top: 7px; padding-bottom: 10px; }
-  .detailTabs button { height: 44px; }
-  .orderHeading { padding-block: 10px 8px; }
-  .orderTicket > strong { padding-block: 10px; }
-  .orderFields { padding-block: 10px; }
 }

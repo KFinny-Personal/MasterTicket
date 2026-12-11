@@ -81,7 +81,6 @@
   color: #004dc8;
   font-weight: 700;
 }
-.eventCard,
 .pastCard {
   display: block;
   overflow: hidden;
@@ -90,20 +89,6 @@
   border: 1px solid #e3e5e8;
   box-shadow: 0 2px 10px #0000000f;
   animation: appear 0.25s both;
-}
-.eventCard .picture {
-  position: relative;
-  height: 170px;
-  background-position: 50% 30%;
-}
-.eventCard .picture b {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  background: #000;
-  color: white;
-  padding: 7px 12px;
-  font-size: 14px;
 }
 .sample {
   display: inline-block;
@@ -114,22 +99,6 @@
   letter-spacing: 1px;
   font-size: 12px;
   font-weight: 800;
-}
-.walletText {
-  display: grid;
-  gap: 6px;
-  padding: 16px;
-  color: #5c6670;
-}
-.walletText strong {
-  font-size: 17px;
-  letter-spacing: -0.1px;
-  font-weight: 800;
-  color: #1f262d;
-}
-.walletText b {
-  font-weight: 600;
-  color: #026cdf;
 }
 .pastCard {
   display: flex;
@@ -428,58 +397,7 @@
   padding: 7px 9px;
 }
 
-.eventCover {
-  display: block;
-  width: 100%;
-}
-.seatList {
-  padding-inline: 16px;
-}
-.seatList button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 11px 0;
-  border-top: 1px solid #e3e5e8;
-}
-.seatGlyph {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: var(--blue);
-  background: #edf3ff;
-  display: grid;
-  place-items: center;
-  flex: none;
-}
-.seatGlyph svg {
-  stroke-width: 1.9;
-}
-.seatList button > svg {
-  margin-left: auto;
-  color: #606977;
-}
-.seatList b {
-  font-size: 16px;
-  display: block;
-}
-.seatList small {
-  display: block;
-  margin-top: 2px;
-  color: #545f69;
-  font-size: 14px;
-  overflow-wrap: anywhere;
-}
-.seatList button {gap: 9px}
-.seatList button > svg {margin-left: 0}
-.seatList .seatPrice {margin-left: auto; color: #094bc8; font-size: 15px}
-.seatList button > span:nth-child(2) {min-width: 0}
-.seatList button b {font-size: 15px;overflow-wrap:anywhere}
 @media(max-width:400px){
-  .seatList {padding-inline:12px}
-  .seatList button {gap:6px}
-  .seatList button b,.seatList .seatPrice {font-size:14px}
   .editShow .picture {width:46px;height:44px}
   .editShow {gap:8px}
   .editShow small {font-size:12px}
@@ -586,51 +504,18 @@
   .walletBody {
     padding: 12px;
   }
-  .editShow .picture, .seatGlyph {display:none}
-  .seatList {
-    padding-inline: 10px;
-  }
+  .editShow .picture {display:none}
   .editorGrid {
     gap: 6px;
     grid-template-columns: 42px 1.2fr 1fr 1fr;
   }
 }
 
-/* Keep the card fitted to its seat rows. */
-.walletBody .eventCard {
-  display: flex;
-  flex-direction: column;
-}
-.eventCard .eventCover {flex: none}
-.eventCard .picture {height: clamp(152px, 20vh, 195px)}
-.eventCard .walletText {padding-block: 17px; font-size: 15px}
-.eventCard .walletText strong {font-size: clamp(17px, 4.3vw, 19px)}
-.eventCard .seatList {
-  display: grid;
-  grid-auto-rows: minmax(clamp(58px, 7.6dvh, 72px), auto);
-  flex: 1 0 auto;
-}
-@media (min-width: 410px) {
-  .seatList button b, .seatList .seatPrice {font-size: 16px}
-  .seatList small {font-size: 15px}
-  .seatGlyph {width: 40px;height: 40px}
-  .seatList button {gap: 10px}
-}
-@media (max-height: 860px) {
-  .eventCard .picture {height: clamp(140px, 19vh, 165px)}
-  .eventCard .walletText {padding-block: 12px}
-}
 .walletHeader button.mapLink {justify-self:start;font-size:15px;font-weight:600}
 .walletTabs {position:relative}
 .walletTabs::after {content:"";position:absolute;height:3px;background:white;bottom:0;left:0;width:50%;transition:transform .2s ease-out}
 .walletTabs:has(button:last-child[aria-pressed=true])::after {transform:translateX(100%)}
 .walletTabs button {transition:color .2s ease-out}
-.seatList button {padding-block:8px;transition:background-color .2s,opacity .16s}
-.seatList button:active {background:#f1f5ff}
-.eventCard .walletText {padding-block:14px}
-.seatList button > svg {width:17px}
-.eventCard .walletText strong {font-size:clamp(15px,4.05vw,18px)}
-.eventCard .walletText span {font-size:14px}
 .savedNotice {z-index:6}
 
 .quickSeats {padding-top:16px;border-block:1px solid #393939}
