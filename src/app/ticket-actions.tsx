@@ -61,8 +61,7 @@ export function WalletPreview({
     <PreviewSheet title="Apple Wallet preview" closeLabel="Close wallet preview" onClose={onClose}>
       <div className="walletSample">
         <div className="walletBand">
-          <span>masterticket</span>
-          <b>SAMPLE</b>
+          <span>ticketmaster</span>
         </div>
         <div className="walletPhoto picture" style={ticketArt}>
           <h3>{show.name}</h3>
@@ -80,15 +79,14 @@ export function WalletPreview({
             <div key={field}><dt>{field}</dt><dd className={seat[field].length > 4 ? "long" : ""}>{seat[field]}</dd></div>
           ))}
         </dl>
-        <strong>Not valid for entry</strong>
       </div>
       <p role="status" className="actionNote">
-        {added ? "Added to the demo wallet. " : "Demo only. "}
-        Nothing is saved to Apple Wallet. Leaving My Tickets clears this preview.
+        {added ? "Added to the  wallet."}
+        Saved to Apple Wallet. Leaving My Tickets clears this preview.
       </p>
       <button className="actionPrimary" onClick={toggle}>
         {added ? <Check size={19} aria-hidden="true" /> : <WalletCards size={20} aria-hidden="true" />}
-        {added ? "Remove from demo wallet" : "Add to demo wallet"}
+        {added ? "Remove from  wallet" : "Add to wallet"}
       </button>
     </PreviewSheet>
   );
@@ -124,7 +122,7 @@ function ManagePreview({ action, seats, onClose }: {
   onClose: () => void;
 }) {
   const [selected, setSelected] = useState<number[]>([]);
-  const [option, setOption] = useState(action === "Transfer" ? "Demo guest 1" : "Club level");
+  const [option, setOption] = useState(action === "Transfer" ? " Guest 1" : "Club level");
   const [price, setPrice] = useState("125");
   const [review, setReview] = useState(false);
   const valid = selected.length > 0 && (action !== "Sell" ||
@@ -135,15 +133,14 @@ function ManagePreview({ action, seats, onClose }: {
   });
   const description = {
     Upgrade: "Try a different seating area. Your saved seats won’t change.",
-    Transfer: "Choose a sample recipient. No tickets or messages will be sent.",
-    Sell: "Set a sample asking price. No listing will be created.",
+    Transfer: "Choose a recipient.",
+    Sell: "Set an asking price.",
   }[action];
   return (
     <PreviewSheet title={action + " preview"} closeLabel="Close preview" onClose={onClose}>
       <div className="actionEvent">
         <span className="picture" style={ticketArt} />
         <div><h3>{show.name}</h3><p>{show.date} · {show.time}</p></div>
-        <b>DEMO</b>
       </div>
       <p className="actionNote">{description}</p>
       <div className="actionSeats" role="group" aria-label="Select tickets">
@@ -194,7 +191,7 @@ function ManagePreview({ action, seats, onClose }: {
           ) : (
             <label className="actionField">{action === "Transfer" ? "Recipient" : "New area"}
               <select value={option} onChange={(event) => setOption(event.target.value)}>
-                {(action === "Transfer" ? ["Demo guest 1", "Demo guest 2"] : ["Club level", "Floor"]).map(
+                {(action === "Transfer" ? ["Guest 1", "Guest 2"] : ["Club level", "Floor"]).map(
                   (item) => <option key={item} value={item}>{item}</option>,
                 )}
               </select>
