@@ -166,7 +166,7 @@ export function TicketCard({
   price,
   position,
 }: TicketCardProps) {
-  if (seat.admission === "artist") return <ArtistPass />;
+  if (seat.admission === "artist") return <ArtistPass position={position} />;
   return <EventTicketCard seat={seat} price={price} position={position} />;
 }
 

@@ -38,7 +38,7 @@ const fields = ["Section", "Row", "Seat"] as const;
 export type Seat = Record<(typeof fields)[number], string> & (
   | { admission?: undefined; gaId?: never }
   | { admission: "ga"; gaId: string }
-  | { admission: "artist"; gaId?: never }
+  | { admission: "artist"; passNumber?: number; gaId?: never }
 );
 function assignedBlock(row: number, first: number): Seat[] {
   return Array.from({ length: 6 }, (_, n) => ({
@@ -49,8 +49,13 @@ export const defaults = assignedBlock(dec11Selection.row, dec11Selection.from);
 const key = "masterticket.preview.107b.v4";
 const previousKey = "masterticket.preview.107b.v3";
 const oldStarter = ["2", "5", "4", "3", "1"];
-const artistPass: Seat = { admission: "artist", Section: "Backstage", Row: "", Seat: "" };
-const artistPreset = [artistPass];
+const artistPreset: Seat[] = Array.from({ length: 5 }, (_, index) => ({
+  admission: "artist",
+  passNumber: index + 1,
+  Section: "Backstage",
+  Row: "",
+  Seat: "",
+}));
 const floorPresale: Seat[] = Array.from({ length: 5 }, (_, index) => ({
   admission: "ga",
   gaId: "flga10-" + (index + 1),
@@ -72,7 +77,11 @@ const valid = (value: unknown) =>
 function validTicket(value: unknown): value is Seat {
   if (!value || typeof value !== "object") return false;
   const s = value as Record<string, unknown>;
-  if (s.admission === "artist") return s.Section === artistPass.Section && s.Row === "" && s.Seat === "";
+  if (s.admission === "artist") {
+    const n = s.passNumber;
+    return s.Section === "Backstage" && s.Row === "" && s.Seat === "" &&
+      (n === undefined || (typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= artistPreset.length));
+  }
   if (s.admission === "ga") {
     return s.Section === "FLGA10" && s.Row === "" && s.Seat === "" &&
       typeof s.gaId === "string" && /^flga10-[1-5]$/.test(s.gaId);
@@ -80,7 +89,7 @@ function validTicket(value: unknown): value is Seat {
   return s.admission === undefined && fields.every((f) => valid(s[f]));
 }
 function normalizeSeat(s: Seat): Seat {
-  if (s.admission === "artist") return artistPass;
+  if (s.admission === "artist") return artistPreset[(s.passNumber ?? 1) - 1];
   if (s.admission === "ga") {
     return { admission: "ga", gaId: s.gaId, Section: "FLGA10", Row: "", Seat: "" };
   }
@@ -92,7 +101,7 @@ function normalizeSeat(s: Seat): Seat {
 }
 // The editor allows hyphens in a field, so use a separator it cannot contain.
 export function seatId(s: Seat) {
-  if (s.admission === "artist") return "artist-backstage";
+  if (s.admission === "artist") return "artist-backstage-" + (s.passNumber ?? 1);
   if (s.admission === "ga") return s.gaId;
   return [s.Section, s.Row, s.Seat].join(":");
 }
@@ -107,6 +116,10 @@ export function readSeats(): Seat[] {
       saved.length <= 8 &&
       saved.every(validTicket)
     ) {
+      // The original artist preset stored a single pass without a number.
+      if (saved.length === 1 && saved[0].admission === "artist" && saved[0].passNumber === undefined) {
+        return artistPreset;
+      }
       if (current === null && saved.length === oldStarter.length &&
           saved.every((seat, index) => !seat.admission && seat.Section === "107B" &&
             seat.Row === "2" && seat.Seat === oldStarter[index])) {
@@ -216,7 +229,7 @@ export function TicketEditor({
         </button>
         <button type="button" className="floorPresalePreset artistPreset"
           aria-pressed={sameGroup(artistPreset, seats)} onClick={() => switchSeats(artistPreset)}>
-          <span><strong className="goldFoil">Artist Pass · All Access</strong><small>Backstage · Artist Lounge</small></span>
+          <span><strong className="goldFoil">{artistPreset.length} Artist Passes · All Access</strong><small>Backstage · Artist Lounge</small></span>
           {sameGroup(artistPreset, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
         </button>
         <button
@@ -510,7 +523,7 @@ function TicketViewer({
           key={seatId(seat)}
           seat={seat}
           price={listedPrice(seat)}
-          position={`Ticket ${i + 1} of ${seats.length}`}
+          position={`${seat.admission === "artist" ? "Pass" : "Ticket"} ${i + 1} of ${seats.length}`}
         />
       )),
     [seats],

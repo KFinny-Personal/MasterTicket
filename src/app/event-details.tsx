@@ -108,7 +108,7 @@ export function EventDetails({
                         onClick={event => openPreview(index, event.currentTarget)}>
                         <strong id={`order-badge-${index}`}>
                           {artist ? "Artist Pass" : isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Ticket ${index + 1}`}
-                          <span>{artist ? "Design preview" : isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : null}</span>
+                          <span>{artist ? `Pass ${seat.passNumber} · Design preview` : isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : null}</span>
                         </strong>
                         <span id={`order-seat-${index}`}>
                           {artist ? <span className="artistOrderAccess"><b className="goldFoil">All Access</b><small>{artistAccess}</small></span> : isGA ? <GeneralAdmissionFields section={seat.Section} /> : (

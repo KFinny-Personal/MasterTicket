@@ -286,7 +286,7 @@ export function SeatMap({
     setInfo("");
     if (chosen.has(id(s))) {
       setDraft(draft.filter((v) => id(v) !== id(s)));
-      setTip(s.admission === "artist" ? "Removed the backstage artist pass" : s.admission === "ga" ? "Removed one FLGA10 general admission ticket" : "Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
+      setTip(s.admission === "artist" ? "Removed backstage pass " + s.passNumber : s.admission === "ga" ? "Removed one FLGA10 general admission ticket" : "Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
     } else if (draft.length < 8) {
       setDraft([...draft, s]);
       setTip(
@@ -543,14 +543,14 @@ export function SeatMap({
           {draft.map((s, i) => (
             <button
               key={id(s)}
-              aria-label={s.admission === "artist" ? "Remove backstage artist pass" : s.admission === "ga" ? "Remove FLGA10 ticket " + (i + 1) : "Remove " + [s.Section, s.Row, s.Seat].join("-")}
+              aria-label={s.admission === "artist" ? "Remove backstage artist pass " + s.passNumber : s.admission === "ga" ? "Remove FLGA10 ticket " + (i + 1) : "Remove " + [s.Section, s.Row, s.Seat].join("-")}
               onClick={() => toggle(s)}
             >
               <span>
                 <small>
                   {s.Section}{!s.admission && " · R" + s.Row}
                 </small>
-                <b>{s.admission === "artist" ? "All Access" : s.admission === "ga" ? "GA · " + (i + 1) : "Seat " + s.Seat}</b>
+                <b>{s.admission === "artist" ? "Pass " + s.passNumber : s.admission === "ga" ? "GA · " + (i + 1) : "Seat " + s.Seat}</b>
                 <small className="mapPrice">
                   {listedPrice(s) || "Unpriced"}
                 </small>

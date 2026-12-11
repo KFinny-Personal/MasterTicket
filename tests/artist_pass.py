@@ -26,7 +26,8 @@ with sync_playwright() as pw:
         def choose_artist():
             editor()
             page.locator(".artistPreset").tap()
-            expect(page.locator(".artistOrder")).to_contain_text("All Access")
+            expect(page.locator(".artistOrder")).to_have_count(5)
+            expect(page.locator(".artistOrder").last).to_contain_text("Pass 5 · Design preview")
 
         page.goto(url, wait_until="domcontentloaded")
         page.locator(".ready").first.wait_for()
@@ -37,7 +38,7 @@ with sync_playwright() as pw:
         page.reload(wait_until="domcontentloaded")
         page.locator(".ready").first.wait_for()
         tap("My Tickets")
-        expect(page.locator(".orderHeading p")).to_have_text("1 Ticket")
+        expect(page.locator(".orderHeading p")).to_have_text("5 Tickets")
         tap("Seat map")
         expect(page.locator(".gaMapInfo")).to_contain_text("Artist Pass")
         tap("Close seat map")
@@ -61,10 +62,33 @@ with sync_playwright() as pw:
         expect(page.locator(".artistWallet")).to_contain_text("All Access")
         tap("Add to wallet")
         tap("Close wallet preview")
+        # Exercise the actual carousel gesture with trusted mobile touch input.
+        client = page.context.new_cdp_session(page) if engine == "chromium" else None
+        for index in range(2, 6):
+            if client:
+                box = card.bounding_box()
+                x, y = box["x"] + box["width"] * .75, box["y"] + 120
+                for kind, step in [("touchStart", 0), ("touchMove", 1), ("touchMove", 2), ("touchMove", 3), ("touchEnd", 3)]:
+                    points = [] if kind == "touchEnd" else [{"x": x - step * box["width"] / 7, "y": y}]
+                    client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
+            else:
+                tap("Next ticket")
+            expect(card.locator(".artistMast")).to_contain_text(f"Pass {index} of 5")
+            page.locator(".ticketTrack").evaluate("el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))")
+        tap("Apple Wallet preview")
+        expect(page.get_by_role("button", name="Add to wallet", exact=True)).to_be_visible()
+        tap("Close wallet preview")
         tap("Back to Upcoming")
         editor()
         tap("Use 5 FLGA10 General Admission tickets")
         expect(page.locator(".gaOrderTicket")).to_have_count(5)
+        # Existing users with the original one-pass preset get the swipeable set.
+        page.evaluate("""localStorage.setItem('masterticket.preview.107b.v4',
+            JSON.stringify([{admission:'artist',Section:'Backstage',Row:'',Seat:''}]))""")
+        page.reload(wait_until="domcontentloaded")
+        page.locator(".ready").first.wait_for()
+        tap("My Tickets")
+        expect(page.locator(".artistOrder")).to_have_count(5)
         assert not errors, errors
         page.close()
         print(f"PASS {engine} {width} {motion}", flush=True)
