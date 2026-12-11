@@ -1,0 +1,71 @@
+"""Verify the backstage preset, gold finish and independent ticket state."""
+import os
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
+
+url = os.environ.get("URL", "http://127.0.0.1:43842/Ticketmaster/")
+engine = os.environ.get("ENGINE", "webkit")
+with sync_playwright() as pw:
+    browser = getattr(pw, engine).launch()
+    for width, height, motion in [(430, 932, "no-preference"), (320, 568, "reduce")]:
+        page = browser.new_page(viewport={"width": width, "height": height},
+                                device_scale_factor=3, is_mobile=True, has_touch=True,
+                                reduced_motion=motion)
+        page.set_default_timeout(10000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+
+        def tap(name):
+            page.get_by_role("button", name=name, exact=True).first.tap()
+
+        def editor():
+            tap("Account")
+            tap("Edit Details")
+
+        def choose_artist():
+            editor()
+            page.locator(".artistPreset").tap()
+            expect(page.locator(".artistOrder")).to_contain_text("All Access")
+
+        page.goto(url, wait_until="domcontentloaded")
+        page.locator(".ready").first.wait_for()
+        choose_artist()
+        tap("Undo")
+        expect(page.locator(".orderTicket")).to_have_count(6)
+        choose_artist()
+        page.reload(wait_until="domcontentloaded")
+        page.locator(".ready").first.wait_for()
+        tap("My Tickets")
+        expect(page.locator(".orderHeading p")).to_have_text("1 Ticket")
+        tap("Seat map")
+        expect(page.locator(".gaMapInfo")).to_contain_text("Artist Pass")
+        tap("Close seat map")
+        tap("Open ticket 1")
+        card = page.locator(".ticketSlide:not([inert]) .artistPass")
+        page.locator(".pass").evaluate("e=>Promise.all(e.getAnimations().map(a=>a.finished))")
+        expect(card).to_contain_text("Backstage · Artist Lounge")
+        expect(card).to_contain_text("Design preview")
+        foil = card.get_by_role("heading", name="All Access")
+        expect(foil).to_be_visible()
+        style = foil.evaluate("""e => {
+            const s=getComputedStyle(e);
+            return [s.animationName,s.backgroundImage,s.backgroundClip];
+        }""")
+        assert style[0] == ("artistReflection" if motion == "no-preference" else "none"), style
+        assert "linear-gradient" in style[1] and style[2] == "text", style
+        assert card.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+        if os.getenv("EVIDENCE"):
+            page.screenshot(path=Path(os.environ["EVIDENCE"]) / f"artist-{engine}-{width}.png", scale="css")
+        tap("Apple Wallet preview")
+        expect(page.locator(".artistWallet")).to_contain_text("All Access")
+        tap("Add to wallet")
+        tap("Close wallet preview")
+        tap("Back to Upcoming")
+        editor()
+        tap("Use 5 FLGA10 General Admission tickets")
+        expect(page.locator(".gaOrderTicket")).to_have_count(5)
+        assert not errors, errors
+        page.close()
+        print(f"PASS {engine} {width} {motion}", flush=True)
+    browser.close()

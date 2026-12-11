@@ -38,6 +38,7 @@ const fields = ["Section", "Row", "Seat"] as const;
 export type Seat = Record<(typeof fields)[number], string> & (
   | { admission?: undefined; gaId?: never }
   | { admission: "ga"; gaId: string }
+  | { admission: "artist"; gaId?: never }
 );
 function assignedBlock(row: number, first: number): Seat[] {
   return Array.from({ length: 6 }, (_, n) => ({
@@ -48,6 +49,8 @@ export const defaults = assignedBlock(dec11Selection.row, dec11Selection.from);
 const key = "masterticket.preview.107b.v4";
 const previousKey = "masterticket.preview.107b.v3";
 const oldStarter = ["2", "5", "4", "3", "1"];
+const artistPass: Seat = { admission: "artist", Section: "Backstage", Row: "", Seat: "" };
+const artistPreset = [artistPass];
 const floorPresale: Seat[] = Array.from({ length: 5 }, (_, index) => ({
   admission: "ga",
   gaId: "flga10-" + (index + 1),
@@ -69,6 +72,7 @@ const valid = (value: unknown) =>
 function validTicket(value: unknown): value is Seat {
   if (!value || typeof value !== "object") return false;
   const s = value as Record<string, unknown>;
+  if (s.admission === "artist") return s.Section === artistPass.Section && s.Row === "" && s.Seat === "";
   if (s.admission === "ga") {
     return s.Section === "FLGA10" && s.Row === "" && s.Seat === "" &&
       typeof s.gaId === "string" && /^flga10-[1-5]$/.test(s.gaId);
@@ -76,6 +80,7 @@ function validTicket(value: unknown): value is Seat {
   return s.admission === undefined && fields.every((f) => valid(s[f]));
 }
 function normalizeSeat(s: Seat): Seat {
+  if (s.admission === "artist") return artistPass;
   if (s.admission === "ga") {
     return { admission: "ga", gaId: s.gaId, Section: "FLGA10", Row: "", Seat: "" };
   }
@@ -87,6 +92,7 @@ function normalizeSeat(s: Seat): Seat {
 }
 // The editor allows hyphens in a field, so use a separator it cannot contain.
 export function seatId(s: Seat) {
+  if (s.admission === "artist") return "artist-backstage";
   if (s.admission === "ga") return s.gaId;
   return [s.Section, s.Row, s.Seat].join(":");
 }
@@ -171,7 +177,7 @@ export function TicketEditor({
   const conflicts = duplicates.flatMap((duplicate, i) => duplicate ? [i + 1] : []);
   const ready = !!name.trim() && conflicts.length === 0 &&
     next.every(validTicket);
-  const allGA = draft.every((seat) => seat.admission === "ga");
+  const allUnassigned = draft.every((seat) => seat.admission);
   return (
     <form
       className="ticketEditor"
@@ -207,6 +213,11 @@ export function TicketEditor({
         >
           <span><strong>5 FLGA10 General Admission tickets</strong><small>Artist Presale</small></span>
           {sameGroup(floorPresale, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
+        </button>
+        <button type="button" className="floorPresalePreset artistPreset"
+          aria-pressed={sameGroup(artistPreset, seats)} onClick={() => switchSeats(artistPreset)}>
+          <span><strong className="goldFoil">Artist Pass · All Access</strong><small>Backstage · Artist Lounge</small></span>
+          {sameGroup(artistPreset, seats) ? <Check size={18} /> : <ChevronRight size={18} />}
         </button>
         <button
           className="floorPresalePreset"
@@ -255,15 +266,15 @@ export function TicketEditor({
       <h2 className="individualHeading">Edit individual seats</h2>
       <div className="editorGrid">
         <span>Ticket</span>
-        {allGA ? <span className="gaEditorHeading">Admission</span> : fields.map((f) => (
+        {allUnassigned ? <span className="gaEditorHeading">Admission</span> : fields.map((f) => (
           <span key={f}>{f}</span>
         ))}
         {draft.map((s, i) => (
           <div className="editorLine" key={i}>
             <b>{i + 1}</b>
-            {s.admission === "ga" ? (
+            {s.admission ? (
               <div className="gaEditorAssignment">
-                <span>FLGA10<small>General Admission</small></span>
+                <span>{s.Section}<small>{s.admission === "artist" ? "Artist Pass · All Access" : "General Admission"}</small></span>
                 <button
                   type="button"
                   aria-label={"Assign a seat to ticket " + (i + 1)}
@@ -577,7 +588,7 @@ function TicketViewer({
         <span className="ticketAnnouncement" role="status" aria-atomic="true">
           Ticket {index + 1} of {count}, section {current.Section}, {current.admission === "ga"
             ? "General Admission, Artist Presale"
-            : `row ${current.Row}, seat ${current.Seat}`}
+            : current.admission === "artist" ? "Artist Pass, All Access" : `row ${current.Row}, seat ${current.Seat}`}
         </span>
         <button
           disabled={index === 0}
@@ -640,7 +651,9 @@ function TicketViewer({
           <p>{show.date} · {show.time}</p>
           <p>{show.venue}</p>
           <dl>
-            {current.admission === "ga" ? (
+            {current.admission === "artist" ? (
+              <><div><dt>Pass</dt><dd>Artist Pass</dd></div><div><dt>Access</dt><dd>All Access · Backstage · Artist Lounge</dd></div></>
+            ) : current.admission === "ga" ? (
               <>
                 <div><dt>Section</dt><dd>{current.Section}</dd></div>
                 <div><dt>Admission</dt><dd>General Admission</dd></div>

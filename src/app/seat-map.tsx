@@ -184,9 +184,10 @@ export function SeatMap({
   dismiss: () => void;
   apply: (next: Seat[]) => void;
 }) {
+  const hasArtist = seats.some(s => s.admission === "artist");
   const hasGA = seats.some(s => s.admission === "ga");
   const [section, setSection] = useState(
-    Object.hasOwn(sections, initialSection) || (hasGA && initialSection === "FLGA10") ? initialSection : "107B",
+    Object.hasOwn(sections, initialSection) || (hasGA && initialSection === "FLGA10") || (hasArtist && initialSection === "Backstage") ? initialSection : "107B",
   );
   const [draft, setDraft] = useState(seats);
   const { view, surface, zoom, goTo, step, handlers } = useChartNavigation();
@@ -206,7 +207,7 @@ export function SeatMap({
     return showLayer(dialog);
   }, []);
 
-  const generalAdmission = section === "FLGA10";
+  const unassignedSection = section === "FLGA10" || section === "Backstage";
   const points = sections[section] ?? [];
   const xs = points.map((p) => p[2]),
     ys = points.map((p) => p[3]);
@@ -285,7 +286,7 @@ export function SeatMap({
     setInfo("");
     if (chosen.has(id(s))) {
       setDraft(draft.filter((v) => id(v) !== id(s)));
-      setTip(s.admission === "ga" ? "Removed one FLGA10 general admission ticket" : "Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
+      setTip(s.admission === "artist" ? "Removed the backstage artist pass" : s.admission === "ga" ? "Removed one FLGA10 general admission ticket" : "Removed " + s.Section + " · Row " + s.Row + " · Seat " + s.Seat);
     } else if (draft.length < 8) {
       setDraft([...draft, s]);
       setTip(
@@ -339,6 +340,7 @@ export function SeatMap({
             value={section}
             onChange={(e) => changeSection(e.target.value)}
           >
+            {hasArtist && <option value="Backstage">Backstage</option>}
             {hasGA && <option value="FLGA10">Section FLGA10</option>}
             {Object.keys(sections).map((s) => (
               <option key={s} value={s}>
@@ -347,7 +349,7 @@ export function SeatMap({
             ))}
           </select>
         </label>
-        {!generalAdmission && <>
+        {!unassignedSection && <>
         <label className="rowJump">
           Row {focusRow}
           <ChevronDown size={15} />
@@ -392,8 +394,8 @@ export function SeatMap({
         </div>
         </>}
       </div>
-      {generalAdmission ? (
-        <section className="gaMapInfo"><h2>FLGA10 · General Admission</h2><p>This section has no assigned rows or seats.</p></section>
+      {unassignedSection ? (
+        <section className="gaMapInfo"><h2>{section === "Backstage" ? "Artist Pass · All Access" : "FLGA10 · General Admission"}</h2><p>This section has no assigned rows or seats.</p></section>
       ) : <>
       <div className="mapCounts">
         <b>
@@ -504,7 +506,7 @@ export function SeatMap({
       <footer>
         <div className="draftActions">
           <div className="mapStatus" role="status">
-            {tip || (generalAdmission ? "Your ticket selection" : "Pinch to zoom. Drag to move. Tap to select.")}
+            {tip || (unassignedSection ? "Your ticket selection" : "Pinch to zoom. Drag to move. Tap to select.")}
           </div>
           {draft.length > 0 && (
             <button
@@ -541,14 +543,14 @@ export function SeatMap({
           {draft.map((s, i) => (
             <button
               key={id(s)}
-              aria-label={s.admission === "ga" ? "Remove FLGA10 ticket " + (i + 1) : "Remove " + [s.Section, s.Row, s.Seat].join("-")}
+              aria-label={s.admission === "artist" ? "Remove backstage artist pass" : s.admission === "ga" ? "Remove FLGA10 ticket " + (i + 1) : "Remove " + [s.Section, s.Row, s.Seat].join("-")}
               onClick={() => toggle(s)}
             >
               <span>
                 <small>
-                  {s.Section}{s.admission !== "ga" && " · R" + s.Row}
+                  {s.Section}{!s.admission && " · R" + s.Row}
                 </small>
-                <b>{s.admission === "ga" ? "GA · " + (i + 1) : "Seat " + s.Seat}</b>
+                <b>{s.admission === "artist" ? "All Access" : s.admission === "ga" ? "GA · " + (i + 1) : "Seat " + s.Seat}</b>
                 <small className="mapPrice">
                   {listedPrice(s) || "Unpriced"}
                 </small>

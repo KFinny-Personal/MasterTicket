@@ -59,9 +59,9 @@ export function WalletPreview({
 }) {
   return (
     <PreviewSheet title="Apple Wallet preview" closeLabel="Close wallet preview" onClose={onClose}>
-      <div className="walletSample">
+      <div className={seat.admission === "artist" ? "walletSample artistWallet" : "walletSample"}>
         <div className="walletBand">
-          <span>ticketmaster</span>
+          <span>{seat.admission === "artist" ? "Artist Pass · Design preview" : "ticketmaster"}</span>
         </div>
         <div className="walletPhoto picture" style={ticketArt}>
           <h3>{show.name}</h3>
@@ -69,8 +69,10 @@ export function WalletPreview({
         </div>
         <div className="walletVenue">{show.venue}</div>
         {seat.admission === "ga" && <div className="walletPresale">Artist Presale</div>}
-        <dl className={seat.admission === "ga" ? "walletAdmission" : undefined}>
-          {seat.admission === "ga" ? (
+        <dl className={seat.admission ? "walletAdmission" : undefined}>
+          {seat.admission === "artist" ? (
+            <><div><dt>Access</dt><dd className="goldFoil">All Access</dd></div><div><dt>Areas</dt><dd>Backstage · Artist Lounge</dd></div></>
+          ) : seat.admission === "ga" ? (
             <>
               <div><dt>Section</dt><dd>{seat.Section}</dd></div>
               <div><dt>Admission</dt><dd>General Admission</dd></div>
@@ -147,12 +149,13 @@ function ManagePreview({ action, seats, onClose }: {
         {seats.map((seat, i) => {
           const checked = selected.includes(i);
           if (review && !checked) return null;
-          const isGA = seat.admission === "ga";
-          const label = isGA ? `Ticket ${i + 1} · ${seat.Section}` : `Sec ${seat.Section} · Row ${seat.Row} · Seat ${seat.Seat}`;
-          const description = isGA ? (
+          const unassigned = Boolean(seat.admission);
+          const admissionLabel = seat.admission === "artist" ? "Artist Pass · All Access" : "General Admission · Artist Presale";
+          const label = unassigned ? `Ticket ${i + 1} · ${seat.Section}` : `Sec ${seat.Section} · Row ${seat.Row} · Seat ${seat.Seat}`;
+          const description = unassigned ? (
             <span className="actionAdmission">
               <b>{label}</b>
-              <small>General Admission · Artist Presale</small>
+              <small>{admissionLabel}</small>
             </span>
           ) : label;
           return review ? (
@@ -161,7 +164,7 @@ function ManagePreview({ action, seats, onClose }: {
             <button
               key={i}
               aria-pressed={checked}
-              aria-label={isGA ? `${label}, General Admission, Artist Presale` : `Ticket ${i + 1}, ${label}`}
+              aria-label={unassigned ? `${label}, ${admissionLabel.replace(" · ", ", ")}` : `Ticket ${i + 1}, ${label}`}
               onClick={() => setSelected(checked ? selected.filter((id) => id !== i) : [...selected, i])}
             >
               <span>{checked && <Check size={15} aria-hidden="true" />}</span>{description}

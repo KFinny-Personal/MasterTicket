@@ -3,6 +3,7 @@ import {
   ArrowUpRight, ChevronRight, EllipsisVertical, MapPin,
   Pencil, ScanBarcode, Tickets, Undo2,
 } from "lucide-react";
+import { artistAccess } from "./artist-pass";
 import { catalog } from "./events";
 import { TicketActions } from "./ticket-actions";
 import { GeneralAdmissionFields, isStandardAdult, ticketArt } from "./ticket-card";
@@ -97,19 +98,20 @@ export function EventDetails({
                 )}
                 <div className="orderSeats">
                   {seats.map((seat, index) => {
+                    const artist = seat.admission === "artist";
                     const isGA = seat.admission === "ga";
                     const price = priceFor(seat);
                     return (
-                      <button key={index} className={isGA ? "orderTicket gaOrderTicket" : "orderTicket"}
+                      <button key={index} className={artist ? "orderTicket artistOrder" : isGA ? "orderTicket gaOrderTicket" : "orderTicket"}
                         aria-label={`Open ticket ${index + 1}`}
                         aria-describedby={`order-seat-${index} order-badge-${index}`}
                         onClick={event => openPreview(index, event.currentTarget)}>
                         <strong id={`order-badge-${index}`}>
-                          {isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Ticket ${index + 1}`}
-                          <span>{isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : null}</span>
+                          {artist ? "Artist Pass" : isGA ? "Artist Presale" : isStandardAdult(seat, price) ? "Standard Adult" : `Ticket ${index + 1}`}
+                          <span>{artist ? "Design preview" : isGA ? `Ticket ${index + 1}` : price ? price + " · Dec 10" : null}</span>
                         </strong>
                         <span id={`order-seat-${index}`}>
-                          {isGA ? <GeneralAdmissionFields section={seat.Section} /> : (
+                          {artist ? <span className="artistOrderAccess"><b className="goldFoil">All Access</b><small>{artistAccess}</small></span> : isGA ? <GeneralAdmissionFields section={seat.Section} /> : (
                             <span className="orderFields">
                               {(["Section", "Row", "Seat"] as const).map(field => (
                                 <span key={field}>{field}<b>{seat[field]}</b></span>

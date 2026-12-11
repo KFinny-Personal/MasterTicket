@@ -290,6 +290,8 @@ export default function MasterTicket() {
         ? "Changes last until reload"
         : undo
           ? "Previous seats restored"
+          : next.length === 1 && next[0].admission === "artist"
+          ? "Backstage artist pass saved"
           : next.every(s => s.admission === "ga")
             ? "FLGA10 · All " + next.length + " general admission previews saved"
             : "Row " + next[0].Row + " · All " + next.length + " previews saved",

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArtistPass } from "./artist-pass";
 import { Ticket } from "lucide-react";
 import { catalog } from "./events";
 import { useEventPrice } from "./pricing";
@@ -164,11 +165,18 @@ export function TicketCard({
   seat,
   price,
   position,
-}: {
+}: TicketCardProps) {
+  if (seat.admission === "artist") return <ArtistPass />;
+  return <EventTicketCard seat={seat} price={price} position={position} />;
+}
+
+type TicketCardProps = {
   seat: Seat;
   price: string;
   position: string;
-}) {
+};
+
+function EventTicketCard({ seat, price, position }: TicketCardProps) {
   const pricing = useEventPrice(catalog[0]);
   const code = useRotatingCode(seat);
   const isGA = seat.admission === "ga";

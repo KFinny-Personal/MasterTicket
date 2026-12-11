@@ -1,0 +1,47 @@
+.goldFoil {
+  color: #eed497;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .goldFoil {
+    background-image: linear-gradient(105deg, #d4ac67 24%, #efcc87 38%, #fff4c6 46%, #fffbea 49%, #d8ae68 57%, #f1d49b 75%);
+    background-size: 240% 100%;
+    background-position: 50% 50%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .goldFoil { animation: artistReflection 5s ease-in-out infinite alternate; }
+    @keyframes artistReflection { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+  }
+}
+.artistPass { background: #18150f; border: 1px solid #9b8050; color: #f3e7ca; }
+.artistMast, .artistFoot { padding: 16px 20px; }
+.artistMast {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  border-bottom: 1px solid #7f6944; color: #e9c88a;
+}
+.artistMast strong { text-transform: uppercase; letter-spacing: .12em; font-size: 13px; }
+.artistMast span { color: #d8cdb6; font-size: 12px; }
+.artistPortrait {
+  position: relative; flex: 1; min-height: 116px;
+  display: flex; align-items: flex-end;
+  background-position: center 18%; background-size: cover; isolation: isolate;
+}
+.artistPortrait::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgb(39 25 8 / 10%) 24%, rgb(22 17 10 / 40%) 53%, #18150f 100%);
+}
+.artistTitle { padding: 12px 18px 4px; }
+.artistTitle p { margin: 0 0 6px; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; font-weight: 700; color: #fff4d9; }
+.artistTitle h2 { margin: 0; width: fit-content; font: italic 600 clamp(38px, 12vw, 62px)/1.12 Georgia, serif; letter-spacing: -.045em; padding-right: .1em; }
+.artistFoot { display: grid; gap: 4px; text-align: left; font-size: 12px; color: #ded2b8; }
+.artistFoot strong { color: #f1d39a; font-size: 15px; margin-bottom: 6px; }
+.floorPresalePreset.artistPreset, .floorPresalePreset.artistPreset[aria-pressed=true], .orderTicket.artistOrder { background: #231f18; border: 1px solid #92794b; color: #f2d99e; }
+.artistPreset small, .floorPresalePreset.artistPreset svg { color: #dec99e; }
+.artistOrderAccess { display: block; text-align: left; padding: 10px 16px; }
+.artistOrderAccess b { display: block; font: italic 600 24px/1.2 Georgia, serif; width: fit-content; }
+.artistOrderAccess small { display: block; color: #ded2b8; margin-top: 3px; }
+.walletSample.artistWallet { background: #211b12; color: #f4e8c9; border-color: #967b47; }
+.artistWallet .walletBand { background: #322919; color: #efcf8a; }
+.artistWallet .walletAdmission dt, .artistWallet .walletVenue { color: #ded2b8; }
