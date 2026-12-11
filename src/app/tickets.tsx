@@ -3,7 +3,7 @@ import {
   ChevronLeft,
   ChevronRight,
   LoaderCircle,
-  Ticket,
+  Armchair,
   Ban,
 } from "lucide-react";
 import { art, catalog } from "./events";
@@ -16,12 +16,16 @@ const history = [
 ];
 const fields = ["Section", "Row", "Seat"] as const;
 export type Seat = Record<(typeof fields)[number], string>;
-const defaults: Seat[] = Array.from({ length: 5 }, (_, i) => ({
-  Section: "323",
-  Row: "12",
-  Seat: String(7 + i),
+const defaults: Seat[] = ["9", "10", "11", "12"].map((Seat) => ({
+  Section: "107A",
+  Row: "2",
+  Seat,
 }));
-const key = "masterticket.demo.seats.v1";
+const key = "masterticket.unreserved.summit.v2";
+function listedPrice(seat: Seat) {
+  return seat.Section === "107A" && seat.Row === "2" &&
+    ["9", "10", "11"].includes(seat.Seat) ? "$137.24" : "";
+}
 const valid = (value: unknown) =>
   typeof value === "string" &&
   /^[A-Za-z0-9 -]{1,6}$/.test(value) &&
@@ -76,7 +80,7 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
           <h2>John Summit</h2>
           <small>Fri, Dec 11 · 8:00 PM</small>
         </div>
-        <span className="sample">DEMO</span>
+        <span className="sample">NOT RESERVED</span>
       </div>
       <div className="editorGrid">
         <span>Ticket</span>
@@ -113,7 +117,7 @@ export function TicketEditor({ seats, profile, save }: EditorProps) {
           </div>
         ))}
       </div>
-      <small>Demo seats are saved in this browser only.</small>
+      <small>Edits stay in this browser and do not reserve seats.</small>
       <label className="nameField">
         Display name
         <input
@@ -192,12 +196,12 @@ export function MyTickets({
           <section className="eventCard">
             <button
               className="eventCover"
-              aria-label="Open John Summit tickets"
+              aria-label="Preview John Summit seats"
               onClick={() => setIndex(0)}
             >
               <span className="picture" style={art(show)}>
                 <b>Fri 11 Dec</b>
-                <span className="sample">DEMO</span>
+                <span className="sample">NOT RESERVED</span>
               </span>
               <span className="walletText">
                 <strong>JOHN SUMMIT: CTRL ESCAPE TOUR</strong>
@@ -214,18 +218,18 @@ export function MyTickets({
                   onClick={() => setIndex(i)}
                 >
                   <span className="seatGlyph">
-                    <Ticket size={21} />
+                    <Armchair size={21} />
                   </span>
                   <span>
-                    <b>Ticket {i + 1}</b>
-                    <small>
-                      Sec {s.Section} · Row {s.Row} · Seat {s.Seat}
-                    </small>
+                    <b>Sec {s.Section} · Row {s.Row} · Seat {s.Seat}</b>
+                    <small>Standard Adult</small>
                   </span>
+                  <strong className="seatPrice">{listedPrice(s)}</strong>
                   <ChevronRight size={20} />
                 </button>
               ))}
             </div>
+            <div className="entryWarning"><Ban size={17} />Not valid for entry</div>
           </section>
         )}
       </div>
@@ -256,7 +260,7 @@ export function MyTickets({
             <button aria-label="Back to Upcoming" onClick={back}>
               <ChevronLeft size={27} />
             </button>
-            <h1>My Ticket</h1>
+            <h1>Seat Preview</h1>
           </header>
           <div className="scroll passBody">
             <div
@@ -267,7 +271,7 @@ export function MyTickets({
             />
             <div className="passInfo">
               <div className="sampleRow">
-                <span className="sample">DEMO</span>
+                <span className="sample">NOT RESERVED</span>
                 <div className="pager">
                   <button
                     disabled={index === 0}
@@ -277,7 +281,7 @@ export function MyTickets({
                     <ChevronLeft />
                   </button>
                   <b aria-live="polite">
-                    Ticket {index + 1} of {seats.length}
+                    Seat {index + 1} of {seats.length}
                   </b>
                   <button
                     disabled={index === seats.length - 1}
@@ -303,15 +307,10 @@ export function MyTickets({
                   </div>
                 ))}
               </div>
-              <div className="demoOnly">
-                <div className="barSample" aria-hidden="true">
-                  <span>DEMO</span>
-                </div>
-                <b>Screenshots won’t work for entry</b>
-                <span>
-                  <Ban size={16} />
-                  Demo only · Not valid for entry
-                </span>
+              <div className="seatSummary">
+                <div><span>Standard Adult</span><b>{listedPrice(seat)}</b></div>
+                <div className="entryWarning"><Ban size={18} />Not valid for entry</div>
+                <p>This seat has not been reserved or purchased.</p>
               </div>
             </div>
           </div>

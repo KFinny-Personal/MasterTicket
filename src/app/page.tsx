@@ -101,7 +101,7 @@ const info: Record<string, string> = {
   "Saved Payment Methods":
     "You have no saved payment methods. Payments are disabled in this demo.",
   "Need Help?":
-    "Tap any John Summit ticket in My Tickets. Swipe between tickets or use the previous and next buttons. Change each demo seat in Account → Edit Details.",
+    "Tap a John Summit seat in My Tickets to preview it. Swipe to compare seats. Account → Edit Details changes the preview only. This site cannot reserve seats or issue tickets.",
   Privacy:
     "MasterTicket stores your demo seats in this browser. This demo does not collect your location, send notifications, or connect to a ticketing account.",
   Legal:
