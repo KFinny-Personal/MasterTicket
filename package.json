@@ -29,7 +29,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "NEXT_PUBLIC_BASE_PATH=/MasterTicket next build",
+    "build:pages": "NEXT_PUBLIC_BASE_PATH=/Ticketmaster next build",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

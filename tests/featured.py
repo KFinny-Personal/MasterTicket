@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 out = root / "test-results"
 out.mkdir(exist_ok=True)
 markets = json.loads((root / "src/app/discovery.json").read_text())["markets"]
-url = os.environ.get("URL", "http://127.0.0.1:43573/MasterTicket/")
+url = os.environ.get("URL", "http://127.0.0.1:43573/Ticketmaster/")
 engine = os.environ.get("ENGINE", "webkit")
 with sync_playwright() as p:
     browser = getattr(p, engine).launch()

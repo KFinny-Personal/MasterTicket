@@ -29,6 +29,6 @@ The web app is a standalone frontend. The separate Hi.Events installation and Do
 
 ## GitHub Pages preview
 
-[Open the interactive sample](https://kfinny-personal.github.io/MasterTicket/). This branch contains the source for the sample carousel. The public Pages site serves a separate static export from the `gh-pages` branch. It has no runtime secrets or backend.
+[Open the interactive sample](https://kfinny-personal.github.io/Ticketmaster/). This branch contains the source for the sample carousel. The public Pages site serves a separate static export from the `gh-pages` branch. It has no runtime secrets or backend.
 
-Run `npm run build:pages` to build the preview with the repository path prefix. To check that exact export, serve the contents of `out/` under `/MasterTicket/`. For ordinary local development use `npm run dev` at the root URL. The Pages build uses the checked-in event snapshot and requires no API credentials.
+Run `npm run build:pages` to build the preview with the repository path prefix. To check that exact export, serve the contents of `out/` under `/Ticketmaster/`. For ordinary local development use `npm run dev` at the root URL. The Pages build uses the checked-in event snapshot and requires no API credentials.

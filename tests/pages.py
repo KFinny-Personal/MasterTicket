@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from playwright.sync_api import sync_playwright
 
-base = os.environ.get("URL", "http://127.0.0.1:43573/MasterTicket/")
+base = os.environ.get("URL", "http://127.0.0.1:43573/Ticketmaster/")
 root = urlsplit(base)
 errors = []
 responses = []
