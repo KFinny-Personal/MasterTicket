@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "MasterTicket",
     statusBarStyle: "black-translucent",
   },
-  icons: { apple: { url: "/home-t-v2-180.png", sizes: "180x180", type: "image/png" }, icon: "/masterticket-192.png" },
+  icons: { apple: { url: "/home-t-v2-180.png", sizes: "180x180", type: "image/png" }, icon: "/home-t-v2-192.png" },
   other: { "apple-mobile-web-app-capable": "yes" },
   robots: { index: false, follow: false },
 };

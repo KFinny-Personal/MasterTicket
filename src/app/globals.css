@@ -99,26 +99,29 @@ svg {
   position: relative;
   overflow: hidden;
 }
-@media (max-width: 600px) {
+/* Fill the containing viewport instead of centering a shorter 100dvh box. */
+@media (max-width: 600px), (display-mode: standalone) {
+  body { display: block; background: #000; }
   .phone {
-    height: 100dvh;
-    width: 100vw;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
   }
+  :root { --bar: calc(56px + var(--bottom)); }
+  .phone > nav button {font-size: 11px;gap: 5px;}
+  .phone > nav {box-shadow: 0 60px 0 0 #000;}
 }
-@media (pointer: coarse) and (max-width: 600px) and (max-height: 849px) {
+@media (pointer: coarse) and (max-width: 600px) and (max-height: 849px), (display-mode: standalone) {
   :root {
     --top: env(safe-area-inset-top, 0px);
     --bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 @media (display-mode: standalone) {
-  :root {
-    --top: env(safe-area-inset-top, 0px);
-    --bottom: env(safe-area-inset-bottom, 0px);
-  }
   .phone {
-    width: 100vw;
-    height: 100dvh;
+    min-height: 100%;
+    min-height: max(100%, 100lvh);
   }
 }
 .scroll {
