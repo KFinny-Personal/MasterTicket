@@ -451,6 +451,7 @@ export default function MasterTicket() {
     );
   return (
     <main className="phone">
+      <div className="statusBarSurface" aria-hidden="true" />
       <div {...panel(0)}>
         <button className="location" onClick={() => promptFor("Location")}>
           <Pin />

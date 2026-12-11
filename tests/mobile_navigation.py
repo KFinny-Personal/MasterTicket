@@ -1,8 +1,10 @@
 """Tap the actual label and icon positions, including after a viewport resize."""
+from io import BytesIO
 import os
 import re
 from pathlib import Path
 
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 url = os.environ.get("URL", "http://127.0.0.1:43574/Ticketmaster/")
@@ -48,6 +50,19 @@ def check(browser, standalone):
         page.touchscreen.tap(rect["x"] + 14, rect["y"] + 19)
         page.locator(".eventPage").wait_for(state="detached")
 
+    def assert_status_surface():
+        surface = page.locator(".statusBarSurface")
+        assert surface.bounding_box() == {"x": 0, "y": 0, "width": 430, "height": 59}
+        assert surface.evaluate("e => getComputedStyle(e).pointerEvents") == "none"
+        assert page.locator('meta[name="theme-color"]').first.get_attribute("content") == "#121212"
+        # At 3x, the safe-area boundary lies between native rows 176 and 177.
+        # Sample its entire width to catch even a one-physical-pixel divider.
+        band = page.screenshot(clip={"x": 0, "y": 57, "width": 430, "height": 4},
+                               animations="disabled", scale="device")
+        image = Image.open(BytesIO(band)).convert("RGB")
+        assert image.size == (1290, 12)
+        assert image.getcolors(1) == [(1290 * 12, (18, 18, 18))]
+
     def open_event():
         page.locator(".feature > button").first.tap()
         page.wait_for_selector(".eventHead")
@@ -66,14 +81,21 @@ def check(browser, standalone):
     page.wait_for_selector(".ready .feature")
     page.wait_for_timeout(380)
     assert page.locator("nav").bounding_box()["y"] == 849
-    assert page.locator(".home").bounding_box()["y"] == 59
+    assert page.locator(".home").bounding_box()["y"] == 0
+    assert page.locator(".home").evaluate("el=>getComputedStyle(el).paddingTop") == "59px"
+    assert_status_surface()
     prefix = "standalone" if standalone else "webkit"
     page.screenshot(path=out / f"{prefix}-home.png", scale="css")
     open_event()
     assert page.locator(".skeleton").is_visible()
     back()
     tab(2)
+    assert_status_surface()
+    tap("Past (3)")
+    assert_status_surface()
+    page.get_by_role("button", name=re.compile(r"^Upcoming \(\d+\)$")).tap()
     tap("Open ticket 1")
+    assert_status_surface()
     tap("Back to Upcoming")
     page.locator(".pass").wait_for(state="detached")
     tab(3, False)

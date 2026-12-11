@@ -102,6 +102,16 @@ svg {
   overflow: hidden;
   overflow: clip;
 }
+/* An opaque surface at the viewport edge supplies the iOS status-bar tint.
+   Keep it independent of the scrolling panels and their entrance animations. */
+.statusBarSurface {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--top);
+  background: var(--bg);
+  z-index: 6;
+  pointer-events: none;
+}
 /* Keep the layout in normal flow. A fixed 100lvh surface can extend
    below the touchable viewport when iOS changes its browser chrome. */
 @media (max-width: 600px), (display-mode: standalone) {
@@ -109,6 +119,7 @@ svg {
     display: block;
     background: var(--bg);
   }
+  .statusBarSurface { position: fixed; }
   .phone {
     width: 100%;
     /* Safari follows its toolbars. Installed apps use the measured canvas. */
@@ -132,6 +143,12 @@ svg {
   inset: var(--top) 0 var(--bar);
   padding: 0 16px 42px;
   animation: appear 0.22s both;
+}
+.panel.home {
+  top: 0;
+  padding-top: var(--top);
+  scroll-padding-top: var(--top);
+  background: var(--bg);
 }
 .location,
 .search,
