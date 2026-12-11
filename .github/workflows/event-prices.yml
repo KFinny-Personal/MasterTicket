@@ -1,0 +1,36 @@
+name: Refresh event prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: event-price-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'KFinny-Personal/MasterTicket'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Read public Ticketmaster event ranges
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: node scripts/refresh-prices.mjs "$RUNNER_TEMP/prices.json"
+      - name: Update only the public price feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          path="repos/$GITHUB_REPOSITORY/contents/prices.json"
+          old=$(gh api "$path?ref=event-data" --jq .sha)
+          gh api --silent --method PUT "$path" -f branch=event-data -f sha="$old" \
+            -f message="Refresh public event price ranges" \
+            -f content="$(base64 -w0 "$RUNNER_TEMP/prices.json")"
