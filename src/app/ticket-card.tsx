@@ -199,10 +199,7 @@ export function TicketCard({
           <>
             <h2>{isStandardAdult(seat, price) ? "Standard Adult" : "Selected seat"}</h2>
             <p className="seatQuote">
-              {price ? price + " · Dec 10 snapshot" : (pricing.ranges[0] )}
-              {!price && catalog[0].url && (
-                <a href={catalog[0].url} target="_blank" rel="noopener noreferrer"> </a>
-              )}
+              {price ? price + " · Dec 10 snapshot" : pricing.ranges[0]}
             </p>
             <div className="seatInfo">
               {fields.map((field) => (
