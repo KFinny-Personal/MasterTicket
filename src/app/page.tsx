@@ -202,6 +202,9 @@ export default function MasterTicket() {
     return () => times.forEach(clearTimeout);
   }, []);
   function navigate(i: number) {
+    // Leaving through the tab bar should consume the preview's back entry, too.
+    if (tab === 2 && i !== 2 && window.history.state?.ticketPreview)
+      window.history.back();
     if (tab === i)
       document
         .getElementById("panel-" + i)

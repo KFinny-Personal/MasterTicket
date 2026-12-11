@@ -81,17 +81,6 @@
   color: #004dc8;
   font-weight: 700;
 }
-.spin {
-  display: block;
-  margin: 58px auto;
-  color: #777;
-  animation: spin 0.75s linear infinite;
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .eventCard,
 .pastCard {
   display: block;
@@ -102,8 +91,7 @@
   box-shadow: 0 2px 10px #0000000f;
   animation: appear 0.25s both;
 }
-.eventCard .picture,
-.pass .picture {
+.eventCard .picture {
   position: relative;
   height: 170px;
   background-position: 50% 30%;
@@ -161,16 +149,21 @@
 .pastCard h2 {
   margin: 3px 0;
 }
+/* The viewer chrome stays outside the horizontally translated track. */
 .pass {
+  --stage: #111214;
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--stage);
   display: flex;
   flex-direction: column;
-  animation: enter 0.32s both;
+  animation: enter 0.32s cubic-bezier(0.22, 0.73, 0.21, 1) both;
 }
 .pass.closing {
-  animation: passBack 0.25s both;
+  animation: passBack 0.25s ease-in both;
+}
+.pass:focus {
+  outline: none;
 }
 @keyframes passBack {
   to {
@@ -180,67 +173,225 @@
 .pass .walletHeader {
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   padding-inline: 8px;
+  background: var(--stage);
+  font-variant-numeric: tabular-nums;
 }
-.pass .walletHeader button {
-  width: 44px;
+.pass button {
   display: grid;
   place-items: center;
-  justify-self: start;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
 }
-.pass .walletHeader svg {
+.pass button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -4px;
+}
+.pass button svg {
   stroke-width: 2.2;
 }
 .passBody {
   flex: 1;
+  min-height: 0;
 }
-.pass .picture {
-  height: 188px;
+.ticketViewport {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ticketTrack {
+  width: 100%;
+  display: flex;
+}
+.ticketSlide {
+  flex: 0 0 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  padding: 14px max(4%, env(safe-area-inset-left), env(safe-area-inset-right)) 10px;
+}
+.ticketCard {
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 4px 12px #0003;
+}
+.ticketCard .picture {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: clamp(174px, 26dvh, 250px);
+  background-position: 50% 18%;
+  color: white;
+  padding: 0 20px 18px;
+  border-image: fill 0 linear-gradient(transparent 32%, #0002 48%, #000e);
+}
+.ticketCard h2 {
+  font-size: clamp(27px, 7.4vw, 32px);
+  letter-spacing: -0.7px;
+  line-height: 1.12;
+}
+.ticketCard .picture p {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.35px;
+  margin-top: 4px;
+}
+.seatInfo {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  background: #0759de;
+  color: white;
+  padding-block: clamp(12px, 1.85dvh, 18px);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.seatInfo > div {
+  container-type: inline-size;
+}
+.seatInfo > div + div {
+  border-left: 1px solid #ffffff59;
+}
+.seatInfo strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(20px, 22cqi, 30px);
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.seatInfo .longValue {
+  font-size: clamp(14px, 14.5cqi, 19px);
 }
 .passInfo {
-  padding: 20px;
+  padding: clamp(16px, 2.25dvh, 22px) 20px 0;
+  font-size: 16px;
+}
+.passInfo p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 600;
+}
+.passInfo svg {
+  color: #526071;
+  stroke-width: 1.85;
+}
+.passInfo p + p {
+  margin-top: 10px;
+}
+.seatSummary {
+  margin-top: clamp(14px, 2dvh, 20px);
+  padding-block: clamp(14px, 1.8dvh, 18px);
+  border-top: 1px solid #e3e6eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #515c6b;
+}
+.seatSummary b {
+  color: #17202b;
+  font-size: 17px;
+}
+/* A perforated stub with decorative ripples, identical on every preview. */
+.sampleGraphic {
+  position: relative;
+  flex: 1;
   display: grid;
-  gap: 18px;
+  place-content: center;
+  text-align: center;
+  min-height: clamp(96px, 13.25dvh, 134px);
+  color: #194787;
+  background:
+    linear-gradient(90deg, transparent 14%, #edf4ff 31% 69%, transparent 86%),
+    repeating-radial-gradient(ellipse 108px 82px at -12% 100%, transparent 0 9px, #0b52bf20 9px 10px, transparent 10px 12px) left / 38% 100% no-repeat,
+    repeating-radial-gradient(ellipse 108px 82px at 112% 0, transparent 0 9px, #0b52bf20 9px 10px, transparent 10px 12px) right / 38% 100% no-repeat,
+    #edf4ff;
+  border-top: 1.5px dashed #b7c7df;
+}
+.sampleGraphic::before,
+.sampleGraphic::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 10px;
+  height: 20px;
+  background: var(--stage);
+}
+.sampleGraphic::before {
+  left: 0;
+  border-radius: 0 10px 10px 0;
+}
+.sampleGraphic::after {
+  right: 0;
+  border-radius: 10px 0 0 10px;
+}
+.sampleGraphic strong {
+  font-size: 28px;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  font-weight: 800;
+}
+.sampleGraphic span {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.passControls {
+  flex: none;
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0 16px;
+}
+.passControls button {
+  color: white;
+  background: #303135;
+}
+.passControls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.passDots {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.passDots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #777a82;
+  transition: background-color 0.16s, transform 0.16s;
+}
+.passDots span[aria-current="true"] {
+  background: white;
+  transform: scale(1.25);
+}
+@media (max-height: 750px) {
+  .passControls { padding: 4px 0 8px; }
+  .ticketSlide { padding-block: 8px; }
 }
 .editShow .sample {
   white-space: nowrap;
   font-size: 12px;
   letter-spacing: .45px;
   padding: 7px 9px;
-}
-.passInfo h2 {
-  font-size: 22px;
-  line-height: 1.2;
-  font-weight: 800;
-  letter-spacing: -0.2px;
-}
-.passInfo p {
-  font-size: 15px;
-  margin-top: 6px;
-}
-.passInfo p + p {
-  color: #5c6670;
-}
-.seatInfo {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 14px 0;
-  background: #026cdf;
-  color: white;
-  border-radius: 12px;
-  text-align: center;
-  font-size: 11px;
-  letter-spacing: 1px;
-  font-weight: 700;
-}
-.seatInfo div + div {
-  border-left: 1px solid #ffffff59;
-}
-.seatInfo strong {
-  display: block;
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 0;
-  margin-top: 2px;
 }
 
 .eventCover {
@@ -286,77 +437,11 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.pass .pager {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-}
-.pass .pager h1 {
-  min-width: 90px;
-  font-variant-numeric: tabular-nums;
-}
-.pass .pager button:disabled {
-  opacity: 0.32;
-}
-.pass .pager svg {
-  width: 20px;
-}
-.passInfo {
-  gap: 14px;
-  padding-top: 14px;
-}
-.seatInfo {
-  animation: appear 0.2s both;
-}
-.seatInfo strong {
-  line-height: 30px;
-  overflow-wrap: anywhere;
-}
-.seatInfo .longValue {
-  font-size: 17px;
-}
 .seatList button {gap: 9px}
 .seatList button > svg {margin-left: 0}
 .seatList .seatPrice {margin-left: auto; color: #094bc8; font-size: 15px}
 .seatList button > span:nth-child(2) {min-width: 0}
 .seatList button b {font-size: 15px;overflow-wrap:anywhere}
-.seatSummary {
-  border: 1px solid #e0e5eb;
-  border-radius: 12px;
-  overflow: hidden;
-}
-.seatSummary > div:first-child {
-  display: flex;
-  justify-content: space-between;
-  font-size: 16px;
-  padding: 16px;
-}
-.sampleGraphic {
-  border-top: 1px dashed #c9d1dc;
-  padding: 24px 18px;
-}
-.sampleGraphic strong {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  color: #101820;
-  font-size: clamp(24px, 7.5vw, 32px);
-  letter-spacing: 0.075em;
-  font-weight: 800;
-}
-/* Identical decorative rules on either side of SAMPLE carry no ticket data. */
-.sampleGraphic strong::before,
-.sampleGraphic strong::after {
-  content: "";
-  flex: 1;
-  height: 64px;
-  background: repeating-linear-gradient(90deg, #101820 0 3px, transparent 3px 7px);
-}
-.sampleGraphic strong::after {
-  transform: scaleX(-1);
-}
 @media(max-width:400px){
   .seatList {padding-inline:12px}
   .seatList button {gap:6px}
@@ -447,8 +532,11 @@
 .savedNotice svg {
   color: #55eccd;
 }
+.phone:has(.pass) > .savedNotice {
+  display: none;
+}
 @media (max-width: 360px) {
-  .passInfo,
+  .passInfo { padding-inline: 14px; font-size: 15px; }
   .walletBody {
     padding: 12px;
   }
@@ -491,10 +579,6 @@
 .walletTabs::after {content:"";position:absolute;height:3px;background:white;bottom:0;left:0;width:50%;transition:transform .2s ease-out}
 .walletTabs:has(button:last-child[aria-pressed=true])::after {transform:translateX(100%)}
 .walletTabs button {transition:color .2s ease-out}
-.seatInfo {animation:pageSeat .24s ease-out both;--offset:12%}
-.seatInfo.backward {--offset:-12%}
-@keyframes pageSeat {from{transform:translate3d(var(--offset),0,0);opacity:.3}}
-.passInfo {overflow:hidden}
 .seatList button {padding-block:8px;transition:background-color .2s,opacity .16s}
 .seatList button:active {background:#f1f5ff}
 .eventCard .walletText {padding-block:14px}

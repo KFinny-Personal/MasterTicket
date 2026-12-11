@@ -1,16 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { TicketCarousel } from "./ticket-carousel";
+import { TicketCard, ticketArt } from "./ticket-card";
 import {
   ChevronLeft,
   ChevronRight,
-  LoaderCircle,
   Armchair,
   Check,
   Undo2,
 } from "lucide-react";
-import { art, catalog } from "./events";
+import { catalog } from "./events";
 import "./tickets.css";
 
-const history = [
+const pastEvents = [
   { name: "Creed", image: "creed", date: "Sat 21 Nov", place: "BMO Stadium" },
   {
     name: "Ella Langley",
@@ -127,7 +128,7 @@ export function TicketEditor({
       }}
     >
       <div className="editShow">
-        <span className="picture" style={art(catalog[0])} />
+        <span className="picture" style={ticketArt} />
         <div>
           <h2>John Summit</h2>
           <small>
@@ -256,41 +257,43 @@ export function MyTickets({
   openMap: () => void;
   seats: Seat[];
 }) {
-  const [past, setPast] = useState(false),
-    [index, setIndex] = useState<number | null>(null),
-    [loading, setLoading] = useState(!notice);
-  const [leaving, setLeaving] = useState(false);
-  const [direction, setDirection] = useState("forward");
-  function move(next: number) {
-    if (index === null || next === index || next < 0 || next >= seats.length)
-      return;
-    setDirection(next > index ? "forward" : "backward");
-    setIndex(next);
-  }
-  const start = useRef({ x: 0, y: 0 });
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 600);
-    return () => clearTimeout(timer);
-  }, []);
-  function back() {
-    setLeaving(true);
-    setTimeout(() => {
-      setIndex(null);
-      setLeaving(false);
-    }, 250);
-  }
+  const [past, setPast] = useState(false);
+  const [preview, setPreview] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const viewing = preview !== null;
   const show = catalog[0];
-  const seat = index === null ? null : seats[index];
+
+  // One history entry per viewer, never one per swipe. Safari's own back
+  // gesture and the in-app back button both return to the same scrolled list.
+  function openPreview(index: number, button: HTMLButtonElement) {
+    opener.current = button;
+    if (!window.history.state?.ticketPreview) {
+      try {
+        window.history.pushState({ ticketPreview: true }, "");
+      } catch {
+        // Restricted web views still have the in-app controls and edge gesture.
+      }
+    }
+    setPreview(index);
+  }
+
+  useLayoutEffect(() => {
+    if (!viewing && opener.current) {
+      opener.current.focus({ preventScroll: true });
+      opener.current = null;
+    }
+  }, [viewing]);
+
   return (
     <>
-      <header className="walletHeader" inert={seat !== null}>
+      <header className="walletHeader" inert={viewing}>
         <button className="mapLink" onClick={openMap}>
           Seat map
         </button>
         <h1>My Events</h1>
         <button onClick={help}>Help</button>
       </header>
-      <div className="walletTabs" inert={seat !== null}>
+      <div className="walletTabs" inert={viewing}>
         <button aria-pressed={!past} onClick={() => setPast(false)}>
           Upcoming ({seats.length})
         </button>
@@ -298,15 +301,9 @@ export function MyTickets({
           Past (3)
         </button>
       </div>
-      <div
-        className="walletBody scroll"
-        key={String(past)}
-        inert={seat !== null}
-      >
-        {loading ? (
-          <LoaderCircle className="spin" aria-label="Loading events" />
-        ) : past ? (
-          history.map(({ image, name, date, place }) => (
+      <div className="walletBody scroll" key={String(past)} inert={viewing}>
+        {past ? (
+          pastEvents.map(({ image, name, date, place }) => (
             <article className="pastCard" key={image}>
               <div
                 className="picture"
@@ -324,9 +321,9 @@ export function MyTickets({
             <button
               className="eventCover"
               aria-label="Preview John Summit seats"
-              onClick={() => setIndex(0)}
+              onClick={(e) => openPreview(0, e.currentTarget)}
             >
-              <span className="picture" style={art(show)}>
+              <span className="picture" style={ticketArt}>
                 <b>{show.date}</b>
               </span>
               <span className="walletText">
@@ -341,7 +338,7 @@ export function MyTickets({
                 <button
                   key={i}
                   aria-label={"Open ticket " + (i + 1)}
-                  onClick={() => setIndex(i)}
+                  onClick={(e) => openPreview(i, e.currentTarget)}
                 >
                   <span className="seatGlyph">
                     <Armchair size={21} />
@@ -362,7 +359,7 @@ export function MyTickets({
           </section>
         )}
       </div>
-      {notice && !past && index === null && (
+      {notice && !past && !viewing && (
         <div className="seatResult">
           <span role="status">
             <Check size={17} aria-hidden="true" />
@@ -376,93 +373,128 @@ export function MyTickets({
           )}
         </div>
       )}
-      {index !== null && seat && (
-        <article
-          className={"pass" + (leaving ? " closing" : "")}
-          onTouchStart={(e) => {
-            start.current = {
-              x: e.touches[0].clientX,
-              y: e.touches[0].clientY,
-            };
-          }}
-          onTouchEnd={(e) => {
-            const dx = e.changedTouches[0].clientX - start.current.x,
-              dy = e.changedTouches[0].clientY - start.current.y;
-            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-            if (start.current.x < 32 && dx > 0) back();
-            else
-              move(
-                Math.max(
-                  0,
-                  Math.min(seats.length - 1, index + (dx < 0 ? 1 : -1)),
-                ),
-              );
-          }}
-        >
-          <header className="walletHeader">
-            <button aria-label="Back to Upcoming" onClick={back}>
-              <ChevronLeft size={27} />
-            </button>
-            <div className="pager">
-              <button
-                disabled={index === 0}
-                aria-label="Previous ticket"
-                onClick={() => move(index - 1)}
-              >
-                <ChevronLeft />
-              </button>
-              <h1 aria-live="polite" aria-atomic="true">
-                Seat {index + 1} of {seats.length}
-              </h1>
-              <button
-                disabled={index === seats.length - 1}
-                aria-label="Next ticket"
-                onClick={() => move(index + 1)}
-              >
-                <ChevronRight />
-              </button>
-            </div>
-          </header>
-          <div className="scroll passBody">
-            <div
-              className="picture"
-              role="img"
-              aria-label="John Summit"
-              style={art(show)}
-            />
-            <div className="passInfo">
-              <div>
-                <h2>JOHN SUMMIT: CTRL ESCAPE TOUR</h2>
-                <p>
-                  {show.date} · {show.time}
-                </p>
-                <p>{show.venue}</p>
-              </div>
-              <div className={"seatInfo " + direction} key={index}>
-                {fields.map((f) => (
-                  <div key={f}>
-                    {f === "Section" ? "SEC" : f.toUpperCase()}
-                    <strong className={seat[f].length > 4 ? "longValue" : ""}>
-                      {seat[f]}
-                    </strong>
-                  </div>
-                ))}
-              </div>
-              <div className="seatSummary">
-                <div>
-                  <span>
-                    {listedPrice(seat) ? "Standard Adult" : "Selected seat"}
-                  </span>
-                  <b>{listedPrice(seat) || "Price unknown"}</b>
-                </div>
-                <div className="sampleGraphic">
-                  <strong>SAMPLE</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
+      {viewing && (
+        <TicketViewer
+          seats={seats}
+          initialIndex={preview}
+          onClose={() => setPreview(null)}
+        />
       )}
     </>
+  );
+}
+
+function TicketViewer({
+  seats,
+  initialIndex,
+  onClose,
+}: {
+  seats: Seat[];
+  initialIndex: number;
+  onClose: () => void;
+}) {
+  const [index, setIndex] = useState(initialIndex);
+  const [leaving, setLeaving] = useState(false);
+  const viewer = useRef<HTMLElement>(null);
+  const count = seats.length;
+
+  // All five previews share the already loaded Upcoming artwork. Keep the
+  // cards mounted and stable while only the track and page controls change.
+  const cards = useMemo(
+    () =>
+      seats.map((seat, i) => (
+        <TicketCard key={i} seat={seat} price={listedPrice(seat)} />
+      )),
+    [seats],
+  );
+
+  useLayoutEffect(() => {
+    viewer.current?.focus({ preventScroll: true });
+    const pop = () => setLeaving(true);
+    window.addEventListener("popstate", pop);
+    return () => window.removeEventListener("popstate", pop);
+  }, []);
+
+  useEffect(() => {
+    if (!leaving) return;
+    // Also finish if the transition is suppressed or interrupted.
+    const timer = window.setTimeout(onClose, 320);
+    return () => window.clearTimeout(timer);
+  }, [leaving, onClose]);
+
+  function back() {
+    if (leaving) return;
+    if (window.history.state?.ticketPreview) window.history.back();
+    setLeaving(true);
+  }
+
+  return (
+    <article
+      ref={viewer}
+      tabIndex={-1}
+      aria-label="Ticket previews"
+      aria-roledescription="carousel"
+      className={"pass" + (leaving ? " closing" : "")}
+      onAnimationEnd={(event) => {
+        if (
+          leaving &&
+          event.target === event.currentTarget &&
+          event.animationName === "passBack"
+        )
+          onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.metaKey || event.ctrlKey || event.altKey || leaving) return;
+        switch (event.key) {
+          case "ArrowLeft":
+            setIndex(Math.max(0, index - 1));
+            break;
+          case "ArrowRight":
+            setIndex(Math.min(count - 1, index + 1));
+            break;
+          case "Escape":
+            back();
+            break;
+          default:
+            return;
+        }
+        event.preventDefault();
+      }}
+    >
+      <header className="walletHeader">
+        <button aria-label="Back to Upcoming" onClick={back}>
+          <ChevronLeft size={27} aria-hidden="true" />
+        </button>
+        <h1 aria-live="polite" aria-atomic="true">
+          Ticket {index + 1} of {count}
+        </h1>
+      </header>
+      <div className="scroll passBody">
+        <TicketCarousel index={index} onChange={setIndex} onBack={back}>
+          {cards}
+        </TicketCarousel>
+      </div>
+      <footer className="passControls" aria-label="Ticket navigation">
+        <button
+          disabled={index === 0}
+          aria-label="Previous ticket"
+          onClick={() => setIndex(index - 1)}
+        >
+          <ChevronLeft aria-hidden="true" />
+        </button>
+        <div className="passDots" aria-hidden="true">
+          {seats.map((_, i) => (
+            <span key={i} aria-current={index === i ? "true" : undefined} />
+          ))}
+        </div>
+        <button
+          disabled={index === count - 1}
+          aria-label="Next ticket"
+          onClick={() => setIndex(index + 1)}
+        >
+          <ChevronRight aria-hidden="true" />
+        </button>
+      </footer>
+    </article>
   );
 }
