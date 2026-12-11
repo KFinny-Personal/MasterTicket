@@ -15,6 +15,11 @@ def check_sync(page):
         tap("Dismiss terms")
 
     def check_visible_seats(row, numbers):
+        # The dialog is visible while sliding in. Check actual seats only
+        # when its entry animation has reached the final screen position.
+        page.locator(".seatMap[open]").evaluate("""dialog => Promise.all(
+            dialog.getAnimations().map(animation => animation.finished)
+        )""")
         # WebKit's IntersectionObserver reports a zero-size box for SVG groups.
         # Check the rendered bounds and hit-test each seat without scrolling.
         for seat in numbers:
@@ -73,6 +78,7 @@ def check_sync(page):
     tap("Home")
     open_event()
     tap("Filters")
+    page.emulate_media(reduced_motion="no-preference")
     tap("Section 105B")
     tap("Show matching rows")
     page.locator(".listing").filter(has_text="Sec 105B · Row 31").filter(
@@ -83,6 +89,7 @@ def check_sync(page):
     tap("Preview Row 31 · Seats 12–16")
     check_group("105B", 31, range(12, 17))
     save(5)
+    page.emulate_media(reduced_motion="reduce")
 
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")

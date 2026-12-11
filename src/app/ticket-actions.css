@@ -22,8 +22,21 @@
 }
 .ticketTools svg { color: #0954d9; stroke-width: 2; }
 .ticketTools button + button { border-left: 1px solid #e2e6eb; }
+/* Measure the space left after the tabs, actions, Undo and safe areas.
+   Keep every seat tappable when the list needs to scroll on smaller phones. */
+.walletBody {
+  container-type: size;
+}
 .panel.wallet .eventCard .seatList {
-  grid-auto-rows: minmax(clamp(56px, 7dvh, 66px), auto);
+  grid-auto-rows: minmax(clamp(56px, 10cqh + 5px, 66px), auto);
+}
+.panel.wallet .eventCard:has(.seatList > :nth-child(5):last-child) .picture {
+  height: clamp(100px, 100cqh - 377px, 186px);
+}
+@container (height < 525px) {
+  .panel.wallet .eventCard .walletText { padding-block: 9px; gap: 3px; }
+  .panel.wallet .seatList button { padding-block: 6px; }
+  .panel.wallet .eventCard .seatList { grid-auto-rows: minmax(54px, auto); }
 }
 .passActions .walletTrigger {
   min-width: 0;

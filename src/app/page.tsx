@@ -147,7 +147,40 @@ function Heading({
 function toggle(ids: number[], i: number) {
   return ids.includes(i) ? ids.filter((n) => n !== i) : [...ids, i];
 }
+// A Home Screen launch can report a layout height that already excludes the
+// status bar, even though viewport-fit=cover draws under it. Use the full
+// portrait screen only for that exact mismatch on a full-width iPhone.
+function useStandaloneHeight() {
+  useLayoutEffect(() => {
+    const ios = navigator as Navigator & { standalone?: boolean };
+    if (!ios.standalone && !matchMedia("(display-mode: standalone)").matches) return;
+    const root = document.documentElement;
+    const viewport = window.visualViewport;
+    function size() {
+      if (viewport && viewport.scale !== 1) return;
+      const height = Math.max(window.innerHeight, viewport?.height ?? 0);
+      const top = parseFloat(getComputedStyle(root).getPropertyValue("--top"));
+      const shortByInset = ios.standalone && screen.width === window.innerWidth &&
+        screen.height > screen.width && top > 0 && Math.abs(screen.height - height - top) < 2;
+      root.style.setProperty("--installed-height", (shortByInset ? screen.height : height) + "px");
+    }
+    size();
+    window.addEventListener("pageshow", size);
+    window.addEventListener("resize", size);
+    viewport?.addEventListener("resize", size);
+    document.addEventListener("visibilitychange", size);
+    return () => {
+      window.removeEventListener("pageshow", size);
+      window.removeEventListener("resize", size);
+      viewport?.removeEventListener("resize", size);
+      document.removeEventListener("visibilitychange", size);
+      root.style.removeProperty("--installed-height");
+    };
+  }, []);
+}
+
 export default function MasterTicket() {
+  useStandaloneHeight();
   const [mapOpen, setMapOpen] = useState<{
     section: string;
     row?: string;
