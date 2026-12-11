@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { Minus, Plus, RotateCcw, Maximize2, Minimize2 } from "lucide-react";
 import shapes from "./venue-shapes.json";
-import snapshot from "./seat-data.json";
+import { isOffered, sections } from "./section107b";
 
 export type OpenMap = (
   section?: string,
@@ -9,11 +9,7 @@ export type OpenMap = (
   from?: number,
   count?: number,
 ) => void;
-export const mapped = Object.keys(snapshot);
-const points = snapshot as unknown as Record<
-  string,
-  [number, number, number, number, string][]
->;
+export const mapped = Object.keys(sections);
 const sequence = ["107B", ...mapped.filter((s) => s !== "107B")];
 export const groups = sequence.flatMap((section) => {
   const runs: {
@@ -23,8 +19,8 @@ export const groups = sequence.flatMap((section) => {
     to: number;
     kind: string;
   }[] = [];
-  for (const [row, number, , , kind] of points[section]) {
-    if (kind === "unavailable" || kind === "selected") continue;
+  for (const [row, number, , , kind] of sections[section]) {
+    if (!isOffered(kind)) continue;
     const previous = runs.at(-1);
     if (
       previous &&

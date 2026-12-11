@@ -34,8 +34,8 @@ with sync_playwright() as p:
  page.wait_for_selector('.listing')
  tap('Dismiss terms')
  snap('fri')
- assert '107B · Row 2' in loc('.listing').inner_text()
- assert 'Seats 6–10' in loc('.listing').inner_text()
+ assert '107B · Row 6' in loc('.listing').inner_text()
+ assert 'Seats 3–8' in loc('.listing').inner_text()
  assert '0A00651177664037' in loc('.eventFacts a').get_attribute('href')
  tap('Expand venue')
  tap('Zoom in')
@@ -46,18 +46,18 @@ with sync_playwright() as p:
  page.wait_for_selector('.seatMap[open]')
  assert loc('select[aria-label="Section"]').input_value()=='107B'
  tap('Close seat map')
- page.locator('.listing').filter(has_text='Sec 107B · Row 3').first.tap()
+ page.locator('.listing').filter(has_text='Sec 107B · Row 7').first.tap()
  page.wait_for_selector('.seatMap[open]')
- snap('row3')
- assert loc('select[aria-label="Jump to row"]').input_value()=='3'
- tap('Preview Row 3 · Seats 1–5')
- assert page.locator('.dot.chosen').count()==5
+ snap('row7')
+ assert loc('select[aria-label="Jump to row"]').input_value()=='7'
+ tap('Preview Row 7 · Seats 4–9')
+ assert page.locator('.dot.chosen').count()==6
  assert 'Unpriced' in loc('.seatRail').inner_text()
- assert all('R3' in t for t in page.locator('.seatRail button').all_inner_texts())
+ assert all('R7' in t for t in page.locator('.seatRail button').all_inner_texts())
  assert page.locator('.useSeats b').count()==0
  snap('group')
  tap('Close seat map')
- tap('5 Tickets')
+ tap('6 Tickets')
  tap('3 Tickets')
  tap('Filters')
  tap('Section 106A')

@@ -23,8 +23,22 @@ with sync_playwright() as p:
  tap('Seat map')
  page.wait_for_selector('.seatMap[open]')
  snap('base')
- assert page.locator('.dot').count()==559 and count()==5
- assert page.locator('.useSeats b').inner_text()=='$686.20'
+ assert page.locator('.dot').count()==659 and count()==6
+ assert page.locator('.useSeats b').count()==0
+ # Check every blue & checked location, including the direction of numbering.
+ expected={4:{5},5:{10},6:set(range(3,9)),7:set(range(4,15)),15:{10}}
+ expected.update({r:set(range(1,15)) for r in range(8,13)})
+ def points(selector):
+  return {tuple(map(int,label.replace('Row ','').split(', seat '))) for label in page.locator(selector).evaluate_all("dots => dots.map(d => d.getAttribute('aria-label'))")}
+ assert points('.dot.available')=={(r,n) for r,seats in expected.items() for n in seats}
+ assert points('.dot.chosen')=={(6,n) for n in range(9,15)}
+ assert points('.dot.pink')=={(16,4),(16,5)}
+ assert all(row>15 for row,_ in points('.dot.unknown'))
+ assert page.locator('.dot.unknown[role=button], .dot.pink[role=button]').count()==0
+ def x(n):
+  return page.get_by_label(f'Row 6, seat {n}',exact=True).evaluate("g => g.transform.baseVal.getItem(0).matrix.e")
+ assert x(14)<x(9)<x(1)
+ assert 'Dec 11 snapshot' in page.locator('.mapCounts').inner_text()
  assert page.locator('.mapToolbar').evaluate('el=>el.scrollWidth<=el.clientWidth')
  assert page.locator('.seatMap').evaluate('el=>el.scrollWidth<=el.clientWidth')
  assert page.locator('[aria-label="Section"] option').count()==22
@@ -36,14 +50,14 @@ with sync_playwright() as p:
   touch('End',[])
   snap('pinch')
   d=dims();print('PINCH',d,count(),flush=True)
-  assert d[1]>2*d[0] and count()==5
+  assert d[1]>2*d[0] and count()==6
   touch('Start',[(150,450)])
   for i in range(1,11):touch('Move',[(150+6*i,450-12*i)])
   touch('End',[])
   page.wait_for_timeout(120)
   drag=dims()
   print('DRAG',drag,count(),flush=True)
-  assert drag[2]<d[2] and drag[3]>d[3] and count()==5
+  assert drag[2]<d[2] and drag[3]>d[3] and count()==6
   tap('Fit section')
   page.wait_for_timeout(250)
   assert dims()==[w,w,0,0]
@@ -61,22 +75,22 @@ with sync_playwright() as p:
  assert dims()==[w,w,0,0]
  assert count()==0
  page.locator('select[aria-label="Section"]').select_option('107B')
- tap('Row 2, seat 2')
- assert count()==4
- tap('Row 3, seat 1')
+ tap('Row 6, seat 9')
  assert count()==5
+ tap('Row 7, seat 4')
+ assert count()==6
  assert 'No seat price listed' in page.locator('.mapStatus').inner_text()
  assert not page.locator('.useSeats b').count()
- tap('Remove 107B-3-1')
- assert count()==4
- tap('Row 3, seat 1')
- for n in [6,7,8,9]:tap('Row 2, seat '+str(n))
+ tap('Remove 107B-7-4')
+ assert count()==5
+ tap('Row 7, seat 4')
+ for n in [1,2,3]:tap('Row 8, seat '+str(n))
  assert count()==8
  assert 'limit reached' in page.locator('.mapStatus').inner_text()
  snap('many')
  page.locator('.useSeats').tap()
  assert page.locator('.orderSeats button').count()==8
- assert ['107B','3','1'] in [c.locator('b').all_inner_texts() for c in page.locator('.orderTicket').all()]
+ assert ['107B','7','4'] in [c.locator('b').all_inner_texts() for c in page.locator('.orderTicket').all()]
  page.reload(wait_until='domcontentloaded')
  page.wait_for_selector('.ready')
  tap('My Tickets')
@@ -85,7 +99,7 @@ with sync_playwright() as p:
  tap('Seat map')
  page.wait_for_selector('.seatMap[open]')
  tap('Reset')
- assert count()==5
+ assert count()==6
  tap('Close seat map')
  assert page.locator('.orderSeats button').count()==8
  assert not errs,errs

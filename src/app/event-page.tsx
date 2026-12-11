@@ -16,6 +16,7 @@ import { Sheet } from "./sheet";
 import { Artwork } from "./artwork";
 import { refreshed, type Show } from "./events";
 import { VenueMap, groups, mapped, type OpenMap } from "./venue-map";
+import { dec11SelectedCount, snapshotDate } from "./section107b";
 import "./event.css";
 import { useEventPrice } from "./pricing";
 
@@ -124,7 +125,7 @@ export function EventPage({
   const [phase, setPhase] = useState(0),
     [leaving, setLeaving] = useState(false),
     [notice, setNotice] = useState(true);
-  const [amount, setAmount] = useState(5),
+  const [amount, setAmount] = useState(dec11SelectedCount),
     [filter, setFilter] = useState("All sections"),
     [selection, setSelection] = useState("All sections");
   const [sheet, setSheet] = useState("");
@@ -300,7 +301,7 @@ export function EventPage({
               <EventFacts show={show} />
               <div className="captureTitle">
                 <b>Seats together</b>
-                <span>Dec 10 snapshot · Not live</span>
+                <span>{filter === "All sections" ? "Dec 10–11 snapshots" : snapshotDate(filter) + " snapshot"} · Not live</span>
               </div>
               <div className="pay">
                 <b>Pay in 4</b>Buy Now, Pay Later

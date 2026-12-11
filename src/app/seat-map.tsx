@@ -15,12 +15,10 @@ import {
   X,
 } from "lucide-react";
 import { defaults, listedPrice, sameGroup, seatId as id, type Seat } from "./tickets";
-import data from "./seat-data.json";
+import { dec11OpenCount, dec11SelectedCount, isOffered, sections, snapshotDate, type Point } from "./section107b";
 import { catalog } from "./events";
 import "./seat-map.css";
 
-type Point = [number, number, number, number, string];
-const sections = data as unknown as Record<string, Point[]>;
 const money = (count: number) => "$" + ((count * 13724) / 100).toFixed(2);
 
 type Position = { x: number; y: number };
@@ -257,13 +255,10 @@ export function SeatMap({
     const left = ((leftEdge + rightEdge) / 2 - x0) * px - el.clientWidth / 2;
     const top = ((upperEdge + lowerEdge) / 2 - y0) * px - el.clientHeight / 2;
     goTo(level, left, top, animate);
-    setTip(
-      "Row " +
-        row +
-        " · " +
-        positions.filter((p) => p[4] !== "unavailable").length +
-        " marked available in snapshot",
-    );
+    const open = positions.filter((p) => isOffered(p[4])).length;
+    setTip(section === "107B" && Number(row) > 15
+      ? "Row " + row + " · Availability unknown"
+      : "Row " + row + " · " + open + " marked available in snapshot");
   }
   const firstJump = useRef({ row: focusRow, jumpTo });
   useEffect(() => {
@@ -272,7 +267,7 @@ export function SeatMap({
   }, []);
   const available = points.filter(
     ([r, s, , , state]) =>
-      state !== "unavailable" && !chosen.has(id({ Section: section, Row: String(r), Seat: String(s) })),
+      isOffered(state) && !chosen.has(id({ Section: section, Row: String(r), Seat: String(s) })),
   ).length;
   const suggested =
     section === initialSection &&
@@ -402,9 +397,11 @@ export function SeatMap({
       ) : <>
       <div className="mapCounts">
         <b>
-          {available} open · {points.length} mapped
+          {section === "107B"
+            ? `${dec11OpenCount} open · ${dec11SelectedCount} selected in capture`
+            : `${available} open · ${points.length} mapped`}
         </b>
-        <span>Dec 10 snapshot · Not live</span>
+        <span>{snapshotDate(section)} snapshot · Not live</span>
       </div>
       <div className="mapWindow">
         <div className="mapScroll" ref={view} {...handlers}>
@@ -442,7 +439,7 @@ export function SeatMap({
               };
               const key = id(seat),
                 on = chosen.has(key),
-                disabled = state === "unavailable" && !on;
+                disabled = !isOffered(state) && state !== "selected" && !on;
               const name =
                 "Row " +
                 r +
@@ -498,9 +495,10 @@ export function SeatMap({
       </div>
       <div className="mapLegend">
         <span>Open</span>
-        <span>Resale</span>
+        <span>{section === "107B" ? "Pink (type unknown)" : "Resale"}</span>
         <span>Selected</span>
         <span>Unavailable</span>
+        {section === "107B" && <span>Unobserved</span>}
       </div>
       </>}
       <footer>
