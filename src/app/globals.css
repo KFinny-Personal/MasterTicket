@@ -237,11 +237,18 @@ svg {
 }
 .feature {
   position: relative;
-  width: min(266px, 78vw);
-  height: 205px;
+  width: min(292px, 80vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   background: #222;
 }
-.feature > button:first-child,
+.feature > button:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+}
 .recentCard > button:first-child {
   display: block;
   height: 100%;
@@ -249,7 +256,8 @@ svg {
   overflow: hidden;
 }
 .feature .picture {
-  height: 120px;
+  flex: 1 0 112px;
+  background-position: center 32%;
 }
 .feature.march .picture {
   background-blend-mode: lighten;
@@ -263,28 +271,24 @@ svg {
   background-color: #dfdcd9;
 }
 .feature > button > strong {
-  position: absolute;
-  left: 8px;
-  bottom: 56px;
+  /* One background for the title so wrapping never paints over the prior line. */
+  position: relative;
+  align-self: flex-start;
+  max-width: 100%;
+  margin-top: -14px;
+  padding: 6px 10px 0;
+  background: #222;
   text-transform: uppercase;
   font-size: 16px;
   line-height: 20px;
   font-weight: 800;
-  max-width: calc(100% - 16px);
-}
-.feature > button > strong span {
-  box-shadow:
-    -8px 0 #222,
-    8px 0 #222;
-  background: #222;
-  padding: 5px 0;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 .details {
-  height: 85px;
-  padding: 32px 8px 3px;
+  padding: 9px 40px 11px 8px;
   gap: 8px;
+  min-height: 70px;
 }
 .date {
   text-transform: uppercase;
@@ -306,33 +310,42 @@ svg {
   border-color: #965133;
 }
 .where {
-  width: 162px;
-  font-size: 12px;
-  white-space: nowrap;
+  flex: 1;
   min-width: 0;
+  font-size: 12px;
   color: #cfcfcf;
 }
+.where > span {
+  display: block;
+  line-height: 18px;
+  letter-spacing: -0.15px;
+}
 .where b {
-  padding: 4px;
+  padding: 3px 5px;
+  white-space: nowrap;
   background: #131313;
   color: white;
   border-radius: 20px;
   font-size: 11px;
 }
 .where small {
-  display: block;
-  margin-top: 7px;
+  display: flex;
+  align-items: flex-start;
+  margin-top: 5px;
   color: white;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   font-weight: 700;
+  line-height: 15px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 .where svg {
   width: 12px;
   height: 12px;
-  vertical-align: -2px;
-  margin-right: 4px;
+  margin: 2px 4px 0 0;
+}
+.feature .dots {
+  right: 0;
+  bottom: 13px;
 }
 .dots {
   display: grid;
@@ -845,6 +858,3 @@ nav button:active span,.mark:active svg {transform:scale(.88)}
 .sheet {animation-timing-function:cubic-bezier(.1,.85,.25,1)}
 
 .home .feedSource {color:#aaa;margin:24px auto 8px}
-.feature > button > strong {display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding:5px 8px;left:0;bottom:51px;max-width:100%}
-.where {flex:1;min-width:0;margin-right:30px;width:auto}
-.where > span {display:block;white-space:nowrap;letter-spacing:-.15px}
