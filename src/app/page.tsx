@@ -236,7 +236,19 @@ export default function MasterTicket() {
   const [visited, setVisited] = useState(false);
 
   useEffect(() => {
-    const eventId = window.history.state?.eventPreview;
+    const state = window.history.state;
+    const eventId = state?.eventPreview;
+    // A fresh document restores an event or Home, never an open modal or
+    // ticket viewer. Keep the browser entry in sync with that initial UI.
+    if (state?.orderDetails || state?.ticketPreview || state?.previewLayer) {
+      const restored = { ...state };
+      delete restored.orderDetails;
+      delete restored.ticketPreview;
+      delete restored.previewLayer;
+      try { window.history.replaceState(restored, ""); } catch {
+        // In-app navigation still works in restricted web views.
+      }
+    }
     const times = [1300, 2050, 2900].map((t, i) =>
       setTimeout(
         () => {

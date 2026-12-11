@@ -514,6 +514,17 @@ function TicketViewer({
   const count = seats.length;
   const info = useRef<HTMLDialogElement>(null);
   const show = catalog[0];
+  // Forward should reopen the last viewed seat without adding a browser
+  // history entry for each swipe. Never overwrite a dialog or its parent.
+  useLayoutEffect(() => {
+    const state = window.history.state;
+    if (leaving || !state?.ticketPreview || state.previewLayer || state.ticketPreview === index + 1) return;
+    try {
+      window.history.replaceState({ ...state, ticketPreview: index + 1 }, "");
+    } catch {
+      // The carousel also works in web views without writable history.
+    }
+  }, [index, leaving]);
   const current = seats[index];
   const pricing = useEventPrice(show);
   const [walletOpen, setWalletOpen] = useState(false);
