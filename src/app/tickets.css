@@ -667,7 +667,20 @@
   padding: calc(var(--top) + 4px) 16px 5px;
 }
 .regularViewer .ticketHeading { min-width: 0; }
-.regularViewer .ticketHeading p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ticketDateLine {
+  max-width: 275px;
+  margin-inline: auto;
+  overflow: hidden;
+}
+.ticketDateLine span {
+  display: block;
+  width: max-content;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticketDateLine span { width: auto; white-space: normal; }
+}
 .regularViewer .ticketTrack { flex-basis: 86.5%; }
 .regularViewer .passControls { min-height: 62px; }
 .regularViewer .viewerPosition {

@@ -528,6 +528,51 @@ export function MyTickets({
   );
 }
 
+const viewerDate = new Date(catalog[0].localDate + "T12:00:00Z").toLocaleDateString("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+
+function TicketDateLine({ text }: { text: string }) {
+  const lineRef = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const line = lineRef.current;
+    const viewport = line?.parentElement;
+    if (!line || !viewport) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let animation: Animation | undefined;
+
+    const measure = () => {
+      animation?.cancel();
+      const overflow = line.offsetWidth - viewport.clientWidth;
+      if (motion.matches || overflow <= 1) return;
+      const hold = 3000;
+      const travel = overflow / 30 * 1000;
+      const duration = 2 * (hold + travel);
+      const start = "translateX(0)";
+      const end = `translateX(-${overflow}px)`;
+      animation = line.animate([
+        { transform: start, offset: 0 },
+        { transform: start, offset: hold / duration },
+        { transform: end, offset: 0.5 },
+        { transform: end, offset: 0.5 + hold / duration },
+        { transform: start, offset: 1 },
+      ], { duration, iterations: Infinity, easing: "linear" });
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(line);
+    motion.addEventListener("change", measure);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", measure);
+      animation?.cancel();
+    };
+  }, [text]);
+
+  return <p className="ticketDateLine"><span ref={lineRef}>{text}</span></p>;
+}
+
 function TicketViewer({
   seats,
   initialIndex,
@@ -642,7 +687,9 @@ function TicketViewer({
         </button>
         <div className="ticketHeading">
           <h1>{show.title}</h1>
-          <p>{show.date} · {show.time} · {show.venue}</p>
+          {artist ? <p>{show.date} · {show.time} · {show.venue}</p> : (
+            <TicketDateLine text={`${show.weekday.slice(0, 3)} • ${viewerDate} • ${show.time} - ${show.venue}`} />
+          )}
         </div>
       </header>
       <div className="scroll passBody">
