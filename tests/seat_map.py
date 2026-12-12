@@ -1,4 +1,5 @@
 from playwright.sync_api import sync_playwright
+from ticket_navigation import open_order
 from pathlib import Path
 import os
 out = Path(__file__).resolve().parent.parent / "test-results"
@@ -19,8 +20,9 @@ with sync_playwright() as p:
  def dims():return page.locator('.mapScroll').evaluate('el=>[el.clientWidth,el.scrollWidth,el.scrollLeft,el.scrollTop]')
  def count():return page.locator('.dot.chosen').count()
  tap('My Tickets')
+ open_order(page)
  page.wait_for_selector('.eventDetails')
- tap('Seat map')
+ tap('View seat map')
  page.wait_for_selector('.seatMap[open]')
  snap('base')
  assert page.locator('.dot').count()==559 and count()==6
@@ -94,9 +96,10 @@ with sync_playwright() as p:
  page.reload(wait_until='domcontentloaded')
  page.wait_for_selector('.ready')
  tap('My Tickets')
+ open_order(page)
  page.wait_for_selector('.eventDetails')
  assert page.locator('.orderSeats button').count()==8
- tap('Seat map')
+ tap('View seat map')
  page.wait_for_selector('.seatMap[open]')
  tap('Reset')
  assert count()==6

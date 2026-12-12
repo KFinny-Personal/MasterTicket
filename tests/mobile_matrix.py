@@ -1,5 +1,6 @@
 """Mobile smoke matrix with two rendering engines and fresh storage per case."""
 from playwright.sync_api import sync_playwright
+from ticket_navigation import close_order, open_order
 import json, os, sys
 from pathlib import Path
 base = os.environ.get("URL", "http://127.0.0.1:43574/Ticketmaster/")
@@ -41,6 +42,7 @@ def run(browser,w,h,motion):
         visible(".seatResult")
         inside('.seatResult')
         tap("Undo")
+        open_order(p)
         visible(".orderSeats")
         assert p.locator(".orderTicket").first.locator("b").all_inner_texts() == ["107B", "6", "9"]
         inside('.ticketTools')
@@ -51,12 +53,13 @@ def run(browser,w,h,motion):
         inside('.passActions')
         shot('ticket')
         tap('Previous ticket')
-        assert "Ticket 4 of 6" in p.locator('.ticketSlide:not([inert]) .ticketPosition').inner_text()
+        assert "4 of 6" in p.locator('.viewerPosition').inner_text()
         tap('Ticket Info')
         inside('.ticketDetails')
         tap('Close ticket info')
-        tap('Back to Upcoming')
+        tap('Back to Event Details')
         p.locator('.pass').wait_for(state='detached')
+        close_order(p)
         tap("Home")
         p.locator('.feature > button').first.tap()
         inside('.eventPage')
@@ -78,6 +81,7 @@ def run(browser,w,h,motion):
         tap('Back to feed')
         p.locator('.eventPage').wait_for(state='detached')
         tap('My Tickets')
+        open_order(p)
         visible('.orderSeats')
         assert not errors,errors
         print("PASS",case,flush=True)

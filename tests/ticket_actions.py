@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 url = os.getenv("URL", "http://127.0.0.1:3000/")
 engine = os.getenv("ENGINE", "webkit")
@@ -49,6 +50,7 @@ with sync_playwright() as pw:
         }"""), selector
 
     tap("My Tickets")
+    open_order(page)
     page.wait_for_selector(".orderSeats")
     initial = page.locator(".orderFields b").all_inner_texts()
     labels = [f"Sec {sec} · Row {row} · Seat {seat}" for sec, row, seat in
@@ -98,11 +100,13 @@ with sync_playwright() as pw:
     tap("Apple Wallet preview")
     tap("Remove from wallet")
     tap("Close wallet preview")
-    tap("Back to Upcoming")
+    tap("Back to Event Details")
     page.wait_for_selector(".pass", state="detached")
+    close_order(page)
     tap("Past (3)")
     expect(page.locator(".ticketTools")).to_have_count(0)
-    tap("Upcoming (6)")
+    tap("Upcoming (1)")
+    open_order(page)
     for width, height in ((375, 667), (320, 568)):
         page.set_viewport_size({"width": width, "height": height})
         check_bounds(".ticketTools")
@@ -118,7 +122,7 @@ with sync_playwright() as pw:
         tap("Add to wallet")
         tap("Remove from wallet")
         tap("Close wallet preview")
-        tap("Back to Upcoming")
+        tap("Back to Event Details")
         page.wait_for_selector(".pass", state="detached")
     assert not errors, errors
     assert not writes, writes

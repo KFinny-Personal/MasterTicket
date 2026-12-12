@@ -5,6 +5,7 @@ import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 URL = os.getenv("URL", "http://127.0.0.1:3000/")
 ENGINE = os.getenv("ENGINE", "webkit")
@@ -57,9 +58,9 @@ def exercise(browser, width, height):
 
     def current_ticket(position):
         slide = page.locator(".ticketSlide:not([inert])")
-        expect(slide.locator(".ticketPosition")).to_have_text(f"Ticket {position} of 5")
+        expect(page.locator(".viewerPosition")).to_have_text(f"{position} of 5")
         assert_general_admission(slide)
-        expect(slide.locator(".sampleGraphic")).to_contain_text("Not valid for entry")
+        expect(slide.locator(".sampleGraphic")).to_contain_text("Screenshots won't get you in")
 
     cards = page.locator(".orderTicket")
     try:
@@ -72,7 +73,8 @@ def exercise(browser, width, height):
         capture("preset")
         preset.tap()
 
-        expect(button("Upcoming (5)")).to_have_attribute("aria-pressed", "true")
+        expect(button("Upcoming (1)")).to_have_attribute("aria-pressed", "true")
+        open_order(page)
         expect(cards).to_have_count(5)
         original = stored()
         assert len(original) == len({s["gaId"] for s in original}) == 5
@@ -108,28 +110,33 @@ def exercise(browser, width, height):
                 tap("Apple Wallet preview")
                 expect(page.locator(".walletSample")).to_contain_text("FLGA10")
                 expect(page.locator(".walletSample")).to_contain_text(re.compile("general admission", re.I))
-                tap("Add to demo wallet")
+                tap("Add to wallet")
                 tap("Close wallet preview")
             elif i == 1:
                 tap("Apple Wallet preview")
-                expect(button("Add to demo wallet")).to_be_visible()
+                expect(button("Add to wallet")).to_be_visible()
                 tap("Close wallet preview")
-            tap("Back to Upcoming")
+            tap("Back to Event Details")
             expect(page.locator(".pass")).to_have_count(0)
 
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector(".ready")
         tap("My Tickets")
+        open_order(page)
         expect(cards).to_have_count(5)
         assert_general_admission(cards.last)
         assert stored() == original
+        close_order(page)
         edit()
         tap("Row 8, seats 9–14")
+        open_order(page)
         expect(cards).to_have_count(6)
         assert [s["Seat"] for s in stored()] == ["9", "10", "11", "12", "13", "14"]
         assert all(s["Row"] == "8" and s["Section"] == "107B" for s in stored())
         expect(cards.first).not_to_contain_text("Artist Presale")
+        close_order(page)
         tap("Undo")
+        open_order(page)
         expect(cards).to_have_count(5)
         assert_general_admission(cards.first)
         assert stored() == original

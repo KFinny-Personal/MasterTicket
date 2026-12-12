@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 url = os.environ.get("URL", "http://127.0.0.1:43842/Ticketmaster/")
 engine = os.environ.get("ENGINE", "webkit")
@@ -27,13 +28,16 @@ with sync_playwright() as pw:
             editor()
             page.locator(".artistPreset").tap()
             expect(page.locator(".artistOrder")).to_have_count(5)
-            expect(page.locator(".artistOrder").last).to_contain_text("Pass 5 · Design preview")
+            expect(page.locator(".eventDetails")).not_to_contain_text("Design preview")
+            expect(page.locator(".artistOrder > strong > span")).to_have_text([f"Pass {i}" for i in range(1,6)])
 
         page.goto(url, wait_until="domcontentloaded")
         page.locator(".ready").first.wait_for()
         choose_artist()
         tap("Undo")
+        open_order(page)
         expect(page.locator(".orderTicket")).to_have_count(6)
+        close_order(page)
         choose_artist()
         page.reload(wait_until="domcontentloaded")
         page.locator(".ready").first.wait_for()
@@ -46,7 +50,9 @@ with sync_playwright() as pw:
         card = page.locator(".ticketSlide:not([inert]) .artistPass")
         page.locator(".pass").evaluate("e=>Promise.all(e.getAnimations().map(a=>a.finished))")
         expect(card).to_contain_text("Backstage · Artist Lounge")
-        expect(card).to_contain_text("Design preview")
+        expect(card.locator(".artistMast span")).to_have_text("Pass 1 of 5")
+        expect(card).not_to_contain_text("Design preview")
+        expect(card).to_have_attribute("aria-label","Artist Pass · All Access")
         foil = card.get_by_role("heading", name="All Access")
         expect(foil).to_be_visible()
         style = foil.evaluate("""e => {
@@ -73,7 +79,8 @@ with sync_playwright() as pw:
                     client.send("Input.dispatchTouchEvent", {"type": kind, "touchPoints": points})
             else:
                 tap("Next ticket")
-            expect(card.locator(".artistMast")).to_contain_text(f"Pass {index} of 5")
+            expect(card.locator(".artistMast span")).to_have_text(f"Pass {index} of 5")
+            expect(card).not_to_contain_text("Design preview")
             page.locator(".ticketTrack").evaluate("el=>Promise.all(el.getAnimations().map(a=>a.finished.catch(()=>{})))")
         tap("Apple Wallet preview")
         expect(page.get_by_role("button", name="Add to wallet", exact=True)).to_be_visible()
@@ -81,6 +88,7 @@ with sync_playwright() as pw:
         tap("Back to Upcoming")
         editor()
         tap("Use 5 FLGA10 General Admission tickets")
+        open_order(page)
         expect(page.locator(".gaOrderTicket")).to_have_count(5)
         # Existing users with the original one-pass preset get the swipeable set.
         page.evaluate("""localStorage.setItem('masterticket.preview.107b.v4',

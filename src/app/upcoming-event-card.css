@@ -1,0 +1,93 @@
+.upcomingEvents {
+  flex: 1;
+  min-height: 0;
+  color: white;
+  background: #121212;
+  container-type: inline-size;
+}
+.upcomingEventBackdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 16px;
+}
+.upcomingEventBlur {
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  filter: blur(9px) brightness(.46);
+}
+.upcomingEventHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+}
+.upcomingEventHeading h2 { font-size: 17px; font-weight: 700; }
+.upcomingEventHeading button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+.upcomingEventPoster { position: relative; background: #121212; }
+.upcomingEventArt {
+  aspect-ratio: 16 / 9;
+  background-position: center;
+  background-size: cover;
+}
+.upcomingEventBody {
+  position: relative;
+  padding: 24px 16px 44px;
+}
+.upcomingEventDate {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  max-width: 100%;
+  background: #121212;
+  padding: 9px 16px 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  text-transform: uppercase;
+}
+.upcomingEventBody h3 {
+  margin: 0;
+  font-size: clamp(30px, 10.3cqw, 48px);
+  line-height: 1.13;
+  letter-spacing: -.02em;
+  font-weight: 800;
+}
+.upcomingEventBody h3::after {
+  content: "";
+  display: block;
+  width: 115px;
+  height: 4px;
+  margin-top: 9px;
+  background: #5f419b;
+}
+.upcomingEventLocation {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 21px;
+}
+.upcomingEventOpen {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  background: #1147cd;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+.upcomingEventOpen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.upcomingEvents button:focus-visible { outline: 2px solid white; outline-offset: -3px; }

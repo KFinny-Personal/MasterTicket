@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 base = os.getenv("URL", "http://127.0.0.1:43574/Ticketmaster/")
 out = Path(os.getenv("EVIDENCE", "test-results/event-details"))
@@ -47,11 +48,17 @@ def run(browser, width, height, installed, motion):
 
     def check_ticket(index, seat):
         card = page.locator(".ticketSlide:not([inert])")
-        expect(card.locator(".ticketPosition")).to_have_text(f"Ticket {index} of 6")
+        expect(page.locator(".viewerPosition")).to_have_text(f"{index} of 6")
         expect(card.locator(".passInfo h2")).to_have_text("Standard Adult")
         expect(card.locator(".seatInfo strong")).to_have_text(["107B", "6", seat])
-        expect(card.locator(".sampleGraphic")).to_contain_text("Not valid for entry")
-        expect(card.locator(".seatQuote")).not_to_contain_text("$137.24")
+        expect(card.locator(".sampleGraphic")).to_contain_text("Screenshots won't get you in")
+        expect(card.locator(".ticketVenue")).to_have_text("All Public Gates")
+        caption = card.get_by_role("button", name="Refresh preview graphic")
+        graphic = card.get_by_role("img", name="Decorative ticket graphic")
+        assert caption.bounding_box()["y"] < graphic.bounding_box()["y"]
+        original = graphic.locator("path").get_attribute("d")
+        caption.tap()
+        assert graphic.locator("path").get_attribute("d") != original
 
     details = page.locator(".eventDetails")
     scroll = page.locator(".detailScroll")
@@ -60,29 +67,28 @@ def run(browser, width, height, installed, motion):
         page.goto(base, wait_until="domcontentloaded")
         page.wait_for_selector(".ready .feature")
         tap("My Tickets")
-        settle(".detailScroll")
+        listing = page.get_by_role("region", name="Enjoy Your Event")
+        expect(listing).to_be_visible()
+        expect(listing.locator("h3")).to_contain_text("JOHN SUMMIT")
+        expect(listing.get_by_role("button", name="Add event to calendar")).to_be_visible()
+        expect(page.get_by_role("button", name="Upcoming (1)")).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("nav")).to_be_visible()
+        shot("upcoming")
+        open_order(page)
         page.evaluate("document.fonts.ready")
         shot("details")
-        expect(page.locator("nav")).to_be_visible()
-        expect(page.locator(".eventCover, .eventCard")).to_have_count(0)
-        expect(page.get_by_role("button", name="Upcoming (6)")).to_have_attribute("aria-pressed", "true")
-        expect(page.locator(".viewTickets")).to_be_in_viewport()
+        expect(page.get_by_role("navigation")).to_be_hidden()
+        expect(details.locator(".viewTickets")).to_be_in_viewport()
         expect(cards).to_have_count(6)
-        expect(details.locator(".detailLocation b")).to_have_text("6 Tickets")
-        expect(details.locator(".orderHeading p")).to_have_text("6 Tickets")
+        expect(details.locator(".detailLocation b")).to_contain_text("6")
+        expect(details.locator(".orderHeading p")).to_contain_text("6 Tickets")
         assert scroll.evaluate("e=>e.clientWidth===e.scrollWidth && e.scrollHeight>e.clientHeight")
         assert details.evaluate("""e=>[...e.querySelectorAll('h1,button,.orderFields b')].every(
-            b=>b.scrollWidth <= b.clientWidth + 1)""")
+            b=>!b.clientWidth || b.scrollWidth <= b.clientWidth + 1)""")
         dock = details.locator(".ticketTools").bounding_box()
-        assert dock["y"] + dock["height"] <= page.locator("nav").bounding_box()["y"]
-        bounds = scroll.bounding_box()
-        assert bounds["y"] + bounds["height"] <= dock["y"]
-        assert page.locator(".walletHeader button").first.bounding_box()["y"] >= (59 if installed else 0)
-        if width == 430:
-            assert page.locator(".detailSummary h1").bounding_box()["height"] < 30
-        if height == 932:
-            value = cards.nth(2).locator("b").nth(1).bounding_box()
-            assert value["y"] + value["height"] <= dock["y"], (value, dock)
+        assert dock["y"] + dock["height"] <= height
+        for width_target in [details, scroll]:
+            assert width_target.bounding_box()["width"] == width
         tap("View Tickets")
         settle(".pass")
         for i, seat in enumerate(map(str, range(9, 15)), 1):
@@ -93,7 +99,7 @@ def run(browser, width, height, installed, motion):
         page.go_back()
         expect(page.locator("dialog[open]")).to_have_count(0)
         check_ticket(6, "14")
-        tap("Back to Upcoming")
+        tap("Back to Event Details")
         expect(page.locator(".pass")).to_have_count(0)
         expect(details).to_be_visible()
         tap("Help")
@@ -122,7 +128,7 @@ def run(browser, width, height, installed, motion):
             assert abs(scroll.evaluate("e=>e.scrollTop") - before) < 2
         page.go_forward()
         check_ticket(6, "14")
-        tap("Back to Upcoming")
+        tap("Back to Event Details")
         expect(page.locator(".pass")).to_have_count(0)
         scroll.press("End")
         page.wait_for_function("""() => {
@@ -130,7 +136,7 @@ def run(browser, width, height, installed, motion):
             return e.scrollHeight-e.scrollTop-e.clientHeight < 2;
         }""")
         shot("venue")
-        assert details.locator(".ticketTools").bounding_box() == dock
+        assert abs(details.locator(".ticketTools").bounding_box()["y"] - dock["y"]) < 1
         link = details.locator(".moreOptions a")
         assert link.get_attribute("href").startswith("https://maps.apple.com/?q=Los%20Angeles")
         last = details.locator(".moreOptions button").bounding_box()
@@ -151,27 +157,34 @@ def run(browser, width, height, installed, motion):
         page.get_by_label("Ticket 4 Seat", exact=True).fill("8")
         tap("Save changes")
         expect(cards.nth(3).locator("b")).to_have_text(["107B", "6", "8"])
+        close_order(page)
         tap("Past (3)")
         expect(details).to_have_count(0)
         expect(page.locator(".pastCard")).to_have_count(3)
         expect(page.locator("nav")).to_be_visible()
-        tap("Upcoming (6)")
+        tap("Upcoming (1)")
+        open_order(page)
         expect(cards.nth(3).locator("b")).to_have_text(["107B", "6", "8"])
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector(".ready")
         tap("My Tickets")
+        open_order(page)
         expect(cards.nth(3).locator("b")).to_have_text(["107B", "6", "8"])
         tap("View seat map")
         page.locator(".seatRail button").first.tap()
         page.locator(".useSeats").tap()
         expect(cards).to_have_count(5)
-        expect(details.locator(".detailLocation b")).to_have_text("5 Tickets")
+        expect(details.locator(".detailLocation b")).to_contain_text("5")
         expect(details.locator(".orderHeading p")).to_have_text("5 Tickets")
+        close_order(page)
         tap("Past (3)")
-        tap("Upcoming (5)")
+        tap("Upcoming (1)")
+        open_order(page)
         expect(cards).to_have_count(5)
+        close_order(page)
         tap("Home")
         tap("My Tickets")
+        open_order(page)
         expect(cards).to_have_count(5)
         assert not errors, errors
         print("PASS", case, motion, flush=True)

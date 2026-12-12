@@ -2,6 +2,7 @@
 import os
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 
 def check_sync(page):
@@ -48,10 +49,12 @@ def check_sync(page):
 
     def save(count):
         page.locator(".useSeats").tap()
+        open_order(page)
         expect(page.locator(".orderSeats button")).to_have_count(count)
 
     tap("My Tickets")
-    tap("Seat map")
+    open_order(page)
+    tap("View seat map")
     expect(page.locator(".seatMap[open]")).to_be_visible()
     expect(page.get_by_label("Jump to row")).to_have_value("")
     assert page.locator(".mapScroll").evaluate(
@@ -59,6 +62,7 @@ def check_sync(page):
     )
     tap("Close seat map")
 
+    close_order(page)
     tap("Home")
     open_event()
     page.locator(".listing").first.tap()
@@ -66,6 +70,7 @@ def check_sync(page):
     check_group("107B", 6, range(3, 9))
     save(6)
 
+    close_order(page)
     tap("Home")
     open_event()
     tap("6 Tickets")
@@ -75,6 +80,7 @@ def check_sync(page):
     check_group("107B", 6, range(3, 6))
     save(3)
 
+    close_order(page)
     tap("Home")
     open_event()
     tap("6 Tickets")
@@ -96,7 +102,8 @@ def check_sync(page):
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
-    tap("Seat map")
+    open_order(page)
+    tap("View seat map")
     check_group("105B", 31, range(12, 17))
     tap("Reset")
     expect(page.get_by_label("Section", exact=True)).to_have_value("107B")

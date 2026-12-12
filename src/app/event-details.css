@@ -189,3 +189,87 @@
   padding: 14px 0 16px;
   border-top: 1px solid #555558;
 }
+
+/* The event order opens over My Events and uses the whole phone canvas. */
+.standaloneOrder {
+  --order-bar-height: calc(var(--top) + 50px);
+  position: relative;
+  height: 100%;
+}
+.standaloneOrder .detailScroll {
+  scroll-padding-top: calc(var(--order-bar-height) + 54px);
+  animation: none;
+}
+.standaloneOrder .detailPhoto.picture {
+  height: clamp(175px, 51.2cqw, 235px);
+  background-position: center 26%;
+}
+.standaloneOrder .detailSummary h1 {
+  max-width: 18ch;
+  font-size: 22px;
+  line-height: 1.4;
+  text-wrap: initial;
+}
+.standaloneOrder .detailSummary { padding-top: 10px; }
+.standaloneOrder .detailLocation { margin-top: 12px; padding-bottom: 16px; }
+.standaloneOrder .detailTabs {
+  position: sticky;
+  top: var(--order-bar-height);
+  z-index: 1;
+  isolation: isolate;
+  background: #121212;
+  box-shadow: 16px 0 #121212, -16px 0 #121212;
+}
+.standaloneOrder .detailTabs button { height: 52px; }
+.standaloneOrder .orderHeading { padding: 22px 0 12px; }
+.standaloneOrder .orderSeats { gap: 12px; }
+.standaloneOrder .orderTicket > strong { min-height: 46px; align-items: center; }
+.standaloneOrder .orderFields { min-height: 80px; padding: 16px; align-items: center; }
+.standaloneOrder .detailContent { padding-bottom: calc(var(--bottom) + 104px); }
+.standaloneOrder > .ticketTools {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--bottom) + 24px);
+  width: min(238px, 82%);
+  margin: 0;
+  padding: 5px 4px;
+}
+.orderBar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: var(--top) 16px 6px;
+  height: var(--order-bar-height);
+  pointer-events: none;
+}
+.orderBar.compact { background: #121212; }
+.orderBar button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  position: relative;
+  isolation: isolate;
+}
+.orderBar button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 5px;
+  border-radius: 99px;
+  background: #191919bb;
+}
+.orderBar .orderHelp { padding-inline: 14px; font-size: 13px; font-weight: 600; }
+.orderBar .orderHelp::before { inset-inline: 0; }
+.orderBar.compact .orderBack::before { background: transparent; }
+.orderBar .compactView::before { background: #094cda; }
+.orderBarTitle { min-width: 0; flex: 1; }
+.orderBarTitle b, .orderBarTitle small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.orderBarTitle small { margin-top: 2px; color: #c7c7c9; }

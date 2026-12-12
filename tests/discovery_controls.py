@@ -123,9 +123,9 @@ with sync_playwright() as pw:
     tap('Help')
     close()
     page.set_viewport_size({'width':320,'height':568})
-    find('.walletBody').evaluate("e=>e.scrollTop=e.scrollHeight")
+    find('.upcomingEvents').evaluate("e=>e.scrollTop=e.scrollHeight")
     tap('My Tickets')
-    assert find('.walletBody').evaluate('e=>e.scrollTop===0')
+    assert find('.upcomingEvents').evaluate('e=>e.scrollTop===0')
     tap('Account')
     for label in ['Security','Saved Payment Methods','Need Help?','Privacy','Legal']:
         tap(label)

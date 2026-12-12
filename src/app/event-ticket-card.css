@@ -1,0 +1,95 @@
+.eventTicketCard.ticketCard {
+  --ticket: #242424;
+  container-type: inline-size;
+  align-self: flex-start;
+  aspect-ratio: 281 / 460;
+  max-height: 100%;
+}
+.eventTicketCard .ticketBrand {
+  flex: none;
+  font-size: 12px;
+  line-height: 17px;
+}
+.eventTicketCard .ticketArtwork {
+  background: linear-gradient(155deg, #434343, #666 48%, #383838);
+}
+.eventTicketCard .sampleGraphic {
+  position: relative;
+  z-index: 1;
+  margin: 12px 5.5% 0;
+  padding: 0 4.8% 20px;
+  border-radius: 0;
+  box-shadow: 0 2px 8px #0005;
+}
+.pass .eventTicketCard .barcodeCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 42px;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  font-size: 13px;
+  color: #292929;
+  font-weight: 500;
+}
+.pass .eventTicketCard .barcodeCaption:focus-visible { outline-color: #054bdc; }
+.eventTicketCard .barcodeStage {
+  height: clamp(42px, 19cqw, 72px);
+  border-radius: 0;
+}
+.eventTicketCard .barcodeStage .barcode { fill: #101010; }
+.eventTicketCard .barcodeSweep {
+  inset: 0 4px 0 0;
+  background: none;
+  mix-blend-mode: normal;
+  transform: none;
+  animation: eventTicketSweep 1.5s ease-in-out infinite alternate;
+}
+.eventTicketCard .barcodeSweep::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 100%;
+  background: #217bff;
+  box-shadow: 0 0 4px #7cbeff;
+}
+@keyframes eventTicketSweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .eventTicketCard .barcodeSweep { animation: none; transform: translateX(66%); }
+}
+.eventTicketCard .ticketArtwork .picture {
+  background-position: 50% 36%;
+  background-size: cover;
+  border-image: none;
+  min-height: 60px;
+}
+.eventTicketCard .passInfo {
+  position: relative;
+  z-index: 1;
+  padding: 0 12px 12px;
+}
+.eventTicketCard .eventTicketType {
+  width: 92%;
+  margin: -36px 0 0 -12px;
+  padding: 11px 16px 10px;
+  color: white;
+  background: var(--ticket);
+}
+.eventTicketCard .eventTicketType h2 { font-size: 16px; line-height: 20px; }
+.eventTicketCard .eventTicketType p { font-size: 14px; line-height: 18px; margin: 0; color: #ccc; }
+.eventTicketCard :is(.seatInfo, .admissionFields) {
+  margin: 0 4px;
+  padding: 10px 0 13px;
+  border-top: 1px solid #888;
+}
+.eventTicketCard .seatInfo { font-size: 10.5px; line-height: 14px; letter-spacing: .3px; }
+.eventTicketCard .seatInfo strong { margin-top: 1px; line-height: 25px; font-size: 21px; }
+.eventTicketCard .seatInfo .longValue { font-size: 15px; }
+.eventTicketCard .ticketVenue {
+  padding: 12px 6px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #131313;
+}

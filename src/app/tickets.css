@@ -624,3 +624,87 @@
 
 .quickSeats .floorPresalePreset + .floorPresalePreset { margin-top: 8px; }
 .quickSeats .backupBlocks { grid-template-columns: repeat(auto-fit, minmax(66px, 1fr)); }
+
+.walletOverview {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.walletOverview[hidden] { display: none; }
+.myEventsTitle {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.myEventsTitle span {
+  display: inline-grid;
+  place-content: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #aaa;
+  border-radius: 50%;
+  overflow: hidden;
+  line-height: 1;
+}
+.fullOrderRoute {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--bar));
+  display: flex;
+  background: var(--bg);
+  animation: openOrder .36s cubic-bezier(.22,.73,.21,1) both;
+}
+@keyframes openOrder { from { transform: translateY(100%); } }
+.panel.wallet:has(.fullOrderRoute) { overflow: visible; z-index: 5; }
+.phone:has(.fullOrderRoute) > nav,
+.phone:has(.fullOrderRoute):not(:has(.pass)) > .statusBarSurface { visibility: hidden; }
+
+.regularViewer { --stage: #121212; }
+.regularViewer .walletHeader {
+  background: var(--stage);
+  padding: calc(var(--top) + 4px) 16px 5px;
+}
+.regularViewer .ticketHeading { min-width: 0; }
+.regularViewer .ticketHeading p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.regularViewer .ticketTrack { flex-basis: 86.5%; }
+.regularViewer .passControls { min-height: 62px; }
+.regularViewer .viewerPosition {
+  color: white;
+  background: #252525;
+  border-radius: 99px;
+  padding: 3px 15px;
+  min-width: 90px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.regularViewer .passControls button:first-of-type { right: calc(50% + 46px); }
+.regularViewer .passControls button:last-of-type { left: calc(50% + 46px); }
+.regularViewer .passControls button { top: 50%; transform: translateY(-50%); padding: 0; width: 44px; }
+.regularViewer .passActions {
+  padding-inline: 23px;
+  padding-bottom: calc(var(--bottom) + 4px);
+}
+.regularViewer .walletTrigger {
+  background: #202020;
+  border-color: #393939;
+  border-radius: 5px;
+}
+.regularViewer .walletTrigger small { font-size: 10px; }
+.regularViewer .walletGlyph {
+  width: 26px;
+  height: 21px;
+  border: 2px solid #d8d8d8;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #70b8ee 0 22%, #f7cf63 22% 42%, #ed7f70 42% 62%, #e2e2e2 62%);
+}
+.regularViewer .passActions button:last-child svg {
+  background: white;
+  color: #151515;
+  border-radius: 50%;
+}
+@media (max-height: 680px) {
+  .regularViewer .passControls { min-height: 44px; }
+}

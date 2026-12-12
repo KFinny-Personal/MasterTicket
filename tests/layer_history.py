@@ -1,6 +1,7 @@
 """Browser Back dismisses only the topmost layer, preserving the underlying screen."""
 import os
 from playwright.sync_api import sync_playwright, expect
+from ticket_navigation import close_order, open_order
 
 url=os.getenv('URL','http://127.0.0.1:43574/Ticketmaster/')
 engine=os.getenv('ENGINE','webkit')
@@ -24,21 +25,23 @@ with sync_playwright() as pw:
     tap('Edit Details')
     dismiss('.account')
     tap('My Tickets')
+    open_order(p)
     tap('Transfer')
     dismiss('.orderSeats')
-    tap('Seat map')
+    tap('View seat map')
     dismiss('.orderSeats')
     tap('Open ticket 3')
     for control in ('Ticket Info','Apple Wallet preview'):
         tap(control)
         dismiss('.pass')
-        expect(p.locator('.ticketSlide:not([inert]) .ticketPosition')).to_have_text('Ticket 3 of 6')
+        expect(p.locator('.viewerPosition')).to_have_text('3 of 6')
     p.go_back()
     expect(p.locator('.pass')).to_have_count(0)
     p.go_forward()
-    expect(p.locator('.ticketSlide:not([inert]) .ticketPosition')).to_have_text('Ticket 3 of 6')
-    tap('Back to Upcoming')
+    expect(p.locator('.viewerPosition')).to_have_text('3 of 6')
+    tap('Back to Event Details')
     expect(p.locator('.pass')).to_have_count(0)
+    close_order(p)
     tap('Home')
     p.locator('.feature>button').first.tap()
     p.wait_for_selector('.listing')
@@ -48,8 +51,9 @@ with sync_playwright() as pw:
     p.go_back()
     expect(p.locator('.eventPage')).to_have_count(0)
     tap('My Tickets')
+    open_order(p)
     expect(p.locator('.orderSeats button')).to_have_count(6)
-    # Opening Upcoming must not add an extra browser history entry.
+    # The viewer and the order each have a distinct browser history entry.
     tap('View Tickets')
     expect(p.locator('.pass')).to_be_visible()
     p.reload(wait_until='domcontentloaded')
@@ -57,9 +61,10 @@ with sync_playwright() as pw:
     assert not p.evaluate('!!(history.state?.orderDetails || history.state?.ticketPreview)')
     length = p.evaluate('history.length')
     tap('My Tickets')
-    expect(p.locator('.eventDetails')).to_be_visible()
+    expect(p.get_by_role('region', name='Enjoy Your Event')).to_be_visible()
     expect(p.locator('nav')).to_be_visible()
     assert p.evaluate('history.length') == length
+    open_order(p)
     tap('View Tickets')
     tap('Next ticket')
     tap('Next ticket')
@@ -69,10 +74,15 @@ with sync_playwright() as pw:
     expect(p.locator('.pass')).to_have_count(0)
     expect(p.locator('.eventDetails')).to_be_visible()
     p.go_forward()
-    expect(p.locator('.ticketSlide:not([inert]) .ticketPosition')).to_have_text('Ticket 3 of 6')
-    tap('Back to Upcoming')
+    expect(p.locator('.viewerPosition')).to_have_text('3 of 6')
+    tap('Back to Event Details')
     expect(p.locator('.pass')).to_have_count(0)
     expect(p.locator('.eventDetails')).to_be_visible()
+    p.go_back()
+    expect(p.get_by_role('region', name='Enjoy Your Event')).to_be_visible()
+    p.go_forward()
+    expect(p.get_by_role('article', name='Event Details')).to_be_visible()
+    close_order(p)
     expect(p.locator('nav')).to_be_visible()
     assert not errors,errors
     print(engine,'PASS browser Back in edit, action, map, info, wallet, filters, quantity, options, reload from viewer, Forward to last viewed ticket')

@@ -3,6 +3,7 @@ import json
 import os
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 url = os.getenv("URL", "http://127.0.0.1:3000/")
 engine = os.getenv("ENGINE", "webkit")
@@ -62,6 +63,7 @@ with sync_playwright() as pw:
         page.reload(wait_until="domcontentloaded")
         page.wait_for_selector(".ready")
         tap("My Tickets")
+        open_order(page)
         expect(page.locator(".orderFields span:last-child b")).to_have_text(expected)
         assert stored() == raw
     # An explicit v4 choice with those same historical coordinates survives reload.
@@ -69,6 +71,7 @@ with sync_playwright() as pw:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
+    open_order(page)
     expect(page.locator(".orderFields span:last-child b")).to_have_text(["2","5","4","3","1"])
     page.evaluate("k=>localStorage.removeItem(k)", new_key)
 
@@ -78,9 +81,12 @@ with sync_playwright() as pw:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
+    open_order(page)
     expect(page.locator(".orderFields b")).to_have_text(
         [value for s in distinct for value in ("107B", "2", s["Seat"])])
-    expect(button("Upcoming (4)")).to_be_visible()
+    expect(page.locator(".orderHeading p")).to_have_text("4 Tickets")
+    close_order(page)
+    expect(button("Upcoming (1)")).to_be_visible()
     assert stored() == raw
     edit()
     expect(page.locator('.quickRows button[aria-pressed="true"]')).to_have_count(0)
@@ -90,7 +96,8 @@ with sync_playwright() as pw:
     assert json.loads(page.evaluate("key => localStorage.getItem(key)", new_key)) == distinct
 
     tap("My Tickets")
-    tap("Seat map")
+    open_order(page)
+    tap("View seat map")
     expect(page.locator(".dot.chosen")).to_have_count(4)
     expect(page.locator(".seatRail button")).to_have_count(4)
     expect(page.locator(".useSeats b")).to_have_text("$548.96")
@@ -103,12 +110,15 @@ with sync_playwright() as pw:
         document.querySelector('.ticketTools').getBoundingClientRect().top
     """), "The save notice covers ticket actions"
 
+    close_order(page)
     edit()
     tap("Row 12, seats 9–14")
+    open_order(page)
     tap("Open ticket 2")
     card = page.locator(".ticketSlide:not([inert])")
-    expect(card.locator(".sampleGraphic strong")).to_have_text("SAMPLE")
-    link = card.locator(".seatQuote a")
+    expect(card.locator(".barcodeStage")).to_be_visible()
+    tap("Ticket Info")
+    link = page.locator(".ticketDetails[open] .officialPriceLink")
     # Observe real click targets while preventing any navigation to the provider.
     link.evaluate("""a => {
         a.dataset.activations = '0';
@@ -123,8 +133,9 @@ with sync_playwright() as pw:
     expect(link).to_have_attribute("data-activations", "2")
     link.press("Enter")
     expect(link).to_have_attribute("data-activations", "3")
+    tap("Close ticket info")
     tap("Next ticket")
-    expect(card.locator(".ticketPosition")).to_contain_text("Ticket 3 of 6")
+    expect(page.locator(".viewerPosition")).to_have_text("3 of 6")
     assert not errors, errors
     browser.close()
     print(engine, "seat validation, legacy recovery, map totals, notice and price link passed")

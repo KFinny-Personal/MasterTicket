@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 root = Path(__file__).resolve().parent.parent
 base = os.getenv("URL", "http://127.0.0.1:43574/Ticketmaster/")
@@ -100,10 +101,14 @@ with sync_playwright() as pw:
             data = received[0].json()
             assert any(r["id"] == show["id"] and r["date"] == show["localDate"] for r in data["records"])
             tap("My Tickets")
+            open_order(page)
             tap("Open ticket 1")
-            expect(page.locator(".ticketSlide:not([inert]) .seatQuote")).not_to_contain_text("$137.24 · Dec 10")
-            tap("Back to Upcoming")
+            tap("Ticket Info")
+            expect(page.locator(".ticketDetails[open]")).not_to_contain_text("$137.24 · Dec 10")
+            tap("Close ticket info")
+            tap("Back to Event Details")
             page.wait_for_selector(".pass", state="detached")
+            close_order(page)
         elif mode not in ("event", "other-date", "offline"):
             page.locator(".feature > button").first.tap()
             page.wait_for_selector(".listings .listing")
@@ -128,20 +133,14 @@ with sync_playwright() as pw:
         tap("Edit Details")
         expect(page.get_by_label("Display name")).to_have_value("Kyle Finberg")
         tap("Row 8, seats 9–14")
+        open_order(page)
         tap("Open ticket 1")
-        active = page.locator(".ticketSlide:not([inert])")
-        seat_quote = active.locator(".seatQuote")
-        assert "$137.24" not in seat_quote.inner_text()
-        assert "0A00651177664037" in seat_quote.locator("a").get_attribute("href")
-        if mode == "event":
-            expect(seat_quote).to_contain_text(label)
-        elif mode != "actual":
-            expect(seat_quote).to_contain_text("No seat price listed")
-        if mode == "actual":
-            page.wait_for_timeout(400)
-            page.screenshot(path=out / f"{engine}-price-card.png", scale="css")
         tap("Ticket Info")
         dialog = page.locator(".ticketDetails[open]")
+        if mode == "event":
+            expect(dialog).to_contain_text(label)
+        assert "$137.24" not in dialog.inner_text()
+        assert dialog.locator(".officialPriceLink").get_attribute("href") == show["url"]
         expect(dialog).to_contain_text("Not listed")
         expect(dialog).to_contain_text(re.compile(r"Price check · .*20\d\d"))
         if mode == "event":

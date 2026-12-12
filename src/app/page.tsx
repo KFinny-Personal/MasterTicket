@@ -266,7 +266,7 @@ export default function MasterTicket() {
       window.history.back();
     if (tab === i) {
       const panel = document.getElementById("panel-" + i);
-      const scroller = panel?.querySelector(".walletBody") ?? panel;
+      const scroller = panel?.querySelector(".upcomingEvents, .walletBody") ?? panel;
       scroller?.scrollTo({
         top: 0,
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",

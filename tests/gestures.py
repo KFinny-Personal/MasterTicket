@@ -3,6 +3,7 @@ import os
 import time
 
 from playwright.sync_api import expect, sync_playwright
+from ticket_navigation import close_order, open_order
 
 url = os.getenv("URL", "http://127.0.0.1:3000/")
 with sync_playwright() as pw:
@@ -27,18 +28,18 @@ with sync_playwright() as pw:
 
     def settled(ticket):
         active = page.locator(".ticketSlide:not([inert])")
-        expect(active.locator(".ticketPosition")).to_have_text(f"Ticket {ticket} of 6")
+        expect(page.locator(".viewerPosition")).to_have_text(f"{ticket} of 6")
         page.wait_for_function("target => Math.abs(window.trackPage() - target) < 0.002",
                                arg=ticket - 1)
-        expect(active.locator(".sampleGraphic strong")).to_have_text("SAMPLE")
+        expect(active.locator(".sampleGraphic")).to_be_visible()
         expect(active.locator(".seatInfo strong")).to_have_text(["107B", "6", str(8 + ticket)])
         assert page.evaluate("""() => window.samples.length === 6 && window.samples.every(
-          (node, i) => node === document.querySelectorAll('.sampleGraphic strong')[i] &&
-          node.textContent === 'SAMPLE')"""), "Sample graphics changed during navigation"
+          (node, i) => node === document.querySelectorAll('.sampleGraphic')[i])"""), "Sample graphics changed during navigation"
 
     page.goto(url, wait_until="domcontentloaded", timeout=35000)
     page.wait_for_selector(".ready", timeout=20000)
     tap("My Tickets")
+    open_order(page)
     tap("Open ticket 1")
     page.locator(".pass").evaluate("el => Promise.all(el.getAnimations().map(a => a.finished))")
     page.evaluate("""() => {
@@ -47,7 +48,7 @@ with sync_playwright() as pw:
             const view = document.querySelector('.ticketViewport').getBoundingClientRect();
             return (view.left + (view.width - rail.width) / 2 - rail.left) / rail.width;
         };
-        window.samples = [...document.querySelectorAll('.sampleGraphic strong')];
+        window.samples = [...document.querySelectorAll('.sampleGraphic')];
         window.touchLog = [];
         for (const type of ['pointerdown', 'pointerup', 'pointercancel']) {
             document.addEventListener(type, e => {
@@ -65,7 +66,7 @@ with sync_playwright() as pw:
         if x == 205:
             midway = page.evaluate("window.trackPage()")
             assert 0.18 < midway < 0.26, midway
-            expect(page.locator(".ticketSlide:not([inert]) .ticketPosition")).to_have_text("Ticket 1 of 6")
+            expect(page.locator(".viewerPosition")).to_have_text("1 of 6")
     touch("End")
     settled(2)
 
@@ -136,8 +137,9 @@ with sync_playwright() as pw:
     touch("End")
     expect(page.locator(".pass")).to_have_count(0)
     expect(page.locator(".orderSeats button")).to_have_count(6)
-    expect(page.get_by_role("button", name="Upcoming (6)")).to_have_attribute("aria-pressed", "true")
+    close_order(page)
+    expect(page.get_by_role("button", name="Upcoming (1)")).to_have_attribute("aria-pressed", "true")
     assert not errors, errors
     browser.close()
     print(f"Chromium touch passed: intermediate {midway:.2f}, slow swipe, hold, 65 ms flick, "
-          f"cancel, re-grab {grabbed:.2f}, reversal, narrow scroll, SAMPLE stability and edge Back")
+          f"cancel, re-grab {grabbed:.2f}, reversal, narrow scroll, graphic stability and edge Back")

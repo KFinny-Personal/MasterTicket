@@ -2,6 +2,7 @@
 import json
 import os
 from playwright.sync_api import sync_playwright, expect
+from ticket_navigation import close_order, open_order
 
 url = os.getenv("URL", "http://127.0.0.1:43647/Ticketmaster/")
 engine = os.getenv("ENGINE", "webkit")
@@ -26,7 +27,8 @@ with sync_playwright() as pw:
         tap("Use 5 FLGA10 General Admission tickets")
 
     preset()
-    tap("Seat map")
+    open_order(page)
+    tap("View seat map")
     expect(page.locator('.gaMapInfo')).to_contain_text("no assigned rows or seats")
     expect(page.get_by_label("Section", exact=True)).to_have_value("FLGA10")
     expect(page.locator('.dot, .useSeats b')).to_have_count(0)
@@ -46,12 +48,15 @@ with sync_playwright() as pw:
     page.reload(wait_until="domcontentloaded")
     page.wait_for_selector(".ready")
     tap("My Tickets")
-    expect(page.locator(".orderTicket").last).to_contain_text("Seat price not listed")
+    open_order(page)
+    expect(page.locator(".orderTicket").last.locator(".orderFields b")).to_have_text(["107B", "6", "3"])
+    close_order(page)
     assert saved() == mixed
     preset()
     tap("Undo")
     assert saved() == mixed
-    tap("Seat map")
+    open_order(page)
+    tap("View seat map")
     tap("Clear")
     expect(chips).to_have_count(0)
     expect(page.locator(".useSeats")).to_be_disabled()

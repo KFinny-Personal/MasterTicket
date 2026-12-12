@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 from playwright.sync_api import sync_playwright
+from ticket_navigation import close_order, open_order
 
 base = os.environ.get("URL", "http://127.0.0.1:43573/Ticketmaster/")
 root = urlsplit(base)
@@ -46,20 +47,22 @@ with sync_playwright() as pw:
         page.get_by_role("button", name=name, exact=True).first.tap()
 
     tap("My Tickets")
+    open_order(page)
     page.wait_for_selector(".orderSeats")
     tap("Open ticket 1")
     page.wait_for_selector(".pass")
     for i in range(1, 7):
-        page.locator(".ticketSlide:not([inert]) .ticketPosition").filter(has_text=f"Ticket {i} of 6").wait_for()
+        page.locator(".viewerPosition").filter(has_text=f"{i} of 6").wait_for()
         card = page.locator(".ticketSlide:not([inert])")
-        assert card.locator(".sampleGraphic strong").inner_text() == "SAMPLE"
+        assert card.locator(".barcodeStage").is_visible()
         if i < 6:
             tap("Next ticket")
     tap("Ticket Info")
     assert page.locator(".ticketDetails[open] dd").all_inner_texts()[:3] == ["107B", "6", "14"]
     tap("Close ticket info")
-    tap("Back to Upcoming")
+    tap("Back to Event Details")
     page.wait_for_selector(".pass", state="detached")
+    close_order(page)
     # Switching tabs does not navigate. The document may already be idle
     # while the new card backgrounds are still in flight.
     with page.expect_response(lambda r: urlsplit(r.url).path == root.path + "photos/creed.webp") as creed:

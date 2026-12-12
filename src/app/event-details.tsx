@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight, ChevronRight, EllipsisVertical, MapPin,
+  ArrowLeft, ArrowUpRight, ChevronRight, EllipsisVertical, MapPin,
   Pencil, ScanBarcode, Tickets, Undo2,
 } from "lucide-react";
 import { artistAccess } from "./artist-pass";
@@ -25,22 +25,58 @@ type DetailsProps = {
   openPreview: (index: number, button: HTMLButtonElement) => void;
   priceFor: (seat: Seat) => string;
   undo?: () => void;
+  onBack?: () => void;
+  onHelp?: () => void;
 };
 
 export function EventDetails({
-  seats, viewing, edit, openMap, openPreview, priceFor, undo,
+  seats, viewing, edit, openMap, openPreview, priceFor, undo, onBack, onHelp,
 }: DetailsProps) {
   const [extras, setExtras] = useState(false);
   const [options, setOptions] = useState(false);
+  const summary = useRef<HTMLElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
+  const [compact, setCompact] = useState(false);
+  const standalone = Boolean(onBack);
+  useLayoutEffect(() => {
+    const root = scroll.current;
+    const hero = summary.current;
+    const bar = header.current;
+    if (!standalone || !root || !hero || !bar) return;
+    const measure = () => {
+      setCompact(hero.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 1);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(root);
+    observer.observe(hero);
+    root.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      observer.disconnect();
+      root.removeEventListener("scroll", measure);
+    };
+  }, [standalone]);
   const count = seats.length;
   const ticketCount = `${count} ${count === 1 ? "Ticket" : "Tickets"}`;
 
   return (
-    <article className="eventDetails" aria-label="Event Details" inert={viewing} aria-hidden={viewing}>
-      <div className="walletBody detailScroll scroll" tabIndex={0} aria-label="Order and venue">
+    <article className={onBack ? "eventDetails standaloneOrder" : "eventDetails"} aria-label="Event Details" inert={viewing} aria-hidden={viewing}>
+      {onBack && (
+        <header ref={header} className={compact ? "orderBar compact" : "orderBar"}>
+          <button className="orderBack" aria-label="Back to My Events" onClick={onBack}><ArrowLeft size={20} /></button>
+          {compact ? (
+            <>
+              <div className="orderBarTitle"><b>{show.title}</b><small>{show.date} · {show.time} · {show.venue}</small></div>
+              <button className="compactView" aria-label="View tickets in carousel" onClick={event => openPreview(0, event.currentTarget)}><ScanBarcode size={21} /></button>
+            </>
+          ) : <button className="orderHelp" onClick={onHelp}>Help</button>}
+        </header>
+      )}
+      <div ref={scroll} className="walletBody detailScroll scroll" tabIndex={0} aria-label="Order and venue">
         <div className="detailPhoto picture" style={ticketArt} />
         <div className="detailContent">
-          <section className="detailSummary">
+          <section ref={summary} className="detailSummary">
             <p className="detailDate">{show.weekday.slice(0, 3)} • {day} • {show.time}</p>
             <h1>{show.title}</h1>
             <div className="detailLocation">

@@ -2,6 +2,7 @@ import { showLayer } from "./dialog-history";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { WalletPreview } from "./ticket-actions";
 import { EventDetails } from "./event-details";
+import { UpcomingEventCard } from "./upcoming-event-card";
 import { TicketCarousel } from "./ticket-carousel";
 import { TicketCard, isStandardAdult, ticketArt } from "./ticket-card";
 import {
@@ -370,8 +371,28 @@ export function MyTickets({
   const [wallet, setWallet] = useState<string[]>([]);
   const [past, setPast] = useState(false);
   const [preview, setPreview] = useState<number | null>(null);
+  const [orderOpen, setOrderOpen] = useState(false);
+  const orderOpener = useRef<HTMLButtonElement | null>(null);
+  const orderRoute = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const viewing = preview !== null;
+  const artistOnly = seats.every(seat => seat.admission === "artist");
+  const standaloneOrder = orderOpen && !artistOnly;
+
+  function openOrder(button: HTMLButtonElement) {
+    orderOpener.current = button;
+    if (!window.history.state?.orderDetails) {
+      try { window.history.pushState({ orderDetails: true }, ""); } catch {
+        // In-app Back also works when the web view restricts history.
+      }
+    }
+    setOrderOpen(true);
+  }
+
+  function closeOrder() {
+    if (window.history.state?.orderDetails) window.history.back();
+    setOrderOpen(false);
+  }
 
   // One history entry per viewer, never one per swipe. Safari's own back
   // gesture and the in-app back button both return to the same scrolled list.
@@ -379,7 +400,7 @@ export function MyTickets({
     opener.current = button;
     if (!window.history.state?.ticketPreview) {
       try {
-        window.history.pushState({ ticketPreview: index + 1 }, "");
+        window.history.pushState({ ...(standaloneOrder ? { orderDetails: true } : {}), ticketPreview: index + 1 }, "");
       } catch {
         // Restricted web views still have the in-app controls and edge gesture.
       }
@@ -389,7 +410,9 @@ export function MyTickets({
 
   useEffect(() => {
     function restore() {
-      const position = window.history.state?.ticketPreview;
+      const state = window.history.state;
+      setOrderOpen(Boolean(state?.orderDetails));
+      const position = state?.ticketPreview;
       if (Number.isInteger(position) && position >= 1 && position <= seats.length) {
         setPast(false);
         setPreview(position - 1);
@@ -404,69 +427,96 @@ export function MyTickets({
       opener.current = null;
     }
   }, [viewing]);
+  useLayoutEffect(() => {
+    if (orderOpen) {
+      orderRoute.current?.querySelector<HTMLButtonElement>(".orderBack")?.focus({ preventScroll: true });
+    } else if (orderOpener.current) {
+      orderOpener.current.focus({ preventScroll: true });
+      orderOpener.current = null;
+    }
+  }, [orderOpen]);
 
+  useEffect(() => {
+    // Changing an open order to the artist preset returns to its original
+    // single-screen layout. Consume the extra order entry after dialogs close.
+    if (!artistOnly || !orderOpen) return;
+    function clearOrder() {
+      const state = window.history.state;
+      if (state?.orderDetails && !state.previewLayer && !state.ticketPreview) window.history.back();
+    }
+    clearOrder();
+    window.addEventListener("popstate", clearOrder);
+    return () => window.removeEventListener("popstate", clearOrder);
+  }, [artistOnly, orderOpen]);
+
+  const details = (
+    <EventDetails
+      seats={seats}
+      viewing={viewing}
+      edit={edit}
+      openMap={openMap}
+      openPreview={openPreview}
+      undo={undo}
+      priceFor={listedPrice}
+      onBack={standaloneOrder ? closeOrder : undefined}
+      onHelp={standaloneOrder ? help : undefined}
+    />
+  );
   return (
     <>
-      <header className="walletHeader" inert={viewing} aria-hidden={viewing}>
-        <button className="mapLink" onClick={openMap}>
-          Seat map
-        </button>
-        <h1>My Events</h1>
-        <button onClick={help}>Help</button>
-      </header>
-      <div className="walletTabs" inert={viewing} aria-hidden={viewing}>
-        <button aria-pressed={!past} onClick={() => setPast(false)}>
-          Upcoming ({seats.length})
-        </button>
-        <button aria-pressed={past} onClick={() => setPast(true)}>
-          Past (3)
-        </button>
+      <div className="walletOverview" hidden={standaloneOrder}
+        inert={standaloneOrder || viewing} aria-hidden={standaloneOrder || viewing}>
+        <header className="walletHeader">
+          {artistOnly && <button className="mapLink" onClick={openMap}>Seat map</button>}
+          <h1 className={artistOnly ? undefined : "myEventsTitle"}>My Events{!artistOnly && <span aria-label="United States">🇺🇸</span>}</h1>
+          <button onClick={help}>Help</button>
+        </header>
+        <div className="walletTabs">
+          <button aria-pressed={!past} onClick={() => setPast(false)}>
+            Upcoming ({artistOnly ? seats.length : 1})
+          </button>
+          <button aria-pressed={past} onClick={() => setPast(true)}>
+            Past (3)
+          </button>
+        </div>
+        {past ? (
+          <div className="walletBody scroll">
+            {pastEvents.map(({ image, name, date, place }) => (
+              <article className="pastCard" key={image}>
+                <div
+                  className="picture"
+                  style={{ backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/" + image + ".webp)" }}
+                />
+                <div>
+                  <small>{date} · Past event</small>
+                  <h2>{name}</h2>
+                  <p>{place}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : artistOnly ? details : <UpcomingEventCard openDetails={openOrder} />}
+        {notice && !past && (
+          <div className="seatResult" inert={viewing} aria-hidden={viewing}>
+            <span role="status">
+              <Check size={17} aria-hidden="true" />
+              {notice}
+            </span>
+            {undo && (
+              <button type="button" onClick={undo}>
+                <Undo2 size={16} aria-hidden="true" />
+                Undo
+              </button>
+            )}
+          </div>
+        )}
       </div>
-      {past ? (
-        <div className="walletBody scroll">
-          {pastEvents.map(({ image, name, date, place }) => (
-            <article className="pastCard" key={image}>
-              <div
-                className="picture"
-                style={{ backgroundImage: "url(" + (process.env.NEXT_PUBLIC_BASE_PATH || "") + "/photos/" + image + ".webp)" }}
-              />
-              <div>
-                <small>{date} · Past event</small>
-                <h2>{name}</h2>
-                <p>{place}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <EventDetails
-          seats={seats}
-          viewing={viewing}
-          edit={edit}
-          openMap={openMap}
-          openPreview={openPreview}
-          undo={undo}
-          priceFor={listedPrice}
-        />
-      )}
-      {notice && !past && (
-        <div className="seatResult" inert={viewing} aria-hidden={viewing}>
-          <span role="status">
-            <Check size={17} aria-hidden="true" />
-            {notice}
-          </span>
-          {undo && (
-            <button type="button" onClick={undo}>
-              <Undo2 size={16} aria-hidden="true" />
-              Undo
-            </button>
-          )}
-        </div>
-      )}
+      {standaloneOrder && <div className="fullOrderRoute" ref={orderRoute}>{details}</div>}
       {viewing && (
         <TicketViewer
           seats={seats}
           initialIndex={preview}
+          backLabel={standaloneOrder ? "Back to Event Details" : "Back to Upcoming"}
           wallet={wallet}
           toggleWallet={(id) => setWallet((items) =>
             items.includes(id) ? items.filter((item) => item !== id) : [...items, id],
@@ -481,12 +531,14 @@ export function MyTickets({
 function TicketViewer({
   seats,
   initialIndex,
+  backLabel,
   wallet,
   toggleWallet,
   onClose,
 }: {
   seats: Seat[];
   initialIndex: number;
+  backLabel: string;
   wallet: string[];
   toggleWallet: (id: string) => void;
   onClose: () => void;
@@ -509,6 +561,7 @@ function TicketViewer({
     }
   }, [index, leaving]);
   const current = seats[index];
+  const artist = current.admission === "artist";
   const pricing = useEventPrice(show);
   const [walletOpen, setWalletOpen] = useState(false);
   const walletId = seatId(current);
@@ -555,7 +608,7 @@ function TicketViewer({
       tabIndex={-1}
       aria-label="Ticket previews"
       aria-roledescription="carousel"
-      className={"pass" + (leaving ? " closing" : "")}
+      className={"pass" + (artist ? "" : " regularViewer") + (leaving ? " closing" : "")}
       onAnimationEnd={(event) => {
         if (
           leaving &&
@@ -584,7 +637,7 @@ function TicketViewer({
       }}
     >
       <header className="walletHeader">
-        <button aria-label="Back to Upcoming" onClick={back}>
+        <button aria-label={backLabel} onClick={back}>
           <ArrowLeft size={23} aria-hidden="true" />
         </button>
         <div className="ticketHeading">
@@ -610,11 +663,11 @@ function TicketViewer({
         >
           <ChevronLeft aria-hidden="true" />
         </button>
-        <div className="passDots" aria-hidden="true">
+        {artist ? <div className="passDots" aria-hidden="true">
           {seats.map((_, i) => (
             <span key={i} aria-current={index === i ? "true" : undefined} />
           ))}
-        </div>
+        </div> : <span className="viewerPosition" aria-hidden="true">{index + 1} of {count}</span>}
         <button
           disabled={index === count - 1}
           aria-label="Next ticket"
@@ -630,8 +683,8 @@ function TicketViewer({
           aria-haspopup="dialog"
           onClick={() => setWalletOpen(true)}
         >
-          <WalletCards size={25} aria-hidden="true" />
-          <span><small>{added ? "In demo wallet" : "Preview"}</small>Apple Wallet</span>
+          {artist ? <WalletCards size={25} aria-hidden="true" /> : <span className="walletGlyph" aria-hidden="true" />}
+          <span><small>{added ? "In demo wallet" : artist ? "Preview" : "Add to"}</small>Apple Wallet</span>
         </button>
         <button aria-haspopup="dialog" onClick={() => showLayer(info.current!)}>
           <Info size={22} aria-hidden="true" /> Ticket Info

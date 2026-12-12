@@ -6,6 +6,7 @@ from pathlib import Path
 
 from PIL import Image
 from playwright.sync_api import sync_playwright
+from ticket_navigation import close_order, open_order
 
 url = os.environ.get("URL", "http://127.0.0.1:43574/Ticketmaster/")
 out = Path(__file__).resolve().parents[1] / "test-results"
@@ -94,10 +95,13 @@ def check(browser, standalone):
     tap("Past (3)")
     assert_status_surface()
     page.get_by_role("button", name=re.compile(r"^Upcoming \(\d+\)$")).tap()
+    open_order(page)
     tap("Open ticket 1")
+    page.locator(".pass").evaluate("el=>Promise.all(el.getAnimations().map(a=>a.finished))")
     assert_status_surface()
-    tap("Back to Upcoming")
+    tap("Back to Event Details")
     page.locator(".pass").wait_for(state="detached")
+    close_order(page)
     tab(3, False)
     tab(1)
     tab(0, False)
@@ -130,10 +134,12 @@ def check(browser, standalone):
     page.go_back()
     page.locator(".eventPage").wait_for(state="detached")
     tab(2, False)
+    open_order(page)
     tap("Open ticket 5")
     page.wait_for_selector(".pass")
     page.go_back()
     page.locator(".pass").wait_for(state="detached")
+    close_order(page)
     tab(0)
     assert not errors, errors
     print(prefix, "PASS icon and label taps, Back during loading, event and ticket history, safe areas, full text, last listing")
