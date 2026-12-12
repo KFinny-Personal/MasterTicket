@@ -532,7 +532,7 @@ const viewerDate = new Date(catalog[0].localDate + "T12:00:00Z").toLocaleDateStr
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
 });
 
-function TicketDateLine({ text }: { text: string }) {
+function TicketHeaderLine({ text, as: Tag }: { text: string; as: "h1" | "p" }) {
   const lineRef = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
@@ -570,7 +570,7 @@ function TicketDateLine({ text }: { text: string }) {
     };
   }, [text]);
 
-  return <p className="ticketDateLine"><span ref={lineRef}>{text}</span></p>;
+  return <Tag className={"ticketMarquee " + (Tag === "h1" ? "ticketTitleLine" : "ticketDateLine")}><span ref={lineRef}>{text}</span></Tag>;
 }
 
 function TicketViewer({
@@ -686,10 +686,13 @@ function TicketViewer({
           <ArrowLeft size={23} aria-hidden="true" />
         </button>
         <div className="ticketHeading">
-          <h1>{show.title}</h1>
-          {artist ? <p>{show.date} · {show.time} · {show.venue}</p> : (
-            <TicketDateLine text={`${show.weekday.slice(0, 3)} • ${viewerDate} • ${show.time} - ${show.venue}`} />
-          )}
+          {artist ? <>
+            <h1>{show.title}</h1>
+            <p>{show.date} · {show.time} · {show.venue}</p>
+          </> : <>
+            <TicketHeaderLine as="h1" text={show.title} />
+            <TicketHeaderLine as="p" text={`${show.weekday.slice(0, 3)} • ${viewerDate} • ${show.time} - ${show.venue}`} />
+          </>}
         </div>
       </header>
       <div className="scroll passBody">
@@ -724,15 +727,22 @@ function TicketViewer({
         </button>
       </div>
       <footer className="passActions">
-        <button
-          className="walletTrigger"
-          aria-label="Apple Wallet preview"
-          aria-haspopup="dialog"
-          onClick={() => setWalletOpen(true)}
-        >
-          {artist ? <WalletCards size={25} aria-hidden="true" /> : <span className="walletGlyph" aria-hidden="true" />}
-          <span><small>{added ? "In demo wallet" : artist ? "Preview" : "Add to"}</small>Apple Wallet</span>
-        </button>
+        {artist ? (
+          <button className="walletTrigger" aria-label="Apple Wallet preview"
+            aria-haspopup="dialog" onClick={() => setWalletOpen(true)}>
+            <WalletCards size={25} aria-hidden="true" />
+            <span><small>{added ? "In demo wallet" : "Preview"}</small>Apple Wallet</span>
+          </button>
+        ) : (
+          <a className="viewInWallet" href="shoebox://" onClick={event => {
+            const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+              (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+            if (!appleMobile) {
+              event.preventDefault();
+              setWalletOpen(true);
+            }
+          }}>View in Wallet</a>
+        )}
         <button aria-haspopup="dialog" onClick={() => showLayer(info.current!)}>
           <Info size={22} aria-hidden="true" /> Ticket Info
         </button>

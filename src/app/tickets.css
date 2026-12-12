@@ -667,19 +667,20 @@
   padding: calc(var(--top) + 4px) 16px 5px;
 }
 .regularViewer .ticketHeading { min-width: 0; }
-.ticketDateLine {
+.ticketMarquee {
   max-width: 275px;
   margin-inline: auto;
   overflow: hidden;
 }
-.ticketDateLine span {
+.ticketHeading .ticketTitleLine { letter-spacing: .18px; }
+.ticketMarquee span {
   display: block;
   width: max-content;
   margin-inline: auto;
   white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
-  .ticketDateLine span { width: auto; white-space: normal; }
+  .ticketMarquee span { width: auto; white-space: normal; }
 }
 .regularViewer .ticketTrack { flex-basis: 86.5%; }
 .regularViewer .passControls { min-height: 62px; }
@@ -700,19 +701,17 @@
   padding-inline: 23px;
   padding-bottom: calc(var(--bottom) + 4px);
 }
-.regularViewer .walletTrigger {
-  background: #202020;
-  border-color: #393939;
-  border-radius: 5px;
+.viewInWallet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 12px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
 }
-.regularViewer .walletTrigger small { font-size: 10px; }
-.regularViewer .walletGlyph {
-  width: 26px;
-  height: 21px;
-  border: 2px solid #d8d8d8;
-  border-radius: 4px;
-  background: linear-gradient(to bottom, #70b8ee 0 22%, #f7cf63 22% 42%, #ed7f70 42% 62%, #e2e2e2 62%);
-}
+.viewInWallet:focus-visible { outline: 2px solid currentColor; }
 .regularViewer .passActions button:last-child svg {
   background: white;
   color: #151515;

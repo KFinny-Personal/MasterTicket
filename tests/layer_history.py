@@ -31,8 +31,8 @@ with sync_playwright() as pw:
     tap('View seat map')
     dismiss('.orderSeats')
     tap('Open ticket 3')
-    for control in ('Ticket Info','Apple Wallet preview'):
-        tap(control)
+    for control in (p.get_by_role('button', name='Ticket Info'), p.get_by_role('link', name='View in Wallet')):
+        control.tap()
         dismiss('.pass')
         expect(p.locator('.viewerPosition')).to_have_text('3 of 6')
     p.go_back()
